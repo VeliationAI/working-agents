@@ -18,3 +18,6 @@ data/raw/dota/DoTA_annotations.zip
 data/raw/dota/youtube_*.txt
 *.zip
 *.executed.ipynb
+competitions/rogii-wellbore/data/
+competitions/rogii-wellbore/checkpoints/
+competitions/rogii-wellbore/submissions/

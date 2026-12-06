@@ -1,0 +1,21 @@
+seed: 42
+image_height: 512
+image_width: 512
+embed_dim: 8
+batch_size: 8
+epochs: 12
+lr: 0.0003
+num_workers: 4
+backbone: resnet34
+encoder_weights: imagenet
+train_batches: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+val_batch: 12
+mask_threshold: 0.35
+embed_threshold: 0.5
+min_curve_len: 50
+max_curves_per_well: 300
+tile_h: 1600
+tile_overlap: 128
+devices: auto
+ckpt_dir: checkpoints
+data_root: data
