@@ -37,7 +37,12 @@ def _split_cabin(s: pd.Series) -> pd.DataFrame:
 def _impute(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
 
-    # If all spends are 0 / missing, likely CryoSleep
+    # Soft CryoSleep fill: prefer group consensus, then spend heuristic as last resort.
+    # Hard-forcing every zero-spend row to CryoSleep=True hurt CV/LB (false cryos exist).
+    cryo_group = out.groupby("Group")["CryoSleep"].transform(
+        lambda s: s.mode(dropna=True).iloc[0] if s.notna().any() else pd.NA
+    )
+    out["CryoSleep"] = out["CryoSleep"].fillna(cryo_group)
     spend_na_zero = out[SPEND_COLS].fillna(0).sum(axis=1) == 0
     out.loc[out["CryoSleep"].isna() & spend_na_zero, "CryoSleep"] = True
     out.loc[out["CryoSleep"].isna() & ~spend_na_zero, "CryoSleep"] = False
@@ -145,6 +150,19 @@ def engineer(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.
     full["HomeDest"] = full["HomePlanet"].astype(str) + "_" + full["Destination"].astype(str)
     full["DeckSide"] = full["Deck"].astype(str) + "_" + full["Side"].astype(str)
 
+    # Extra non-leaky structure: spend shares + cabin/group alignment
+    for c in SPEND_COLS:
+        full[f"{c}Share"] = full[c] / (full["TotalSpend"] + 1.0)
+    deck_max = full.groupby("Deck")["CabinNum"].transform("max")
+    full["CabinNumRel"] = full["CabinNum"] / (deck_max + 1.0)
+    # Fast group-deck mode via value counts (avoid slow Python mode lambda)
+    deck_counts = full.groupby(["Group", "Deck"]).size().reset_index(name="n")
+    deck_counts = deck_counts.sort_values(["Group", "n"], ascending=[True, False])
+    deck_mode_map = deck_counts.drop_duplicates("Group").set_index("Group")["Deck"]
+    full["SameDeckGroup"] = (full["Deck"].to_numpy() == full["Group"].map(deck_mode_map).to_numpy()).astype(int)
+    full["GroupUniqueDecks"] = full.groupby("Group")["Deck"].transform("nunique")
+    full["CryoXNoSpend"] = ((full["CryoSleep"] == True) & (full["TotalSpend"] == 0)).astype(int)  # noqa: E712
+
     for col in ["CryoSleep", "VIP"]:
         full[col] = (
             full[col]
@@ -153,7 +171,8 @@ def engineer(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.
             .astype(int)
         )
 
-    drop_cols = ["PassengerId", "Name", "Group", "Surname", "CabinNum"]
+    # Keep CabinNum as numeric signal; Group/Surname used only for aggregates
+    drop_cols = ["PassengerId", "Name", "Group", "Surname"]
     feats = full.drop(columns=[c for c in drop_cols if c in full.columns])
 
     for c in CAT_COLS:
