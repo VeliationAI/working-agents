@@ -57,10 +57,18 @@ def _impute(df: pd.DataFrame) -> pd.DataFrame:
     for c in SPEND_COLS:
         out.loc[cryo & out[c].isna(), c] = 0.0
 
-    # Fill HomePlanet / Destination / VIP / Cabin fields from same group
+    # Fill HomePlanet / Destination / VIP / Cabin fields from same group (vectorized mode).
     for col in ["HomePlanet", "Destination", "VIP", "Deck", "Side"]:
-        filled = out.groupby("Group", sort=False)[col].transform(lambda s: s.ffill().bfill())
-        out[col] = out[col].fillna(filled)
+        counts = (
+            out.dropna(subset=[col])
+            .groupby(["Group", col], sort=False)
+            .size()
+            .reset_index(name="n")
+            .sort_values(["Group", "n"], ascending=[True, False])
+            .drop_duplicates("Group")
+            .set_index("Group")[col]
+        )
+        out[col] = out[col].fillna(out["Group"].map(counts))
         mode = out[col].mode(dropna=True)
         out[col] = out[col].fillna(mode.iloc[0] if len(mode) else "Unknown")
 
@@ -131,12 +139,10 @@ def engineer(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.
     full["GroupSpendSum"] = full.groupby("Group")["TotalSpend"].transform("sum")
     full["GroupAgeMean"] = full.groupby("Group")["Age"].transform("mean")
     full["GroupAgeStd"] = full.groupby("Group")["Age"].transform("std").fillna(0.0)
-    full["GroupCryoMean"] = full.groupby("Group")["CryoSleep"].transform(
-        lambda s: pd.to_numeric(s, errors="coerce").mean()
-    )
-    full["GroupVIPMean"] = full.groupby("Group")["VIP"].transform(
-        lambda s: pd.to_numeric(s, errors="coerce").mean()
-    )
+    cryo_f = full["CryoSleep"].map({True: 1.0, False: 0.0, "True": 1.0, "False": 0.0}).astype(float)
+    vip_f = full["VIP"].map({True: 1.0, False: 0.0, "True": 1.0, "False": 0.0}).astype(float)
+    full["GroupCryoMean"] = cryo_f.groupby(full["Group"]).transform("mean")
+    full["GroupVIPMean"] = vip_f.groupby(full["Group"]).transform("mean")
 
     # Cabin sector binning
     full["CabinSector"] = pd.cut(
@@ -157,8 +163,9 @@ def engineer(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.
     # Extra non-leaky structure: spend shares + cabin/group alignment
     for c in SPEND_COLS:
         full[f"{c}Share"] = full[c] / (full["TotalSpend"] + 1.0)
-    deck_max = full.groupby("Deck")["CabinNum"].transform("max")
+    deck_max = full.groupby("Deck")["CabinNum"].transform("max").clip(lower=0)
     full["CabinNumRel"] = full["CabinNum"] / (deck_max + 1.0)
+    full["CabinNumRel"] = full["CabinNumRel"].replace([np.inf, -np.inf], np.nan).fillna(0.0)
     # Fast group-deck mode via value counts (avoid slow Python mode lambda)
     deck_counts = full.groupby(["Group", "Deck"]).size().reset_index(name="n")
     deck_counts = deck_counts.sort_values(["Group", "n"], ascending=[True, False])
@@ -185,7 +192,7 @@ def engineer(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.
             feats[c] = feats[c].replace({"nan": "Unknown", "None": "Unknown", "<NA>": "Unknown"})
 
     num_cols = feats.select_dtypes(include=[np.number]).columns
-    feats[num_cols] = feats[num_cols].fillna(0.0)
+    feats[num_cols] = feats[num_cols].replace([np.inf, -np.inf], np.nan).fillna(0.0)
 
     X_tr = feats.iloc[:n_tr].reset_index(drop=True)
     X_te = feats.iloc[n_tr:].reset_index(drop=True)

@@ -31,11 +31,14 @@ MODELS = ROOT / "models"
 
 # Optuna: 5-fold accuracy. Final: 5-fold x multi-seed for stable OOF.
 OPTUNA_FOLDS = 5
-OPTUNA_TRIALS_CAT = 22
-OPTUNA_TRIALS_LGB = 22
+OPTUNA_TRIALS_CAT = 18
+OPTUNA_TRIALS_LGB = 18
 N_SPLITS = 5
 SEEDS = [42, 7, 2024]
 V2_TRUSTED_OOF = 0.81905
+# Cap threads — unbounded OpenMP + CatBoost has hard-killed this laptop before.
+CB_THREADS = 6
+LGB_THREADS = 6
 
 
 def _prepare_matrix(X: pd.DataFrame, X_test: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -62,7 +65,7 @@ def _cat_params(trial: optuna.Trial | None = None, seed: int = 42, *, tune: bool
         )
     else:
         base = dict(
-            iterations=1800 if tune else 4500,
+            iterations=1200 if tune else 4500,
             learning_rate=trial.suggest_float("learning_rate", 0.012, 0.07, log=True),
             depth=trial.suggest_int("depth", 4, 8),
             l2_leaf_reg=trial.suggest_float("l2_leaf_reg", 1.0, 14.0, log=True),
@@ -79,7 +82,7 @@ def _cat_params(trial: optuna.Trial | None = None, seed: int = 42, *, tune: bool
         early_stopping_rounds=120 if tune else 250,
         allow_writing_files=False,
         task_type="CPU",
-        thread_count=-1,
+        thread_count=CB_THREADS,
     )
     base.update(overrides)
     return base
@@ -97,7 +100,7 @@ def _lgb_params(trial: optuna.Trial | None = None, seed: int = 42, *, tune: bool
             reg_alpha=0.2,
             reg_lambda=1.5,
             random_state=seed,
-            n_jobs=-1,
+            n_jobs=LGB_THREADS,
         )
     return dict(
         n_estimators=1600 if tune else 4500,
@@ -109,7 +112,7 @@ def _lgb_params(trial: optuna.Trial | None = None, seed: int = 42, *, tune: bool
         reg_alpha=trial.suggest_float("reg_alpha", 1e-3, 5.0, log=True),
         reg_lambda=trial.suggest_float("reg_lambda", 1e-2, 8.0, log=True),
         random_state=seed,
-        n_jobs=-1,
+        n_jobs=LGB_THREADS,
     )
 
 
@@ -128,7 +131,9 @@ def _optuna_catboost(X: pd.DataFrame, y: pd.Series, cat_features: list[str]) -> 
             )
             p = model.predict_proba(X.iloc[va_idx])[:, 1]
             scores.append(accuracy_score(y.iloc[va_idx], (p >= 0.5).astype(int)))
-        return float(np.mean(scores))
+        mean_acc = float(np.mean(scores))
+        print(f"  cat trial={trial.number} acc={mean_acc:.5f}", flush=True)
+        return mean_acc
 
     study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=42))
     study.optimize(objective, n_trials=OPTUNA_TRIALS_CAT, show_progress_bar=False)
@@ -154,7 +159,9 @@ def _optuna_lgbm(X_num: pd.DataFrame, y: pd.Series) -> dict:
             )
             p = model.predict_proba(X_num.iloc[va_idx])[:, 1]
             scores.append(accuracy_score(y.iloc[va_idx], (p >= 0.5).astype(int)))
-        return float(np.mean(scores))
+        mean_acc = float(np.mean(scores))
+        print(f"  lgb trial={trial.number} acc={mean_acc:.5f}", flush=True)
+        return mean_acc
 
     study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=7))
     study.optimize(objective, n_trials=OPTUNA_TRIALS_LGB, show_progress_bar=False)
@@ -225,7 +232,7 @@ def train_v3() -> dict:
                 objective="binary:logistic",
                 eval_metric="logloss",
                 random_state=seed + fold,
-                n_jobs=-1,
+                n_jobs=LGB_THREADS,
                 tree_method="hist",
                 early_stopping_rounds=200,
                 device="cpu",
