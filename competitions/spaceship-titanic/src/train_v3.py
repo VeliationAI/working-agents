@@ -31,8 +31,8 @@ MODELS = ROOT / "models"
 
 # Optuna: 5-fold accuracy. Final: 5-fold x multi-seed for stable OOF.
 OPTUNA_FOLDS = 5
-OPTUNA_TRIALS_CAT = 28
-OPTUNA_TRIALS_LGB = 28
+OPTUNA_TRIALS_CAT = 22
+OPTUNA_TRIALS_LGB = 22
 N_SPLITS = 5
 SEEDS = [42, 7, 2024]
 V2_TRUSTED_OOF = 0.81905

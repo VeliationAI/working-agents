@@ -39,10 +39,16 @@ def _impute(df: pd.DataFrame) -> pd.DataFrame:
 
     # Soft CryoSleep fill: prefer group consensus, then spend heuristic as last resort.
     # Hard-forcing every zero-spend row to CryoSleep=True hurt CV/LB (false cryos exist).
-    cryo_group = out.groupby("Group")["CryoSleep"].transform(
-        lambda s: s.mode(dropna=True).iloc[0] if s.notna().any() else pd.NA
+    cryo_counts = (
+        out.dropna(subset=["CryoSleep"])
+        .groupby(["Group", "CryoSleep"])
+        .size()
+        .reset_index(name="n")
+        .sort_values(["Group", "n"], ascending=[True, False])
+        .drop_duplicates("Group")
+        .set_index("Group")["CryoSleep"]
     )
-    out["CryoSleep"] = out["CryoSleep"].fillna(cryo_group)
+    out["CryoSleep"] = out["CryoSleep"].fillna(out["Group"].map(cryo_counts))
     spend_na_zero = out[SPEND_COLS].fillna(0).sum(axis=1) == 0
     out.loc[out["CryoSleep"].isna() & spend_na_zero, "CryoSleep"] = True
     out.loc[out["CryoSleep"].isna() & ~spend_na_zero, "CryoSleep"] = False
@@ -53,9 +59,7 @@ def _impute(df: pd.DataFrame) -> pd.DataFrame:
 
     # Fill HomePlanet / Destination / VIP / Cabin fields from same group
     for col in ["HomePlanet", "Destination", "VIP", "Deck", "Side"]:
-        filled = out.groupby("Group")[col].transform(
-            lambda s: s.ffill().bfill() if s.notna().any() else s
-        )
+        filled = out.groupby("Group", sort=False)[col].transform(lambda s: s.ffill().bfill())
         out[col] = out[col].fillna(filled)
         mode = out[col].mode(dropna=True)
         out[col] = out[col].fillna(mode.iloc[0] if len(mode) else "Unknown")
@@ -128,10 +132,10 @@ def engineer(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.
     full["GroupAgeMean"] = full.groupby("Group")["Age"].transform("mean")
     full["GroupAgeStd"] = full.groupby("Group")["Age"].transform("std").fillna(0.0)
     full["GroupCryoMean"] = full.groupby("Group")["CryoSleep"].transform(
-        lambda s: s.astype(float).mean()
+        lambda s: pd.to_numeric(s, errors="coerce").mean()
     )
     full["GroupVIPMean"] = full.groupby("Group")["VIP"].transform(
-        lambda s: s.astype(float).mean()
+        lambda s: pd.to_numeric(s, errors="coerce").mean()
     )
 
     # Cabin sector binning
