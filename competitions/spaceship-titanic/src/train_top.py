@@ -48,8 +48,6 @@ def _prepare_matrix(X: pd.DataFrame, X_test: pd.DataFrame) -> tuple[pd.DataFrame
         if c not in cats:
             Xc[c] = pd.to_numeric(Xc[c], errors="coerce").fillna(0.0).astype(np.float32)
             Xt[c] = pd.to_numeric(Xt[c], errors="coerce").fillna(0.0).astype(np.float32)
-    Xc = Xc.replace([np.inf, -np.inf], 0.0).fillna(0.0)
-    Xt = Xt.replace([np.inf, -np.inf], 0.0).fillna(0.0)
     return Xc, Xt
 
 
@@ -63,17 +61,7 @@ def train_top() -> dict:
     ids = test["PassengerId"].copy()
     X, X_test, y = engineer(train, test)
     X_num, X_test_num = _prepare_matrix(X, X_test)
-    string_cats = [
-        "HomePlanet",
-        "Destination",
-        "Deck",
-        "Side",
-        "CabinSector",
-        "AgeBin",
-        "HomeDest",
-        "DeckSide",
-    ]
-    cat_features = [c for c in string_cats if c in X.columns]
+    cat_features = [c for c in CAT_COLS if c in X.columns]
 
     oof = {k: np.zeros(len(X)) for k in ["lgb", "xgb", "cat"]}
     pred = {k: np.zeros(len(X_test)) for k in oof}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import warnings
 from pathlib import Path
 
@@ -22,8 +23,9 @@ OUT = ROOT / "submissions"
 MODELS = ROOT / "models"
 LOG = MODELS / "train_fast.log"
 CKPT = MODELS / "fast_ckpt.npz"
-N_SPLITS = 5
-SEEDS = [42]  # one seed ≈ 2–3 min; re-run with more seeds later
+N_SPLITS = int(os.environ.get("SPACESHIP_FOLDS", "5"))
+SEEDS = [int(x) for x in os.environ.get("SPACESHIP_SEEDS", "42,7,2024").split(",") if x.strip()]
+THREADS = int(os.environ.get("SPACESHIP_THREADS", "4"))
 STRING_CATS = [
     "HomePlanet",
     "Destination",
@@ -90,7 +92,7 @@ def train_fast() -> dict:
                 early_stopping_rounds=180,
                 allow_writing_files=False,
                 task_type="CPU",
-                thread_count=4,
+                thread_count=THREADS,
             )
             model.fit(
                 Pool(X.iloc[tr_idx], y_tr, cat_features=cats),

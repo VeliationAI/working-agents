@@ -1,90 +1,51 @@
-# Spaceship Titanic — overnight next steps
+# Spaceship Titanic — continue here
 
-**Current best public LB: `0.80570`** (v2 seed-avg, 7-fold × 3-seed).  
-On disk: `submissions/submission_v2.csv` · OOF ≈ `0.81905` · meta: `models/meta_v2.json`.
+**Best public LB: `0.80780`** (blend cat/lgb/xgb FE52).  
+Also: fast CatBoost `0.80734` (OOF 0.81916), v2 `0.80570` (OOF 0.81905).
 
-Goal: push past **0.80570** toward **~0.81** with **one** CPU process (CatBoost Optuna).  
-Do **not** start `train_top` / `train_push` / multi-fold GPU / parallel agents — they have been killing each other’s Python trains (`exit 4294967295`).
+**Hard group-fix hurt** (`0.77905`) — do not re-apply.
 
----
+## Reality check on “0.98”
 
-## Overnight A (safer): `train_light` — start here
+Legitimate public scores for this playground sit around **~0.81–0.816**. Scores near **0.98 / 1.00** on the public board are typically leakage or overfit artifacts, not a reproducible modeling target. We push for **0.81+** with CV-trusted ensembles.
 
-Single seed, Optuna CatBoost CPU (20 trials) + 5-fold Cat+LGBM. Lower kill risk on 16GB RAM.
+## Active push
 
-```powershell
-# Close other agents / stop any competing python trains first.
-cd c:\Users\akhil\OneDrive\Documents\AI_Agent_book_series\competitions\spaceship-titanic
-
-$py = "..\..\.venv\Scripts\python.exe"
-$env:KAGGLE_API_TOKEN = (Get-Content "$env:USERPROFILE\.kaggle\access_token" -Raw).Trim()
-$env:CUDA_VISIBLE_DEVICES = ""   # belt-and-suspenders: no GPU
-
-# One process only — leave this window alone
-& $py -u -m src.train_light 2>&1 | Tee-Object -FilePath logs\train_light_overnight.log
-```
-
-Outputs: `submissions/submission_light.csv`, `models/meta_light.json`, `logs/train_light.log`.
-
-### After light finishes
-
-```powershell
-Get-Content models\meta_light.json
-& $py -c @"
-from kaggle.api.kaggle_api_extended import KaggleApi
-api = KaggleApi(); api.authenticate()
-api.competition_submit(
-    'submissions/submission_light.csv',
-    'light Optuna CatBoost-CPU',
-    'spaceship-titanic',
-)
-"@
-```
-
-Submit only if OOF looks competitive vs v2 (~0.819). If OOF is clearly worse, skip submit and keep LB baseline.
-
----
-
-## Overnight B (heavier): `train_v3` — only if A finished clean
-
-Optuna CatBoost + LGBM (28+28 trials), then 5-fold × 3-seed stack. Longer; more memory.
+Multi-seed blend of the LB-winning recipe + missingness FE:
 
 ```powershell
 cd c:\Users\akhil\OneDrive\Documents\AI_Agent_book_series\competitions\spaceship-titanic
-$py = "..\..\.venv\Scripts\python.exe"
-$env:KAGGLE_API_TOKEN = (Get-Content "$env:USERPROFILE\.kaggle\access_token" -Raw).Trim()
 $env:CUDA_VISIBLE_DEVICES = ""
-
-& $py -u -m src.train_v3 2>&1 | Tee-Object -FilePath train_v3_overnight.log
+$env:SPACESHIP_FOLDS = "5"
+$env:SPACESHIP_SEEDS = "42,7,2024"
+$env:SPACESHIP_THREADS = "4"
+$env:KAGGLE_API_TOKEN = (Get-Content "$env:USERPROFILE\.kaggle\access_token" -Raw).Trim()
+..\..\.venv\Scripts\python -u -m src.train_msblend 2>&1 | Tee-Object models\train_msblend_console.log
 ```
 
-Then inspect `models/meta_v3.json` (`submit_ok` if OOF ≥ 0.818) and submit `submissions/submission_v3.csv` the same way.
+Outputs: `submissions/submission_msblend.csv`, `models/meta_msblend.json`, checkpoint `models/msblend_ckpt.npz`.
 
----
-
-## Optional C (only after a good v3 / light): pseudo-label
-
-Still **one** process, CPU only:
+### After it finishes
 
 ```powershell
-& $py -u -m src.train_pseudo 2>&1 | Tee-Object -FilePath train_pseudo_overnight.log
+Get-Content models\meta_msblend.json
+# Submit if OOF >= ~0.814 (same ballpark as blend) — daily submissions are limited
+..\..\.venv\Scripts\python -c "from kaggle.api.kaggle_api_extended import KaggleApi; api=KaggleApi(); api.authenticate(); api.competition_submit('submissions/submission_msblend.csv','msblend 3seed FE65','spaceship-titanic')"
 ```
 
----
-
-## Hard rules for this machine
+## Hard rules
 
 | Do | Don’t |
 |----|--------|
-| One `python -m src.train_*` at a time | Parallel agents / Temp / multi-window trains |
-| CatBoost `task_type=CPU` (forced in code) | CatBoost GPU / XGB CUDA / shared VRAM |
-| Trust OOF + public LB gap | Chase 0.83+ public-only scores |
-| Prefer `train_light` then `train_v3` | `train_top` / `train_push` overnight |
+| One `python -m src.train_*` at a time | Parallel agents / GPU CatBoost |
+| CatBoost `task_type=CPU` | CatBoost GPU on RTX 4050 6GB |
+| Trust OOF + careful submits | Chase 0.98 public-only |
+| Prefer `train_msblend` / `train_blend` | Hard group majority postprocess |
 
-Check recent scores anytime:
+## Score check
 
 ```powershell
 $env:KAGGLE_API_TOKEN = (Get-Content "$env:USERPROFILE\.kaggle\access_token" -Raw).Trim()
-& $py -c "from kaggle.api.kaggle_api_extended import KaggleApi; api=KaggleApi(); api.authenticate();
-[print(s.to_dict().get('publicScore'), '|', s.to_dict().get('description'), '|', s.to_dict().get('date')) for s in list(api.competition_submissions('spaceship-titanic'))[:10]]"
+..\..\.venv\Scripts\python -c "from kaggle.api.kaggle_api_extended import KaggleApi; api=KaggleApi(); api.authenticate();
+[print(s.to_dict().get('publicScore'), '|', s.to_dict().get('description')) for s in list(api.competition_submissions('spaceship-titanic'))[:10]]"
 ```

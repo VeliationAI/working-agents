@@ -4,53 +4,53 @@ Kaggle: [spaceship-titanic](https://www.kaggle.com/competitions/spaceship-titani
 
 Binary classification: predict `Transported`. Metric: **accuracy**.
 
-## Best score (this repo)
+## Best scores (this repo)
 
-| Version | OOF | Public LB | Notes |
-|---------|-----|-----------|-------|
-| **blend cat/lgb/xgb** | 0.81491 | **0.80780** | 5-fold FE52, OOF-tuned weights |
-| fast CatBoost | **0.81916** | 0.80734 | 5-fold seed 42, string cats |
-| majority fast+v2+blend | — | 0.80734 | binary vote |
-| v2 seed-avg blend | 0.81905 | 0.80570 | 7-fold x 3 seeds |
-| v1 blend | 0.81629 | 0.80149 | 5-fold LGB+XGB+Cat |
+| Run | OOF | Public LB | Notes |
+|-----|-----|-----------|-------|
+| blend cat/lgb/xgb FE52 | 0.81491 | **0.80780** | current best public |
+| **v3** soft-vote (LGB Optuna + Cat CPU + XGB) | **0.81859** | **0.80757** | 5-fold × 3-seed, fine soft-vote |
+| fast CatBoost | 0.81916 | 0.80734 | 5-fold seed 42 |
+| **v2** seed-avg blend | 0.81905 | 0.80570 | 7-fold × 3-seed (prior trusted) |
+| v1 blend | ~0.816 | 0.80149 | 5-fold LGB+XGB+Cat |
 
-Public LB is noisy (~0.01 CV–LB gap here). Competitive public scores often sit ~0.81–0.816+; some #1 scores are perfect/leakage. Trust CV, submit sparingly.
+Public LB is noisy (~0.01 CV–LB gap). Strong FE+GBDT usually lands **~0.80–0.81**; boards near 0.83–0.98 are often public overfitting. Trust CV, submit 1–2 strong runs/day.
+
+Gap to typical top-1 (~0.81–0.816+): about **+0.002–0.008** public from 0.8078 — often not recoverable with more GBDT tuning alone on this playground set.
 
 ## Approach
 
-1. Cabin / PassengerId / Name decomposition + spend & group aggregates (CabinNum, spend shares, deck-relative features)
-2. CatBoost-heavy CV; optional LGB+XGB blend with OOF-tuned weights + threshold
-3. Do **not** use CatBoost `task_type=GPU` on RTX 4050 6GB — hard-crashes. Prefer CPU CatBoost; optional Torch MLP / XGB CUDA if VRAM free.
-4. Sanitize numeric FE (`inf` → 0) — `CabinNumRel` previously broke XGBoost.
+1. Cabin / PassengerId / Name decomposition + spend & group aggregates (no target leakage)
+2. Soft CryoSleep imputation (group consensus before spend heuristic)
+3. Ensembles — **always CatBoost `task_type=CPU`** (GPU CatBoost OOM-kills on RTX 4050, exit `4294967295`)
+4. Optuna-tuned LightGBM (5-fold accuracy) + fixed strong CatBoost CPU + XGB
+5. Soft-vote / Ridge / LogReg on OOF probs + threshold sweep
 
 ## Run
 
 ```powershell
 cd competitions\spaceship-titanic
+$py = "..\..\.venv\Scripts\python.exe"
 $env:KAGGLE_API_TOKEN = (Get-Content "$env:USERPROFILE\.kaggle\access_token" -Raw).Trim()
+$env:OMP_NUM_THREADS = "4"
+$env:SPACESHIP_THREADS = "4"
+$env:CUDA_VISIBLE_DEVICES = ""
 
-# Fast CatBoost (checkpointed)
-..\..\.venv\Scripts\python -m src.train_fast
+# recommended: Optuna LGBM + CatBoost CPU + soft-vote (writes submissions/submission_v3.csv)
+& $py -u -m src.train_v3
 
-# Cat+LGB+XGB blend (best public so far)
-..\..\.venv\Scripts\python -m src.train_blend
+# prior strong seed-averaged blend (LB 0.80570)
+& $py -m src.train_v2
 
-# Earlier ensembles
-..\..\.venv\Scripts\python -m src.train
-..\..\.venv\Scripts\python -m src.train_v2
-
-# Submit latest submissions/submission.csv
-..\..\.venv\Scripts\python -m src.submit
+# submit
+& $py -c "from kaggle.api.kaggle_api_extended import KaggleApi; api=KaggleApi(); api.authenticate(); api.competition_submit('submissions/submission_v3.csv', 'v3 soft-vote', 'spaceship-titanic')"
 ```
 
-Or run `run_fast.bat` for a logged CatBoost-only train.
+Fold checkpoints resume after kills: `models/v3_ckpt.npz`. Optuna LGBM study: `models/optuna/lgb_v3.db`.
 
 ## Layout
 
-- `src/features.py` — shared FE (no target leakage)
-- `src/train_fast.py` — checkpointed CatBoost CPU trainer
-- `src/train_blend.py` — Cat+LGB+XGB OOF blend
-- `src/train_v2.py` / `src/train_top.py` — heavier multi-seed stacks
-- `data/` — competition CSVs
-- `submissions/` — prediction CSVs
-- `models/` — OOF metas / checkpoints
+- `src/features.py` — shared FE
+- `src/train_v3.py` / `src/ensemble_v3.py` — v3 CPU ensemble
+- `src/train_v2.py` — successful 0.80570 baseline
+- `data/` · `submissions/` · `models/`

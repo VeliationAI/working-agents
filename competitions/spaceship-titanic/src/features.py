@@ -111,6 +111,22 @@ def engineer(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.
         full["Name"].fillna("Unknown Unknown").astype(str).str.split().str[-1]
     )
 
+    # Missingness before imputation (often predictive on this dataset).
+    for col in [
+        "HomePlanet",
+        "CryoSleep",
+        "Destination",
+        "Age",
+        "VIP",
+        "Cabin",
+        "Name",
+        *SPEND_COLS,
+    ]:
+        if col in full.columns:
+            full[f"Miss_{col}"] = full[col].isna().astype(int)
+    full["MissCount"] = full[[c for c in full.columns if c.startswith("Miss_")]].sum(axis=1)
+    full["MissSpendAny"] = (full[[f"Miss_{c}" for c in SPEND_COLS]].sum(axis=1) > 0).astype(int)
+
     full = _impute(full)
 
     # Spending features
