@@ -1,46 +1,48 @@
 # Spaceship Titanic — continue here
 
-**Best public LB: `0.80780`** (blend cat/lgb/xgb FE52).  
-Also: fast CatBoost `0.80734` (OOF 0.81916), v2 `0.80570` (OOF 0.81905).
-
-**Hard group-fix hurt** (`0.77905`) — do not re-apply.
+**Best public LB: `0.80851`** (`submission_msblend.csv` — FE52 Cat+LGB+XGB, 5-fold × 3-seed).  
+Previous best: blend single-seed `0.80780`. Ensemble-of-subs `0.80804`.
 
 ## Reality check on “0.98”
 
-Legitimate public scores for this playground sit around **~0.81–0.816**. Scores near **0.98 / 1.00** on the public board are typically leakage or overfit artifacts, not a reproducible modeling target. We push for **0.81+** with CV-trusted ensembles.
+Honest public scores for this playground sit around **~0.81–0.816**. Boards near **0.98/1.00** are usually leakage/overfit, not a reproducible modeling target. Goal here: **0.81+**.
 
-## Active push
+## What worked
 
-Multi-seed blend of the LB-winning recipe + missingness FE:
+| Submission | Public | Notes |
+|---|---:|---|
+| **msblend 3-seed FE52** | **0.80851** | Cat 0.7 / LGB 0.2 / XGB 0.1, thr 0.495 |
+| ens4 vote | 0.80804 | blend+v3+msblend+priormix |
+| single-seed blend | 0.80780 | prior best |
+| v3 soft-vote | 0.80757 | Optuna LGBM-heavy |
+| FE65 CatBoost 3-seed | 0.80570 | missingness FE hurt LB |
+| hard group-fix | 0.77905 | do not use |
+
+## Machine rules (critical)
+
+Parallel agents were killing each other’s trains (`exit -1` / `4294967295`). Competing scripts `resume_v3.ps1` / `run_v3_guarded.ps1` / `run_v3_chunks.ps1` were **renamed to `*.disabled`** because they killed `train_fast`.
+
+- **One** `python -m src.train_*` at a time
+- CatBoost `task_type=CPU` only
+- Write `models/TRAIN_LOCK.txt` while training
+
+## Next pushes toward 0.81
 
 ```powershell
 cd c:\Users\akhil\OneDrive\Documents\AI_Agent_book_series\competitions\spaceship-titanic
 $env:CUDA_VISIBLE_DEVICES = ""
-$env:SPACESHIP_FOLDS = "5"
-$env:SPACESHIP_SEEDS = "42,7,2024"
-$env:SPACESHIP_THREADS = "4"
+$env:SPACESHIP_MISS_FE = "0"
 $env:KAGGLE_API_TOKEN = (Get-Content "$env:USERPROFILE\.kaggle\access_token" -Raw).Trim()
-..\..\.venv\Scripts\python -u -m src.train_msblend 2>&1 | Tee-Object models\train_msblend_console.log
+
+# A) More seeds on winning recipe (slow, checkpointed)
+$env:SPACESHIP_SEEDS = "42,7,2024,1337,99"
+..\..\.venv\Scripts\python -u -m src.train_msblend
+
+# B) Pseudo-label (after a strong sub)
+..\..\.venv\Scripts\python -u -m src.train_pseudo
 ```
 
-Outputs: `submissions/submission_msblend.csv`, `models/meta_msblend.json`, checkpoint `models/msblend_ckpt.npz`.
-
-### After it finishes
-
-```powershell
-Get-Content models\meta_msblend.json
-# Submit if OOF >= ~0.814 (same ballpark as blend) — daily submissions are limited
-..\..\.venv\Scripts\python -c "from kaggle.api.kaggle_api_extended import KaggleApi; api=KaggleApi(); api.authenticate(); api.competition_submit('submissions/submission_msblend.csv','msblend 3seed FE65','spaceship-titanic')"
-```
-
-## Hard rules
-
-| Do | Don’t |
-|----|--------|
-| One `python -m src.train_*` at a time | Parallel agents / GPU CatBoost |
-| CatBoost `task_type=CPU` | CatBoost GPU on RTX 4050 6GB |
-| Trust OOF + careful submits | Chase 0.98 public-only |
-| Prefer `train_msblend` / `train_blend` | Hard group majority postprocess |
+Submit only if public looks competitive and you have daily quota left.
 
 ## Score check
 

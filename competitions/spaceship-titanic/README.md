@@ -8,15 +8,17 @@ Binary classification: predict `Transported`. Metric: **accuracy**.
 
 | Run | OOF | Public LB | Notes |
 |-----|-----|-----------|-------|
-| blend cat/lgb/xgb FE52 | 0.81491 | **0.80780** | current best public |
-| **v3** soft-vote (LGB Optuna + Cat CPU + XGB) | **0.81859** | **0.80757** | 5-fold × 3-seed, fine soft-vote |
-| fast CatBoost | 0.81916 | 0.80734 | 5-fold seed 42 |
-| **v2** seed-avg blend | 0.81905 | 0.80570 | 7-fold × 3-seed (prior trusted) |
-| v1 blend | ~0.816 | 0.80149 | 5-fold LGB+XGB+Cat |
+| **msblend** FE52 3-seed | 0.81617 | **0.80851** | Cat/LGB/XGB 0.7/0.2/0.1 — **best public** |
+| ens4 vote | — | 0.80804 | blend+v3+msblend+priormix |
+| blend cat/lgb/xgb FE52 | 0.81491 | 0.80780 | single-seed |
+| **v3** soft-vote | 0.81859 | 0.80757 | Optuna LGBM-heavy |
+| fast CatBoost FE52 | 0.81916 | 0.80734 | 5-fold seed 42 |
+| FE65 CatBoost 3-seed | 0.81870 | 0.80570 | missingness FE hurt LB |
+| group-fix | — | 0.77905 | do not use |
 
-Public LB is noisy (~0.01 CV–LB gap). Strong FE+GBDT usually lands **~0.80–0.81**; boards near 0.83–0.98 are often public overfitting. Trust CV, submit 1–2 strong runs/day.
+Public LB is noisy (~0.01 CV–LB gap). Honest scores sit **~0.80–0.816**; ~0.98 boards are usually leakage. Trust CV, submit sparingly.
 
-Gap to typical top-1 (~0.81–0.816+): about **+0.002–0.008** public from 0.8078 — often not recoverable with more GBDT tuning alone on this playground set.
+Gap to typical top (~0.81–0.816): about **+0.002–0.007** from 0.80851.
 
 ## Approach
 
@@ -36,11 +38,11 @@ $env:OMP_NUM_THREADS = "4"
 $env:SPACESHIP_THREADS = "4"
 $env:CUDA_VISIBLE_DEVICES = ""
 
-# recommended: Optuna LGBM + CatBoost CPU + soft-vote (writes submissions/submission_v3.csv)
-& $py -u -m src.train_v3
+# best public so far
+& $py -u -m src.train_msblend
 
-# prior strong seed-averaged blend (LB 0.80570)
-& $py -m src.train_v2
+# Optuna LGBM + CatBoost CPU soft-vote
+& $py -u -m src.train_v3
 
 # submit
 & $py -c "from kaggle.api.kaggle_api_extended import KaggleApi; api=KaggleApi(); api.authenticate(); api.competition_submit('submissions/submission_v3.csv', 'v3 soft-vote', 'spaceship-titanic')"

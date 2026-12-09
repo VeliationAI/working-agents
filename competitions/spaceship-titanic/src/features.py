@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -111,21 +113,25 @@ def engineer(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.
         full["Name"].fillna("Unknown Unknown").astype(str).str.split().str[-1]
     )
 
-    # Missingness before imputation (often predictive on this dataset).
-    for col in [
-        "HomePlanet",
-        "CryoSleep",
-        "Destination",
-        "Age",
-        "VIP",
-        "Cabin",
-        "Name",
-        *SPEND_COLS,
-    ]:
-        if col in full.columns:
-            full[f"Miss_{col}"] = full[col].isna().astype(int)
-    full["MissCount"] = full[[c for c in full.columns if c.startswith("Miss_")]].sum(axis=1)
-    full["MissSpendAny"] = (full[[f"Miss_{c}" for c in SPEND_COLS]].sum(axis=1) > 0).astype(int)
+    # Optional missingness flags (FE65). Default OFF — FE52 blend holds best public 0.80780.
+    if os.environ.get("SPACESHIP_MISS_FE", "0") == "1":
+        for col in [
+            "HomePlanet",
+            "CryoSleep",
+            "Destination",
+            "Age",
+            "VIP",
+            "Cabin",
+            "Name",
+            *SPEND_COLS,
+        ]:
+            if col in full.columns:
+                full[f"Miss_{col}"] = full[col].isna().astype(int)
+        miss_cols = [c for c in full.columns if c.startswith("Miss_")]
+        full["MissCount"] = full[miss_cols].sum(axis=1)
+        full["MissSpendAny"] = (
+            full[[f"Miss_{c}" for c in SPEND_COLS if f"Miss_{c}" in full.columns]].sum(axis=1) > 0
+        ).astype(int)
 
     full = _impute(full)
 
