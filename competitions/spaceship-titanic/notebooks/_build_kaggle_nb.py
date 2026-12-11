@@ -72,14 +72,17 @@ SEEDS = [42, 7, 2024]
 sns.set_theme(style="whitegrid", context="notebook")
 plt.rcParams["figure.figsize"] = (8, 4.5)
 
-# Kaggle path, with local fallback for offline editing
-KAGGLE_DIR = Path("/kaggle/input/spaceship-titanic")
-LOCAL_DIR = Path("../data")
-DATA = KAGGLE_DIR if KAGGLE_DIR.exists() else LOCAL_DIR
+# Kaggle competition paths (with local fallback for offline editing)
+KAGGLE_TRAIN = Path("/kaggle/input/competitions/spaceship-titanic/train.csv")
+KAGGLE_TEST = Path("/kaggle/input/competitions/spaceship-titanic/test.csv")
 OUT_DIR = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path(".")
 
-train = pd.read_csv(DATA / "train.csv")
-test = pd.read_csv(DATA / "test.csv")
+if KAGGLE_TRAIN.exists():
+    train = pd.read_csv(KAGGLE_TRAIN)
+    test = pd.read_csv(KAGGLE_TEST)
+else:
+    train = pd.read_csv("../data/train.csv")
+    test = pd.read_csv("../data/test.csv")
 
 print("train", train.shape, "| test", test.shape)
 print("transport rate", round(float(train["Transported"].mean()), 4))
