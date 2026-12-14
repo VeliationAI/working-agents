@@ -1,0 +1,9 @@
+data/
+models/*.npy
+models/*.log
+models/*.err
+submissions/
+catboost_info/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

@@ -1,0 +1,11 @@
+data/raw/
+work/
+logs/
+submissions/*.parquet
+repo/ClimX/data/
+__pycache__/
+*.pyc
+
+repo/ClimX/data/
+repo/ClimX/models_*/
+repo/ClimX/preprocessing_data_*/
