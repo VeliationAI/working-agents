@@ -1,0 +1,12 @@
+{
+  "selected": "wcg",
+  "logreg_surname_oof": 0.8282828282828283,
+  "wcg_train_acc": 0.835016835016835,
+  "family_loo_train_acc": 0.8372615039281706,
+  "gender_train_acc": 0.7867564534231201,
+  "test_disagree_logreg": 3,
+  "test_disagree_family": 28,
+  "logreg_positive_rate": 0.39473684210526316,
+  "wcg_positive_rate": 0.3875598086124402,
+  "family_positive_rate": 0.3349282296650718
+}
