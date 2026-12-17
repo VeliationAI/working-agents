@@ -1,4 +1,4 @@
-# Movie Review Sentiment — Campaign Status
+﻿# Movie Review Sentiment — Campaign Status
 
 ## Goal
 Maximize **categorical accuracy** under Kernels Only. Honest top-1 vs historic **0.99284** is **not realistic** (probe / leakage, not a generalizable model). Target the real competitive band (**≥0.70**, chase **~0.715**).
@@ -29,7 +29,7 @@ Maximize **categorical accuracy** under Kernels Only. Honest top-1 vs historic *
 |---|---|---|---|
 | TF-IDF + LinearSVC/LogReg | Fast CPU baseline | https://www.kaggle.com/code/akhilchintu987/mrs-tfidf-svc-baseline | COMPLETE (v1) |
 | DistilBERT fine-tune | GPU transformer climb | https://www.kaggle.com/code/akhilchintu987/mrs-distilbert-fine-tune | COMPLETE (v1) |
-| DeBERTa-v3-base fine-tune | Next transformer climb | https://www.kaggle.com/code/akhilchintu987/mrs-deberta-v3-base | RUNNING (v1) |
+| DeBERTa-v3-base fine-tune | Next transformer climb | https://www.kaggle.com/code/akhilchintu987/mrs-deberta-v3-base | RUNNING (v5, FP32 fix) |
 
 ## Local / Val CV
 | Model | Split | Accuracy | Notes |
