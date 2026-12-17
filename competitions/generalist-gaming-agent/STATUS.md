@@ -17,7 +17,7 @@ Maximize **private** leaderboard rank (16 hidden games). Public score is a diagn
 ## Targets
 | Gate | Target | Status |
 |---|---|---|
-| First submit | On board, server healthy | kernel v1 pushed — click Submit on Kaggle |
+| First submit | On board, server healthy | kernel v1 pushed (QUEUED on RTX Pro 6000); click **Submit to Competition** after COMPLETE |
 | Week 2 public | ≥ ~0.38 | pending |
 | Mid campaign | Public ≥ ~0.45 + rising solver-off proxy | pending |
 | Finals | 2 selected; private-first | pending — deadline Mar 1 2027 |
