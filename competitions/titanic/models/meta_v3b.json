@@ -1,0 +1,17 @@
+{
+  "selected": "hybrid_v3b",
+  "wcg_train_acc": 0.8473625140291807,
+  "hybrid_v3b_train_acc": 0.8473625140291807,
+  "kill3_train_acc": 0.8473625140291807,
+  "lr_thr": 0.6,
+  "meta": {
+    "n_strong_die_test": 16,
+    "n_strong_live_test": 76,
+    "n_homog_test": 111
+  },
+  "test_pos": {
+    "hybrid_v3b": 0.33253588516746413,
+    "kill3": 0.3492822966507177,
+    "wcg": 0.3684210526315789
+  }
+}

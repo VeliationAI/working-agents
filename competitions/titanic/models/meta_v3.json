@@ -1,0 +1,26 @@
+{
+  "selected": "ensemble",
+  "wcg_train_acc": 0.8473625140291807,
+  "ensemble_oof_acc": 0.8529741863075196,
+  "ensemble_thr": 0.5499999999999999,
+  "ensemble_weights": {
+    "lgb": 0.08236534940322282,
+    "xgb": 0.0031801804867090393,
+    "rf": 0.2904512619682929,
+    "lr": 0.5338929792424696,
+    "cat": 0.09011022889930559
+  },
+  "hybrid_train_acc": 0.8496071829405163,
+  "hybrid_meta": {
+    "n_use_wcg_train": 346,
+    "n_use_wcg_test": 73
+  },
+  "gender_train_acc": 0.7867564534231201,
+  "test_positive_rate": {
+    "wcg": 0.3684210526315789,
+    "ensemble": 0.33014354066985646,
+    "hybrid": 0.3253588516746411,
+    "chosen": 0.33014354066985646
+  },
+  "note": "Honest WCG+stack; no external labels. Perfect LB 1.0 is typically leakage."
+}
