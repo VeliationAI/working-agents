@@ -1,0 +1,25 @@
+{
+  "sample_n": 80000,
+  "folds": 3,
+  "trees": {
+    "lgb": 0.8341427320703645,
+    "xgb": 0.8343125638219808,
+    "cat": 0.8339967908376503,
+    "blend3": 0.8346021515669068
+  },
+  "public": {
+    "super_stack": 0.8385993730706072,
+    "stack133": 0.8383535949372894,
+    "super_s133_r96": 0.8386008387859377
+  },
+  "seconds": 114.4,
+  "note": "sample AUCs are optimistic proxies; full-data OOF is authoritative",
+  "full_ref": {
+    "lgb": 0.83619,
+    "xgb": 0.8363,
+    "cat_tok": 0.83472,
+    "super_stack": 0.83772,
+    "stack133": 0.83744,
+    "best_lb": 0.83884
+  }
+}

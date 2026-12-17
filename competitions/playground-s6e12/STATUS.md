@@ -1,31 +1,62 @@
-# S6E12 status — path to #1
+# S6E12 status — path to top-10
 
-**Best public so far: 0.83884** (`submission_stack133.csv`)  
-**Current public #1 ≈ 0.83903** (gap ≈ 0.00019)  
-**Daily limit:** 5 — used today; next window tomorrow UTC.
+**Best public so far: 0.83900** (`submission_cons_top5.csv` — part4-family + FO rank mean)  
+**Top-10 threshold ≈ 0.83914** (VELVRIN / Marco / interestedMonkey)  
+**Public #1 ≈ 0.84164** (URAD) — large jump; not explained by 0.83907 notebooks  
+**Gap to top-10 ≈ 0.00014**  
+**Daily limit:** 5 — **used** on 2026-12-17 UTC window (v5–v9). Next window after reset.
+
+Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## Own model CV (full-data OOF)
+| Member | OOF AUC |
+|---|---|
+| Super-Bank 352 nested stack | **0.83772** |
+| stack133 public | 0.83744 |
+| Field-LLR (FO10 + token LR) | 0.83721 |
+| FO10 mean | 0.83698 |
+| Own XGB shallow | 0.83630 |
+| Own LGB shallow + original | 0.83619 |
+| Own CatBoost value-token | 0.83472 |
+
+Logistic-on-ranks of Super+s133+FieldLLR+GIRAFFE+own: **OOF 0.83749** (worse than Super alone — collinear, skip).
+
+## Submit log (2026-12-17)
+| File | Public LB | Note |
+|---|---|---|
+| `submission_cons_top5.csv` | **0.83900** | Best — part4/hal/giraffe_v4/who + FO |
+| `submission_p4_fo_r60.csv` | 0.83889 | part4 0.60 + FO 0.40 |
+| `submission_stack133.csv` | 0.83884 | prior best (Dec 14) |
+| `submission_super_only.csv` | 0.83882 | first Super-Bank submit |
+| `submission_fo_pure.csv` | **0.83824** | FO main CSV ≠ advertised 0.83903 |
+| `submission_fo_super_r90.csv` | 0.83835 | FO-heavy residual hurt |
 
 ## What worked
-- Shallow LightGBM (5 leaves, colsample 0.34, L1=4) + original 5k: **OOF 0.83619**
-- Public stack133 OOF bank: **LB 0.83884** (best submit)
-- Super-Bank 352 nested stack: **OOF 0.83772** (strong; not submitted alone yet)
+- Public **part4-family** notebooks (~0.83907 advertised) dominate current LB ceiling for us
+- Small FO residual into part4-family (top5) beat FO-heavy and Super-alone
+- Super-Bank is strong alone (0.83882) but below part4 consensus
 
 ## What did not
-- Hand FE (known day-1 hurt)
-- Own LGB does **not** add to Super-Bank (`adds_anything` = tie)
-- Naive FO+super+s133 ledger blend: **LB 0.83873** (worse than stack133)
+- FO notebook `submission.csv` is **not** a 0.83903 file for us (0.83824)
+- Hand FE / naive FO+super+s133 ledger (prior 0.83873)
+- Own LGB/XGB do **not** add to Super-Bank (`adds_anything` ≈ tie)
+- Stacking all unique OOF members with logit-on-ranks **hurt** vs Super (0.83749 < 0.83772)
 
-## Tomorrow (5 submits) — ordered plan
-1. `submission_super_only.csv` — Super-Bank nested stack alone (expect ~0.8389+)
-2. `submission_super_s133.csv` — OOF-tuned rank blend super↔133
-3. `submission_fo_pure.csv` — Fixed-Order public file (match 0.83903)
-4. Rank-blend FO × Super at 0.8/0.2 and 0.9/0.1 (small FO weight of unique residual)
-5. Hold for any new own member that `adds_anything` says helps
+## Next submit window — exact playbook
+`python -m src.top_playbook` then `--submit` when quota opens (also `python -m src.build_next_subs`):
 
-## Own model backlog (need unique signal)
-- CatBoost **value-token** / staircase (top public members are Field-LLR / GenTF / GLM-boost)
-- Shallow XGB depth-2 (training done — check OOF)
-- Proper sparse staircase GLM (current GLM OOF 0.831 — too weak)
-- Multi-seed GenTF / RealMLP if GPU available
+1. `submission_part4_pure.csv` — Part-4 bag alone (~0.83907 claimed; **untested**)
+2. `submission_p4_fo_r95.csv` — part4 0.95 + FO 0.05 rank
+3. `submission_p4_fo_r90.csv` — part4 0.90 + FO 0.10 rank
+4. `submission_cons_top5.csv` — known **0.83900** floor
+5. FO alt that differs from FO main: `submission_foalt_leader_wide_blend.csv` / `local_pair_final` / `v49_refinement`
+
+## Next ablation (to close 0.00014 → top-10)
+1. **Submit part4 pure** — if it lands ≥0.83907, gap shrinks to ~0.00007; may need one more nudge for #10
+2. **Probe FO alts** — notebook ships 25+ CSVs; main file flopped; find which one actually scored 0.83903
+3. **adds_anything on Field-LLR / FO10** into Super-Bank (bank README claims +0.00001 on 470-stack) — tiny but directional
+4. **Hunt #1 (0.84164) method** — public kernels still advertise 0.83907; #1 is a different regime (likely private OOF / newer bank)
+5. Multi-seed GenTF / RealMLP only if GPU time; shallow GBDT alone will not beat public stacks
 
 ## Selected for final (when ready)
-Keep **stack133 (0.83884)** + best of tomorrow’s FO/Super runs.
+Keep **cons_top5 (0.83900)** + best of next window’s part4-pure / p4-FO residual / FO-alt probes.

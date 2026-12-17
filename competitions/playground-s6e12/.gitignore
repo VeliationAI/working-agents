@@ -2,6 +2,8 @@ data/
 models/*.npy
 models/*.log
 models/*.err
+models/*.zip
+models/lb/
 submissions/
 catboost_info/
 __pycache__/

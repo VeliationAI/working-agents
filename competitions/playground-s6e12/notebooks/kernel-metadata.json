@@ -1,0 +1,27 @@
+{
+  "id": "akhilchintu987/s6e12-shallow-lgb-public-stack-playbook",
+  "title": "S6E12 Shallow LGB + Public Stack Playbook",
+  "code_file": "s6e12_shallow_lgb_public_stack_playbook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "playground",
+    "attrition",
+    "lightgbm",
+    "auc",
+    "stacking"
+  ],
+  "dataset_sources": [
+    "dariushafshar/s6e12-oof-super-bank",
+    "georgymamarin/s6e12-oof-test-predictions-16-models-one-split"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "model_sources": []
+}
