@@ -1,0 +1,58 @@
+{
+  "classes": [
+    "business",
+    "entertainment",
+    "politics",
+    "sport",
+    "tech"
+  ],
+  "best_oof_model": "blend_top3",
+  "cv": {
+    "svc": {
+      "fold_acc_mean": 0.9805369127516779,
+      "fold_acc_std": 0.0025111794542106896,
+      "oof_acc": 0.9805369127516779,
+      "oof_macro_f1": 0.9799658252658217
+    },
+    "svc_c2": {
+      "fold_acc_mean": 0.9805369127516779,
+      "fold_acc_std": 0.0025111794542106896,
+      "oof_acc": 0.9805369127516779,
+      "oof_macro_f1": 0.9799658252658217
+    },
+    "sgd_log": {
+      "fold_acc_mean": 0.9798657718120806,
+      "fold_acc_std": 0.004745683095211722,
+      "oof_acc": 0.9798657718120806,
+      "oof_macro_f1": 0.979282062986135
+    },
+    "ridge": {
+      "fold_acc_mean": 0.9805369127516779,
+      "fold_acc_std": 0.0025111794542106896,
+      "oof_acc": 0.9805369127516779,
+      "oof_macro_f1": 0.9799658252658217
+    },
+    "cnb": {
+      "fold_acc_mean": 0.9718120805369127,
+      "fold_acc_std": 0.006575811390021965,
+      "oof_acc": 0.9718120805369127,
+      "oof_macro_f1": 0.9706790415402097
+    },
+    "blend": {
+      "fold_acc_mean": 0.9818791946308725,
+      "fold_acc_std": 0.0045518993175337535,
+      "oof_acc": 0.9818791946308725,
+      "oof_macro_f1": 0.9813373214440653
+    },
+    "blend_top3": {
+      "fold_acc_mean": 0.9825503355704697,
+      "fold_acc_std": 0.003913390533453231,
+      "oof_acc": 0.9825503355704698,
+      "oof_macro_f1": 0.9819546708172527
+    }
+  },
+  "n_train": 1490,
+  "n_test": 735,
+  "lb_top_public": 0.98231,
+  "lb_top_correct_equiv": "722/735 accuracy"
+}

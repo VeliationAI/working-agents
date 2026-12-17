@@ -21,3 +21,14 @@ data/raw/dota/youtube_*.txt
 competitions/rogii-wellbore/data/
 competitions/rogii-wellbore/checkpoints/
 competitions/rogii-wellbore/submissions/
+competitions/2026-ml-dl-makeup/data/**
+!competitions/2026-ml-dl-makeup/data/.gitkeep
+competitions/2026-ml-dl-makeup/models/
+competitions/2026-ml-dl-makeup/preds/**
+!competitions/2026-ml-dl-makeup/preds/.gitkeep
+competitions/2026-ml-dl-makeup/submissions/
+
+# Learn AI BBC local data / heavy artifacts
+competitions/learn-ai-bbc/data/
+competitions/learn-ai-bbc/reports/*.npz
+competitions/learn-ai-bbc/reports/*_log.txt
