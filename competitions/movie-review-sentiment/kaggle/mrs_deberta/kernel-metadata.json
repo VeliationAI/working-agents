@@ -1,0 +1,17 @@
+{
+  "id": "akhilchintu987/mrs-deberta-v3-base",
+  "title": "MRS DeBERTa v3 Base",
+  "code_file": "mrs-deberta-v3-base.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [
+    "movie-review-sentiment-analysis-kernels-only"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

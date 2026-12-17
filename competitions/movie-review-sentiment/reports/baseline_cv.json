@@ -1,0 +1,15 @@
+{
+  "model": "fast TFIDF word(1-2)+char(3-5) LinearSVC C=0.5",
+  "metric": "accuracy",
+  "cv": {
+    "stratified_3fold": {
+      "fold_scores": [
+        0.659919261822376,
+        0.6591887735486351,
+        0.6614763552479815
+      ],
+      "mean_fold": 0.6601947968729975
+    }
+  },
+  "note": "lighter than full train_tfidf.py for quick STATUS logging; public LB from kernel=0.64579"
+}

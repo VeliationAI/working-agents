@@ -1,0 +1,4 @@
+data/
+submissions/
+reports/*.log
+reports/*.err

@@ -1,0 +1,17 @@
+{
+  "id": "akhilchintu987/mrs-tfidf-svc-baseline",
+  "title": "MRS TFIDF SVC Baseline",
+  "code_file": "mrs-tfidf-svc-baseline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "movie-review-sentiment-analysis-kernels-only"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

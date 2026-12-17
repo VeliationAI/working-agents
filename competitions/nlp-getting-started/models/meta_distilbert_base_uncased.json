@@ -1,0 +1,19 @@
+{
+  "model": "distilbert-base-uncased",
+  "device": "cuda",
+  "fold_f1_at_0_5": [
+    0.8108949416342413,
+    0.8057784911717496,
+    0.7971808927173062,
+    0.805993690851735,
+    0.800640512409928
+  ],
+  "oof_f1": 0.8046415514226674,
+  "threshold": 0.52,
+  "max_len": 96,
+  "epochs": 3,
+  "batch_size": 32,
+  "lr": 2e-05,
+  "elapsed_s": 10518.90637922287,
+  "submission": "C:\\Users\\akhil\\OneDrive\\Documents\\AI_Agent_book_series\\competitions\\nlp-getting-started\\submissions\\submission_distilbert_base_uncased.csv"
+}
