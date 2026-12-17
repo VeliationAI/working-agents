@@ -1,7 +1,8 @@
 # S6E12 status — path to top-10
 
 **Best public so far: 0.83900** (`submission_cons_top5.csv` — part4-family + FO rank mean)  
-**Top-10 threshold ≈ 0.83914** (VELVRIN / Marco / interestedMonkey)  
+**Current rank ≈ #193 / ~1991** (team Akhil Vydyula)  
+**Top-10 threshold ≈ 0.83914** (VELVRIN)  
 **Public #1 ≈ 0.84164** (URAD) — large jump; not explained by 0.83907 notebooks  
 **Gap to top-10 ≈ 0.00014**  
 **Daily limit:** 5 — **used** on 2026-12-17 UTC window (v5–v9). Next window after reset.
