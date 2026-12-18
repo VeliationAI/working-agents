@@ -54,7 +54,9 @@ def main() -> None:
             "Private-LB campaign notebook. Baseline lineage (Apache-2.0 public notebooks):\n"
             "- `dennis6886/gga-agent-qwen-actor-and-background-coach`\n"
             "- `nihilisticneuralnet/gga-qwenfn-agent`, `ozertuu/gga-agent-0-429`\n\n"
-            "Local patches: `ACT_SECONDS=0.0`, append-only LEARNED, "
+            "Local patches (v3): `ACT_SECONDS=0.0`, recency-preserving tail-clause LEARNED buffer, "
+            "markdown/case-tolerant coach parser, digit hotkeys, RMB round-trip, protocol schema/MAX_KEYS/ASCII "
+            "guards, 50ms frame-aligned sequence timings, early-freeze UNSTICK, "
             "`GGA_ENABLE_SAMPLE_SOLVERS` private-proxy flag.\n"
         )
     )
@@ -115,7 +117,7 @@ def main() -> None:
             "assert _proof_file.is_file() and _proof_file.stat().st_size > 0\n"
             "with _proof_file.open('rb') as _proof_handle:\n"
             "    _proof_sha = _proof_hash.file_digest(_proof_handle, 'sha256').hexdigest()\n"
-            "_proof_doc = dict(tag='gga-private-top1-v1', filename=_proof_file.name, "
+            "_proof_doc = dict(tag='gga-private-top1-v3', filename=_proof_file.name, "
             "sha256=_proof_sha, size=_proof_file.stat().st_size)\n"
             "print(_proof_doc)\n"
         )

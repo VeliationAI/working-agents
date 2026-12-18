@@ -1,38 +1,91 @@
 # GGA Private Top-1 Campaign — Status
 
+*Last updated: 2026-12-18*
+
 ## Objective
-Maximize **private** leaderboard rank (16 hidden games). Public score is a diagnostic only.
+Maximize **private** leaderboard rank (16 hidden games; deadline **2027-03-01 23:59 UTC**, merger **2027-02-22**). Public score is a diagnostic only (4 sample + 12 hidden = 16 games; sample solvers add **0%** to private).
+
+## Live Standing (2026-12-18)
+- **Rank**: **#1,243 / 3,055** (top 40.7%, tied with 16 teams at `0.349`, ranks 1,230–1,245)
+- **Best Public LB**: **`0.349`** (ref `59993005`, submitted `2026-12-17 04:27:20 UTC`, `scriptVersionId=383957760`, 1 total submission)
+- **Benchmarks**: Median `0.326` | P75 `0.376` | Top 10% `0.398` (`+0.049`) | Top 5% `0.410` (`+0.061`) | Top 1% `0.435` (`+0.086`) | **#1 `0.588`** (`+0.239`, Daniel Franzen)
+- **Daily submission quota**: **5 / 5 remaining** (0 used on `2026-12-18`)
 
 ## Stack
-- Qwen3.8-Flash-Next W4A16 + MTP drafter on SGLang (Pennyroyal)
-- Fast actor (no-think) + async thinking coach
+- Qwen3.8-Flash-Next W4A16 (69.85 GB) + INT4 MTP drafter (3.79 GB) on SGLang (Pennyroyal v2.5.3), FP8 KV cache (1.05M tokens, 12.02 GB target + 1.00 GB draft), 6.61 GB VRAM headroom on RTX PRO 6000 (94.17 GB avail)
+- Startup telemetry (v2 commit log): ready at **404 s**, serving at **406 s** vs 900 s hard limit (**494 s / 55% headroom**). Warmup latency: `1024x640` = 208 ms, `1024x576` = 139 ms (decision grid = 200 ms).
+- Fast actor (no-think) + stateful async thinking coach (`CoachConvo`) + closed-loop pixel controller (`Controller`)
 - Sample solvers for 4 known games (public diagnostics; `GGA_ENABLE_SAMPLE_SOLVERS=0` for private proxy)
-- Upstream baseline: `dennis6886/gga-agent-qwen-actor-and-background-coach` (Apache-2.0 lineage from nihilisticneuralnet / ozertuu)
+- Upstream baseline: `dennis6886/gga-agent-qwen-actor-and-background-coach` (Apache-2.0 lineage from `ozertuu/gga-agent-0-429` V21 / `nihilisticneuralnet`)
 
 ## Kernel
 - https://www.kaggle.com/code/akhilchintu987/gga-private-top1-actor-coach
-- Pushed **v1** via `scripts/build_and_push.py`
-- **Action required for LB:** open kernel → Save Version / wait for COMPLETE → **Submit to Competition** (rerun ~6h)
+- **v2** (`2026-12-17 05:45:23 UTC`): **COMPLETE** (418 s, `model=ready`, placeholder `submission.parquet` sha256 `5f52384572ba...`). Confirmed **0 differing cells** vs the local pre-v3 `submit_gga.ipynb` (same code as submission `59993005`, `0.349`). Not re-submitted because EDA exposed the `LEARNED[:400]` freeze bug and 5 protocol/parser bugs.
+- **v3** (`2026-12-18`, proof tag `gga-private-top1-v3`): **Pushed & `QUEUED`** on `NvidiaRtxPro6000` (`err=''`), kernel source slug updated to `ozertuu/gga-0-397-sglang-cache-builder`. Once `COMPLETE` (~7 min after dequeue), submit with:
+  ```powershell
+  .\.venv\Scripts\python.exe competitions\generalist-gaming-agent\scripts\poll_and_submit.py --wait-s 3600 --submit --version 3
+  ```
+
+## EDA & Diagnostic Summary (2026-12-18)
+Full report: `reports/eda_summary.md` | Plots: `reports/eda/01_leaderboard_distribution.png` .. `04_coach_memory_and_games.png` | Script: `src/run_eda.py`
+
+1. **Coach `LEARNED` freeze bug (CRITICAL, v2 regression)**: `merged[:400]` truncated from the *tail* instead of the *head*, permanently freezing `LEARNED` at turn **8 (2.00 min)** in a 40-turn (10-min) simulation — only **17.5%** of latest facts retained.
+2. **Digit hotkeys dropped (HIGH)**: `parse_program` split `nums` vs `words`, so `tap 1`, `tap 2`, `tap 3 4`, `press 5`, `hold 1 500` returned `[]` (`skip`) (`0/8` passed).
+3. **Markdown/case coach headers dropped (HIGH)**: `_read_advice` only matched plain uppercase `SCREEN:`, parsing `0/6` fields on `**SCREEN:**`, `**SCREEN**:`, `- SCREEN:`, and lowercase `screen:` (`6/30` total).
+4. **Right-mouse `hold` lost in `fmt_program` (MEDIUM)**: `hold rmb ...` omitted `rmb` on formatting, breaking `noop` memory and round-trip parsing (`0/3` passed).
+5. **Protocol/schema & scheduling mismatches (MEDIUM)**: `drag` single-tool checked `x1,y1` instead of `x,y` (dropped to `skip` in fallback); `scroll` in a chain clobbered all other ops (`0/2`); `>8` keys (`MAX_KEYS=8`) and non-ASCII `type` chars were refused by `gga.protocol.validate()` (29/240 fuzzed commands refused); sub-frame `20/30/40 ms` sequence durations caused **73 one-frame-rule shift frames** and **255.0 ms mean / 1,530 ms max** `committed_ms` error at FPS=20.
+6. **Early-freeze `UNSTICK` dormant**: With empty `self.notes` (before first coach reply), `UNSTICK` stayed off until `frozen >= 60`.
+7. **LB variance**: Top 50 median submission count is **40.5** (vs 4.0 overall); public runs show `0.332–0.409` spread on the 16-game set.
+
+## Paired Local Validation (`src/eval_harness.py` vs real `gga.protocol` & `gga.inputs`)
+Saved artifact: `reports/validation_v2_vs_v3.json`
+
+| Metric | `dennis_ref` | `v2_baseline` | `v3_improved` |
+|---|---:|---:|---:|
+| Command audit (pass/50) | 32/50 | 32/50 | **50/50** |
+| Fuzz 240 cmds (valid %) | 87.92% (29 ref) | 87.92% (29 ref) | **100.00% (0 ref)** |
+| Seq schedule shifts (frames) | 73 | 73 | **0** |
+| Seq mean `\|commit-actual\|` (ms) | 255.0 | 255.0 | **0.0** |
+| Seq max `\|commit-actual\|` (ms) | 1,530 | 1,530 | **0** |
+| `LEARNED` latest retention (40 turns) | 100.0% (overwrites) | 17.5% (frozen @ t=8) | **100.0% (ring buffer)** |
+| Coach markdown/case fields (/30) | 6/30 | 6/30 | **30/30** |
+| Controller sandbox (/7) | 7/7 | 7/7 | **7/7** |
+| E2E early unstick step (empty notes) | None (>20) | None (>20) | **13** |
+| E2E markdown notes + score parsed | False | False | **True** |
+| E2E `drag` tool / `commit > 0` | `sequence` / True | `sequence` / True | **`drag` / True** |
+
+Smoke checks also passing: `scripts/latency_stability_check.py`, `scripts/private_proxy_smoke.py`, and AST validation of all 22/22 code cells in `notebooks/submit_gga.ipynb`.
 
 ## Targets
 | Gate | Target | Status |
 |---|---|---|
-| First submit | On board, server healthy | kernel v1 pushed (QUEUED on RTX Pro 6000); click **Submit to Competition** after COMPLETE |
-| Week 2 public | ≥ ~0.38 | pending |
+| First submit | On board, server healthy | **Done** — ref `59993005`, Public **`0.349`** (#1,243 / 3,055) |
+| Week 2 public | ≥ ~0.38 | **v3 pushed (`QUEUED`)** — submit on COMPLETE (~6h rerun) |
 | Mid campaign | Public ≥ ~0.45 + rising solver-off proxy | pending |
 | Finals | 2 selected; private-first | pending — deadline Mar 1 2027 |
 
 ## Submit ladder
 | Ver | Date | Public | Solver-off proxy | Notes | Finalist? |
 |---|---|---|---|---|---|
-| v1 | 2026-12-16 | pending | pending | Initial fork + ACT_SECONDS=0.0 + LEARNED merge | |
+| v1/v2 | 2026-12-17 | `0.349` | — | ref=`59993005` (`scriptVersionId=383957760`); had `LEARNED[:400]` freeze + protocol bugs | |
+| v3 | 2026-12-18 | queued | 50/50 harness | Pushed & `QUEUED` on RTX PRO 6000; submit via `poll_and_submit.py` once `COMPLETE` | |
 
 ## Ablation log
 | Change | Expect | Result |
 |---|---|---|
-| ACT_SECONDS 0.25 → 0.0 | Faster cadence on live genres | in v1 |
-| Append-only LEARNED merge | Less coach amnesia | in v1 |
+| `ACT_SECONDS` 0.25 → 0.0 | Faster cadence when reply < 150 ms | in v1/v2 (`0.349`); kept in v3 |
+| Append-only `LEARNED` (`[:400]` head-cut) | Less coach amnesia | **Bug found in EDA**: froze at turn 8 (17.5% latest kept) |
 | `GGA_ENABLE_SAMPLE_SOLVERS` flag | Private proxy mode | local smoke OK |
+| v3 tail-clause `LEARNED` ring buffer | Keep newest + prior facts within 400 chars | **17.5% → 100.0%** latest retained |
+| v3 markdown/case coach header parser | Stop dropping bold/bullet coach updates | **6/30 → 30/30** parsed |
+| v3 digit hotkeys + RMB `fmt` + `drag`/`scroll` + `MAX_KEYS=8` + ASCII `type` | Eliminate silent drops & protocol refusals | **32/50 → 50/50** cmd; **87.92% → 100.00%** fuzz (29 → 0 refusals) |
+| v3 50 ms frame-aligned `sequence` + `drag` commit | Eliminate one-frame-rule shifts | **73 → 0** shifts; **255 → 0 ms** mean error |
+| v3 early-freeze `UNSTICK` when `notes` empty | Escape opening menus before first coach reply | Fires at step **13** (vs 60+) |
+
+## Next Steps
+1. Poll `akhilchintu987/gga-private-top1-actor-coach` v3 until `COMPLETE`, then submit `submission.parquet` (`poll_and_submit.py --submit --version 3`).
+2. Compare v3 Public LB against `0.349` (and consider a second repeat seed given `~0.03–0.05` LB variance, since 5/5 daily quota is open).
+3. Next high-leverage private-LB iteration (v4): investigate `ozertuu/gga-agent-0-429` V21+ / `kindasomethin` turn-mode handling for **keyboard-only** turn-based games (excluding 2048/merge heuristics), plus richer controller telemetry (`s.lead` adoption) and multi-turn `obs.program_left_s` / `obs.held` feedback in `_act_prompt`.
 
 ## Finalist policy
 Use `python scripts/finals_select.py --mark vA vB` (max 2). Prefer highest solver-off proxy among healthy runs; never public-only.
@@ -40,3 +93,4 @@ Use `python scripts/finals_select.py --mark vA vB` (max 2). Prefer highest solve
 ## Links
 - Competition: https://www.kaggle.com/competitions/generalist-gaming-agent
 - Playbook: `TOP1_PLAYBOOK.md`
+- EDA report: `reports/eda_summary.md`

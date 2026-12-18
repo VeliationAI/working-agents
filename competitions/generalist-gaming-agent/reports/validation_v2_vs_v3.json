@@ -1,0 +1,185 @@
+[
+  {
+    "variant": "dennis_ref",
+    "cmd_pass": "32/50",
+    "cmd_passed_n": 32,
+    "cmd_total_n": 50,
+    "cmd_by_cat": {
+      "basic_mouse": "9/9",
+      "basic_keys": "15/15",
+      "digit_hotkeys": "0/8",
+      "rmb_format": "0/3",
+      "scroll_chain": "0/2",
+      "drag_fallback": "0/1",
+      "key_cap": "0/2",
+      "type_unicode": "1/3",
+      "combo_chains": "5/5",
+      "empty_bad": "2/2"
+    },
+    "sched_seq_shifts": 73,
+    "sched_total_shifts": 73,
+    "sched_seq_mean_abs_diff_ms": 255.0,
+    "sched_seq_max_abs_diff_ms": 1530,
+    "learned_latest_retention_pct": 100.0,
+    "learned_first_dropped_turn": null,
+    "coach_md_fields_of_30": 6,
+    "coach_md_detail": {
+      "plain": 6,
+      "bold_key": 0,
+      "bold_colon": 0,
+      "bullet": 0,
+      "lowercase": 0
+    },
+    "fuzz_240_pass_pct": 87.92,
+    "fuzz_refusals": 29,
+    "fuzz_exceptions": 0,
+    "fuzz_samples": [
+      [
+        "hold Shift+ArrowRight+Digit7+f1+ArrowUp+Escape+ArrowLeft+9+2+0+a ; wait 0",
+        "sequence.steps[0].keys must have 0 to 8 items"
+      ],
+      [
+        "hold Space+f1+w+d+Digit7+0+Escape+ArrowRight+a+Mouse 464 3 400; wait 0; wait ",
+        "sequence.steps[0].keys must have 0 to 8 items"
+      ],
+      [
+        "move 895 945 ; hold d+a+f1+w+s+2+0+Digit7+3 250",
+        "sequence.steps[1].keys must have 0 to 8 items"
+      ],
+      [
+        "type \u65e5\u672c\u8a9e",
+        "sequence.steps[0]: unknown key '\u65e5': use a printable character or a key name such"
+      ],
+      [
+        "hold a+s+1+Space+Digit7+Mouse 652 268 ; hold 1+f1+w+d+s+2+Shift+3+Space+rmb 596 565 ; tap ArrowLeft ",
+        "sequence.steps[1].keys must have 0 to 8 items"
+      ]
+    ],
+    "ctl_sandbox": "7/7",
+    "e2e": {
+      "early_unstick_step": null,
+      "early_unstick_ok": false,
+      "md_notes_populated": false,
+      "md_score_recorded": false,
+      "drag_tool": "sequence",
+      "drag_commit_pos": true,
+      "learned_has_gamma": true,
+      "learned_len_le_400": true
+    }
+  },
+  {
+    "variant": "v2_baseline",
+    "cmd_pass": "32/50",
+    "cmd_passed_n": 32,
+    "cmd_total_n": 50,
+    "cmd_by_cat": {
+      "basic_mouse": "9/9",
+      "basic_keys": "15/15",
+      "digit_hotkeys": "0/8",
+      "rmb_format": "0/3",
+      "scroll_chain": "0/2",
+      "drag_fallback": "0/1",
+      "key_cap": "0/2",
+      "type_unicode": "1/3",
+      "combo_chains": "5/5",
+      "empty_bad": "2/2"
+    },
+    "sched_seq_shifts": 73,
+    "sched_total_shifts": 73,
+    "sched_seq_mean_abs_diff_ms": 255.0,
+    "sched_seq_max_abs_diff_ms": 1530,
+    "learned_latest_retention_pct": 17.5,
+    "learned_first_dropped_turn": 8,
+    "coach_md_fields_of_30": 6,
+    "coach_md_detail": {
+      "plain": 6,
+      "bold_key": 0,
+      "bold_colon": 0,
+      "bullet": 0,
+      "lowercase": 0
+    },
+    "fuzz_240_pass_pct": 87.92,
+    "fuzz_refusals": 29,
+    "fuzz_exceptions": 0,
+    "fuzz_samples": [
+      [
+        "hold Shift+ArrowRight+Digit7+f1+ArrowUp+Escape+ArrowLeft+9+2+0+a ; wait 0",
+        "sequence.steps[0].keys must have 0 to 8 items"
+      ],
+      [
+        "hold Space+f1+w+d+Digit7+0+Escape+ArrowRight+a+Mouse 464 3 400; wait 0; wait ",
+        "sequence.steps[0].keys must have 0 to 8 items"
+      ],
+      [
+        "move 895 945 ; hold d+a+f1+w+s+2+0+Digit7+3 250",
+        "sequence.steps[1].keys must have 0 to 8 items"
+      ],
+      [
+        "type \u65e5\u672c\u8a9e",
+        "sequence.steps[0]: unknown key '\u65e5': use a printable character or a key name such"
+      ],
+      [
+        "hold a+s+1+Space+Digit7+Mouse 652 268 ; hold 1+f1+w+d+s+2+Shift+3+Space+rmb 596 565 ; tap ArrowLeft ",
+        "sequence.steps[1].keys must have 0 to 8 items"
+      ]
+    ],
+    "ctl_sandbox": "7/7",
+    "e2e": {
+      "early_unstick_step": null,
+      "early_unstick_ok": false,
+      "md_notes_populated": false,
+      "md_score_recorded": false,
+      "drag_tool": "sequence",
+      "drag_commit_pos": true,
+      "learned_has_gamma": true,
+      "learned_len_le_400": true
+    }
+  },
+  {
+    "variant": "v3_improved",
+    "cmd_pass": "50/50",
+    "cmd_passed_n": 50,
+    "cmd_total_n": 50,
+    "cmd_by_cat": {
+      "basic_mouse": "9/9",
+      "basic_keys": "15/15",
+      "digit_hotkeys": "8/8",
+      "rmb_format": "3/3",
+      "scroll_chain": "2/2",
+      "drag_fallback": "1/1",
+      "key_cap": "2/2",
+      "type_unicode": "3/3",
+      "combo_chains": "5/5",
+      "empty_bad": "2/2"
+    },
+    "sched_seq_shifts": 0,
+    "sched_total_shifts": 0,
+    "sched_seq_mean_abs_diff_ms": 0.0,
+    "sched_seq_max_abs_diff_ms": 0,
+    "learned_latest_retention_pct": 100.0,
+    "learned_first_dropped_turn": null,
+    "coach_md_fields_of_30": 30,
+    "coach_md_detail": {
+      "plain": 6,
+      "bold_key": 6,
+      "bold_colon": 6,
+      "bullet": 6,
+      "lowercase": 6
+    },
+    "fuzz_240_pass_pct": 100.0,
+    "fuzz_refusals": 0,
+    "fuzz_exceptions": 0,
+    "fuzz_samples": [],
+    "ctl_sandbox": "7/7",
+    "e2e": {
+      "early_unstick_step": 13,
+      "early_unstick_ok": true,
+      "md_notes_populated": true,
+      "md_score_recorded": true,
+      "drag_tool": "drag",
+      "drag_commit_pos": true,
+      "learned_has_gamma": true,
+      "learned_len_le_400": true
+    }
+  }
+]

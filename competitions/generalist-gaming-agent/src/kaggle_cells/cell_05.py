@@ -1056,7 +1056,7 @@ _VERBS = {'click', 'lclick', 'rclick', 'rightclick', 'dblclick', 'doubleclick', 
 
 def _pick_line(text):
     text = text.replace('`', ' ').replace('*', ' ')
-    m = re.search(r'ACT\s*:\s*([^\n]*)', text)
+    m = re.search(r'(?im)^\s*(?:[-•]\s*)?ACT\s*:\s*([^\n]*)', text)
     if m and m.group(1).strip():
         return m.group(1)
     for line in text.splitlines():
@@ -1096,10 +1096,14 @@ def parse_program(text):
                 dy = int(_clamp(int(nums[2]), -2000, 2000))
                 if dy != 0:
                     ops.append({'op': 'scroll', 'xy': xy(0), 'dy': dy})
-            elif verb in ('tap', 'press', 'key') and words:
-                keys = [norm_key(k) for w in words for k in w.split('+')]
-                keys = [k for k in keys if k]
-                n = _clamp(int(nums[0]), 1, 20) if nums else 1
+            elif verb in ('tap', 'press', 'key') and (words or (args and re.fullmatch(r'\d', args[0]))):
+                if args and re.fullmatch(r'\d', args[0]):
+                    keys = [args[0]]
+                    n = _clamp(int(float(args[1])), 1, 20) if len(args) >= 2 and _NUM.match(args[1]) else 1
+                else:
+                    keys = [norm_key(k) for w in words for k in w.split('+')]
+                    keys = [k for k in keys if k]
+                    n = _clamp(int(nums[0]), 1, 20) if nums else 1
                 if len(keys) == 1:
                     ops.append({'op': 'tap', 'key': keys[0], 'n': n})
                 elif keys:
@@ -1107,6 +1111,9 @@ def parse_program(text):
             elif verb in ('hold', 'keys') or (verb not in _VERBS and norm_key(toks[0]) and len(toks[0]) > 1):
                 if verb not in ('hold', 'keys'):
                     words = [toks[0]] + words
+                elif args and re.fullmatch(r'\d', args[0]):
+                    words = [args[0]] + [a for a in args[1:] if not _NUM.match(a)]
+                    nums = [float(a) for a in args[1:] if _NUM.match(a)]
                 keys, buttons = [], []
                 for w in words:
                     for k in w.split('+'):
@@ -1165,7 +1172,11 @@ def fmt_program(ops):
         elif k == 'tap':
             out.append(f"tap {o['key']}" + (f" {o['n']}" if o['n'] > 1 else ''))
         elif k == 'hold':
-            ks = '+'.join(o['keys'] + (['Mouse'] if 'left' in o['buttons'] else []))
+            ks = '+'.join(
+                o['keys']
+                + (['Mouse'] if 'left' in o['buttons'] else [])
+                + (['rmb'] if 'right' in o['buttons'] else [])
+            )
             s = f"hold {ks}"
             if o['xy']:
                 s += f" {o['xy'][0]} {o['xy'][1]}"
@@ -1239,8 +1250,10 @@ class Compiler:
                     return None
                 p['button'] = o['b']
             self.px, self.py = x, y
+            self.committed_ms = 100
             return Action('click', p)
         if o['op'] == 'tap' and o['n'] == 1 and t.has('press_key'):
+            self.committed_ms = 100
             return Action('press_key', {'key': o['key']})
         if o['op'] == 'move' and not o['ms'] and t.has('move'):
             x, y = self.pix(o['xy'])
@@ -1249,8 +1262,15 @@ class Compiler:
         if o['op'] == 'drag' and t.has('drag'):
             props = t.props('drag')
             (x1, y1), (x2, y2) = self.pix(o['xy']), self.pix(o['xy2'])
+            if not props or {'x', 'y', 'x2', 'y2'} <= props:
+                self.px, self.py = x2, y2
+                steps_est = max(1, int(_math.ceil(_math.hypot(x2 - x1, y2 - y1) / 20.0)))
+                self.committed_ms = min(MAX_PROGRAM_MS, 100 + steps_est * 50)
+                return Action('drag', {'x': x1, 'y': y1, 'x2': x2, 'y2': y2})
             if {'x1', 'y1', 'x2', 'y2'} <= props:
                 self.px, self.py = x2, y2
+                steps_est = max(1, int(_math.ceil(_math.hypot(x2 - x1, y2 - y1) / 20.0)))
+                self.committed_ms = min(MAX_PROGRAM_MS, 100 + steps_est * 50)
                 return Action('drag', {'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2})
         if o['op'] == 'scroll' and t.has('scroll'):
             props = t.props('scroll')
@@ -1259,14 +1279,14 @@ class Compiler:
             p = {}
             if not props or 'x' in props:
                 p['x'], p['y'] = x, y
-            if not props or 'delta_y' in props:
-                p['delta_y'] = int(o['dy'])
-            elif 'dy' in props:
+            if not props or 'dy' in props:
                 p['dy'] = int(o['dy'])
-            if 'delta_x' in req:
-                p['delta_x'] = 0
-            elif 'dx' in req:
+            elif 'delta_y' in props:
+                p['delta_y'] = int(o['dy'])
+            if 'dx' in req:
                 p['dx'] = 0
+            elif 'delta_x' in req:
+                p['delta_x'] = 0
             if p:
                 self.px, self.py = x, y
                 return Action('scroll', p)
@@ -1283,32 +1303,33 @@ class Compiler:
             if pos is not None:
                 self.px, self.py = pos
             ms = int(_clamp(ms, 0, self.t.max_dur))
-            steps.append({'keys': list(keys), 'buttons': list(buttons), 'x': self.px, 'y': self.py,
+            steps.append({'keys': list(keys)[:8], 'buttons': list(buttons), 'x': self.px, 'y': self.py,
                           'duration_ms': ms})
             total += ms
 
+        # 50 ms = 1 frame at FPS=20; align sub-frame durations to avoid one-frame-rule shifts.
         for i, o in enumerate(ops):
             if total >= MAX_PROGRAM_MS or len(steps) >= cap:
                 break
             last = i == len(ops) - 1
             k = o['op']
             if k == 'click':
-                add([], [], 20, self.pix(o['xy'])); add([], [o['b']], 50); add([], [], 40)
+                add([], [], 50, self.pix(o['xy'])); add([], [o['b']], 100); add([], [], 50)
             elif k == 'clicks':
-                add([], [], 20, self.pix(o['xy']))
+                add([], [], 50, self.pix(o['xy']))
                 for _ in range(o['n']):
-                    add([], ['left'], 30); add([], [], 30)
+                    add([], ['left'], 50); add([], [], 50)
             elif k == 'move':
-                add([], [], max(40, o['ms']), self.pix(o['xy']))
+                add([], [], max(50, o['ms']), self.pix(o['xy']))
             elif k == 'drag':
                 (x1, y1), (x2, y2) = self.pix(o['xy']), self.pix(o['xy2'])
-                add([], [], 30, (x1, y1)); add([], ['left'], 60, (x1, y1))
+                add([], [], 50, (x1, y1)); add([], ['left'], 50, (x1, y1))
                 for j in range(1, 7):
-                    add([], ['left'], 30, (x1 + (x2 - x1) * j // 6, y1 + (y2 - y1) * j // 6))
-                add([], ['left'], 60, (x2, y2)); add([], [], 30)
+                    add([], ['left'], 50, (x1 + (x2 - x1) * j // 6, y1 + (y2 - y1) * j // 6))
+                add([], ['left'], 50, (x2, y2)); add([], [], 50)
             elif k == 'tap':
                 for _ in range(o['n']):
-                    add([o['key']], [], 70); add([], [], 40)
+                    add([o['key']], [], 50); add([], [], 50)
             elif k == 'hold':
                 ms = o['ms'] if o['ms'] is not None else (TRAIL_HOLD_MS if last else 300)
                 if last and o['ms'] is None:
@@ -1317,22 +1338,24 @@ class Compiler:
             elif k == 'wait':
                 add([], [], o['ms'])
             elif k == 'scroll':
-                add([], [], 30, self.pix(o['xy']))
+                add([], [], 50, self.pix(o['xy']))
                 skey = 'PageDown' if o['dy'] >= 0 else 'PageUp'
                 if not NAMED_KEYS or skey in NAMED_KEYS:
-                    add([skey], [], 60); add([], [], 30)
+                    add([skey], [], 50); add([], [], 50)
             elif k == 'clear':
                 ctrl = 'Control' if (not NAMED_KEYS or 'Control' in NAMED_KEYS) else None
                 bs = 'Backspace' if (not NAMED_KEYS or 'Backspace' in NAMED_KEYS) else None
                 if ctrl and bs:
-                    add([ctrl, 'a'], [], 45); add([], [], 20); add([bs], [], 45); add([], [], 20)
+                    add([ctrl, 'a'], [], 50); add([], [], 50); add([bs], [], 50); add([], [], 50)
                 if bs:
                     for _ in range(8):
-                        add([bs], [], 25); add([], [], 15)
+                        add([bs], [], 50); add([], [], 50)
             elif k == 'type':
                 for ch in o['text']:
+                    if not (' ' <= ch <= '~'):
+                        continue
                     key = 'Space' if ch == ' ' else (ch.lower() if ch.isalpha() else ch)
-                    add([key], [], 50); add([], [], 30)
+                    add([key], [], 50); add([], [], 50)
         steps.append({'keys': [], 'buttons': [], 'x': self.px, 'y': self.py, 'duration_ms': 0})  # release all
         self.committed_ms = max(0, total - open_ms)
         if self.t.step_fields:
@@ -1354,7 +1377,7 @@ class Compiler:
         if o['op'] == 'hold' and o['keys']:
             props = t.props('hold_keys')
             if 'hold_keys' in t.schemas and 'keys' in props:
-                p = {'keys': o['keys']}
+                p = {'keys': list(o['keys'])[:8]}
                 for name in ('duration_ms', 'ms', 'duration'):
                     if name in props:
                         p[name] = o['ms'] if o['ms'] is not None else TRAIL_HOLD_MS
@@ -1369,9 +1392,8 @@ class Compiler:
     def compile(self, ops, use_sequence):
         if not ops:
             return Action('skip')
-        if len(ops) == 1 or any(o['op'] == 'scroll' for o in ops):
-            target_op = next((o for o in ops if o['op'] == 'scroll'), ops[0])
-            a = self.single(target_op)
+        if len(ops) == 1:
+            a = self.single(ops[0])
             if a is not None:
                 return a
         if use_sequence and self.t.has('sequence'):
@@ -1736,7 +1758,9 @@ class QwenAgent:
         self.win_active = 0.0
 
         if (self.frozen >= UNSTICK_AFTER and self.frozen % 2 == 0
-                and (coach_reads_menu(self.notes) or (self.frozen >= 60 and self.frozen % 8 == 0))):
+                and (coach_reads_menu(self.notes)
+                     or (not self.notes and self.frozen >= 12 and self.frozen % 4 == 0)
+                     or (self.frozen >= 60 and self.frozen % 8 == 0))):
             self.mode = 'unstick'
             text = UNSTICK[self.unstick_i % len(UNSTICK)]
             self.unstick_i += 1
@@ -1769,7 +1793,7 @@ class QwenAgent:
         self.last_action = f'[{self.mode}] {cmd}'
         entry = {'t': el, 'cmd': cmd, 'change': None, 'active': 0.0, 'key': skey if ops else None,
                  'ops': ops if self.mode in ('act', 'repeat') and ops else None,
-                 'commit': min(comp.committed_ms / 1000.0, COMMIT_MAX_S) if action.tool == 'sequence' else 0.0}
+                 'commit': min(comp.committed_ms / 1000.0, COMMIT_MAX_S) if action.tool in ('sequence', 'drag') else 0.0}
         self.log.append(entry)
         self.next_entry = entry
         return action
@@ -2000,24 +2024,36 @@ class QwenAgent:
     def _read_advice(self, out, el, *, allow_actions=True):
         fields = {}
         for line in out.splitlines():
-            m = re.match(r'\s*(SCREEN|SCORE|LEARNED|PLAN|MODE|ACT)\s*:\s*(.*)', line)
+            m = re.match(
+                r'^\s*(?:[-*•]\s*|\d+[.)]\s*)?\*{0,2}\s*(SCREEN|SCORE|LEARNED|PLAN|MODE|ACT)\s*\*{0,2}\s*:\s*\*{0,2}\s*(.*)',
+                line,
+                re.I,
+            )
             if m:
-                fields[m.group(1)] = m.group(2).strip()
-        # Coach-amnesia fix: append new LEARNED clauses onto the previous verified line.
+                val = m.group(2).strip()
+                if val.endswith('**') and val.count('**') % 2 == 1:
+                    val = val[:-2].strip()
+                fields[m.group(1).upper()] = val
+        # Coach-amnesia fix (v3): recency-preserving tail-clause ring buffer (drops oldest, never freezes).
         prev_learned = ''
         if self.journal:
             prev_learned = self.journal[-1][1].get('LEARNED', '') or ''
         new_learned = (fields.get('LEARNED') or '').strip()
         if new_learned:
-            merged = prev_learned.strip()
+            clauses = [c.strip() for c in re.split(r'[.;]\s*', prev_learned) if c.strip()]
+            seen = {c.lower() for c in clauses}
             for clause in re.split(r'[.;]\s*', new_learned):
                 clause = clause.strip()
                 if not clause:
                     continue
-                if not merged:
-                    merged = clause
-                elif clause.lower() not in merged.lower():
-                    merged = (merged.rstrip('. ') + '. ' + clause).strip()
+                low = clause.lower()
+                if low in seen:
+                    clauses = [c for c in clauses if c.lower() != low]
+                clauses.append(clause)
+                seen.add(low)
+            while len(clauses) > 1 and len('. '.join(clauses)) > JOURNAL_FIELD_MAX:
+                clauses.pop(0)
+            merged = '. '.join(clauses).strip()
             fields['LEARNED'] = merged[:JOURNAL_FIELD_MAX]
         notes = [f'{k}: {fields[k][:JOURNAL_NOTE_MAX]}' for k in ('SCREEN', 'LEARNED', 'PLAN') if fields.get(k)]
         kept = {k: fields[k][:JOURNAL_FIELD_MAX] for k in ('SCREEN', 'SCORE', 'LEARNED', 'PLAN', 'MODE', 'ACT')

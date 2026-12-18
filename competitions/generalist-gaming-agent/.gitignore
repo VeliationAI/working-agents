@@ -1,5 +1,9 @@
 refs/
+data/
 kaggle/push/
+kaggle/kernel_output/
+kaggle/_meta_check/
+kaggle/_lb/
 __pycache__/
 *.pyc
 .pytest_cache/

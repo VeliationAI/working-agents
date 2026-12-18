@@ -32,7 +32,7 @@ def main() -> None:
         "keywords": ["gpu", "competition"],
         "dataset_sources": ["dfranzen/pennyroyal-v253"],
         "competition_sources": ["generalist-gaming-agent"],
-        "kernel_sources": ["ozertuu/gga-sglang-cache-builder"],
+        "kernel_sources": ["ozertuu/gga-0-397-sglang-cache-builder"],
         "model_sources": [
             "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
             "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1",
