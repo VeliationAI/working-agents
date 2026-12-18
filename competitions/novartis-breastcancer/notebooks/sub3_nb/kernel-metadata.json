@@ -1,0 +1,17 @@
+{
+  "id": "akhilchintu987/novartis-bc-v3-twohead-compact-ensemble",
+  "title": "novartis-bc-v3-twohead-compact-ensemble",
+  "code_file": "novartis_sub3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [
+    "novartis-breastcancer"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,47 @@
+cox_tight_a1                     p= 64 | all=0.6480 rct=0.6443 cmp=0.6550 nsai=0.6246 yng=0.5998 fulv=0.6560 |  1.3s
+cox_tight_a3                     p= 64 | all=0.6459 rct=0.6426 cmp=0.6522 nsai=0.6230 yng=0.5993 fulv=0.6557 |  1.2s
+cox_compact_a2                   p=122 | all=0.6511 rct=0.6478 cmp=0.6608 nsai=0.6280 yng=0.6084 fulv=0.6632 |  1.9s
+cox_compact_a5                   p=122 | all=0.6486 rct=0.6463 cmp=0.6572 nsai=0.6262 yng=0.6070 fulv=0.6623 |  1.7s
+rank_tight_a0.5                  p= 64 | all=0.6493 rct=0.6454 cmp=0.6554 nsai=0.6278 yng=0.5969 fulv=0.6522 |  9.2s
+rank_tight_a1.5                  p= 64 | all=0.6462 rct=0.6422 cmp=0.6524 nsai=0.6243 yng=0.5940 fulv=0.6536 |  7.0s
+rank_compact_a1.0                p=122 | all=0.6514 rct=0.6475 cmp=0.6582 nsai=0.6294 yng=0.6047 fulv=0.6577 | 10.9s
+dt_tight_C0.01                   p= 64 | all=0.6461 rct=0.6410 cmp=0.6518 nsai=0.6224 yng=0.5986 fulv=0.6487 |  1.7s
+dt_compact_C0.005                p=122 | all=0.6480 rct=0.6426 cmp=0.6573 nsai=0.6241 yng=0.6071 fulv=0.6529 |  2.8s
+km_ridge_tight_a300              p= 64 | all=0.6479 rct=0.6438 cmp=0.6542 nsai=0.6270 yng=0.5959 fulv=0.6452 |  1.7s
+km_ridge_compact_a800            p=122 | all=0.6507 rct=0.6466 cmp=0.6585 nsai=0.6290 yng=0.6048 fulv=0.6543 |  2.2s
+borda_ridge_tight_a300           p= 64 | all=0.6480 rct=0.6440 cmp=0.6546 nsai=0.6277 yng=0.5952 fulv=0.6437 |  1.9s
+mart_ridge_tight_a300            p= 64 | all=0.6462 rct=0.6419 cmp=0.6505 nsai=0.6244 yng=0.5961 fulv=0.6459 |  1.6s
+na_ridge_tight_a300              p= 64 | all=0.6462 rct=0.6419 cmp=0.6505 nsai=0.6244 yng=0.5961 fulv=0.6459 |  1.7s
+xgb_cox_tight_d1                 p= 64 | all=0.6328 rct=0.6284 cmp=0.6437 nsai=0.6077 yng=0.5786 fulv=0.6471 |  6.3s
+xgb_cox_tight_d2                 p= 64 | all=0.6353 rct=0.6328 cmp=0.6448 nsai=0.6127 yng=0.5812 fulv=0.6467 |  5.9s
+xgb_cox_compact_d2               p=122 | all=0.6324 rct=0.6302 cmp=0.6425 nsai=0.6084 yng=0.5826 fulv=0.6494 |  8.9s
+xgb_cox_compact_d3               p=122 | all=0.6336 rct=0.6334 cmp=0.6432 nsai=0.6130 yng=0.5841 fulv=0.6514 |  8.2s
+xgb_cox_s2ns_d2                  p=186 | all=0.6305 rct=0.6281 cmp=0.6388 nsai=0.6046 yng=0.5836 fulv=0.6544 |  8.6s
+xgb_aft_norm_tight_d2            p= 64 | all=0.6321 rct=0.6293 cmp=0.6396 nsai=0.6119 yng=0.5797 fulv=0.6321 |  6.2s
+xgb_aft_log_tight_d2             p= 64 | all=0.5000 rct=0.5000 cmp=0.5000 nsai=0.5000 yng=0.5000 fulv=0.5000 |  4.1s
+xgb_aft_ext_tight_d2             p= 64 | all=0.4916 rct=0.5055 cmp=0.4729 nsai=0.5014 yng=0.4723 fulv=0.4841 |  5.0s
+xgb_aft_norm_compact_d2          p=122 | all=0.6304 rct=0.6276 cmp=0.6365 nsai=0.6065 yng=0.5818 fulv=0.6419 |  7.9s
+cb_cox_tight_d2                  p= 64 | all=0.6253 rct=0.6233 cmp=0.6419 nsai=0.5997 yng=0.5883 fulv=0.6369 | 15.2s
+cb_cox_tight_d3                  p= 64 | all=0.6296 rct=0.6275 cmp=0.6423 nsai=0.6068 yng=0.5861 fulv=0.6351 | 19.7s
+cb_cox_compact_d3                p=122 | all=0.6341 rct=0.6334 cmp=0.6437 nsai=0.6092 yng=0.5938 fulv=0.6448 | 35.7s
+cb_cox_s2ns_d3                   p=186 | all=0.6329 rct=0.6307 cmp=0.6429 nsai=0.6054 yng=0.5895 fulv=0.6500 | 43.2s
+cb_aft_norm_tight_d3             p= 64 | all=0.6450 rct=0.6394 cmp=0.6531 nsai=0.6209 yng=0.5990 fulv=0.6535 | 25.9s
+cb_aft_log_tight_d3              p= 64 | all=0.6376 rct=0.6318 cmp=0.6416 nsai=0.6125 yng=0.5910 fulv=0.6465 | 21.2s
+lgb_km_tight                     p= 64 | all=0.6362 rct=0.6337 cmp=0.6424 nsai=0.6171 yng=0.5869 fulv=0.6457 |  6.7s
+lgb_borda_tight                  p= 64 | all=0.6362 rct=0.6338 cmp=0.6417 nsai=0.6166 yng=0.5872 fulv=0.6451 |  6.4s
+lgb_mart_tight                   p= 64 | all=0.6355 rct=0.6315 cmp=0.6408 nsai=0.6132 yng=0.5861 fulv=0.6424 | 10.7s
+lgb_na_tight                     p= 64 | all=0.6355 rct=0.6315 cmp=0.6408 nsai=0.6132 yng=0.5861 fulv=0.6424 | 11.5s
+lgb_borda_compact                p=122 | all=0.6346 rct=0.6325 cmp=0.6409 nsai=0.6152 yng=0.5876 fulv=0.6500 | 12.2s
+et_mart_tight                    p= 64 | all=0.6368 rct=0.6361 cmp=0.6433 nsai=0.6214 yng=0.5843 fulv=0.6292 | 21.4s
+et_km_tight                      p= 64 | all=0.6374 rct=0.6361 cmp=0.6430 nsai=0.6221 yng=0.5837 fulv=0.6332 | 20.9s
+et_borda_tight                   p= 64 | all=0.6391 rct=0.6374 cmp=0.6451 nsai=0.6231 yng=0.5848 fulv=0.6375 | 17.4s
+et_mart_compact                  p=122 | all=0.6394 rct=0.6408 cmp=0.6440 nsai=0.6264 yng=0.5926 fulv=0.6326 | 18.6s
+et_borda_s2ns                    p=186 | all=0.6392 rct=0.6398 cmp=0.6416 nsai=0.6242 yng=0.5927 fulv=0.6417 | 21.9s
+rf_borda_tight                   p= 64 | all=0.6371 rct=0.6382 cmp=0.6401 nsai=0.6219 yng=0.5930 fulv=0.6456 | 17.5s
+cox_s2ns_a5                      p=186 | all=0.6449 rct=0.6435 cmp=0.6531 nsai=0.6236 yng=0.6054 fulv=0.6630 |  2.4s
+cox_s2ns_a10                     p=186 | all=0.6417 rct=0.6404 cmp=0.6488 nsai=0.6204 yng=0.6018 fulv=0.6608 |  2.4s
+cox_s2full_a10                   p=354 | all=0.6385 rct=0.6354 cmp=0.6466 nsai=0.6124 yng=0.6004 fulv=0.6541 |  4.7s
+
+BLEND_S1_ZSCORE                        | all=0.6474 rct=0.6438 cmp=0.6544
+
+BLEND_S1_RANK                          | all=0.6472 rct=0.6436 cmp=0.6537
