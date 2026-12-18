@@ -1,11 +1,11 @@
 # S6E12 status — path to top-10
 
-**Best public so far: 0.83900** (`submission_cons_top5.csv` — part4-family + FO rank mean)  
-**Prior rank:** #236 / 2,096 (team Akhil Vydyula; live top-20 checked 2026-12-18 UTC)  
-**Top-10 threshold (2026-12-18):** **0.83925** (Alexander Biller / Mitul)  
+**Best public so far: 0.83907** (+0.00007 vs prior `0.83900`; tied across `submission_part4_pure.csv`, `submission_part4_family_adapt.csv`, and `submission_adaptive_p4f72_ad20_v4908.csv`)  
+**Live rank:** **#134 / 2,167** (top 6.2%, team Akhil Vydyula; up from #236 / 2,096; 127 teams strictly > `0.83907`, 43 teams at `0.83907`; checked 2026-12-18 19:14 UTC)  
+**Top-10 threshold (2026-12-18):** **0.83928** (Altan Sener; #11–#12 at `0.83925`)  
 **Public #1 (2026-12-18):** **0.84164** (URAD) — large jump; not explained by 0.83907 notebooks  
-**Gap to top-10:** **0.00025** (0.83900 → 0.83925)  
-**Daily limit:** **5 / 5 remaining** on 2026-12-18 UTC window (prior v5–v9 were on 2026-12-17; EDA-v2 not submitted since it is below the public-stack baseline).
+**Gap to top-10:** **0.00021** (`0.83907` → `0.83928`) | **Gap to #1:** **0.00257** (`0.83907` → `0.84164`)  
+**Daily limit:** **0 / 5 remaining** on 2026-12-18 UTC window (v10–v14 submitted 2026-12-18; resets 2026-12-19 00:00 UTC).
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
 
@@ -51,6 +51,17 @@ See `reports/eda_summary.md` and `reports/eda/01–04_*.png` (`src/run_eda.py`).
 
 Logistic-on-ranks of Super+s133+FieldLLR+GIRAFFE+own: **OOF 0.83749** (worse than Super alone — collinear, skip).
 
+## Submit log (2026-12-18 UTC)
+| Slot | Ref | File | Description | Public LB | Status |
+|---:|---|---|---|---:|---|
+| 1 | `60075673` | `submission_part4_pure.csv` | v10 part4 pure (265-OOF GenTF bag, ~0.83907 family) | **0.83907** | COMPLETE |
+| 2 | `60075713` | `submission_p4_fo_r95.csv` | v11 part4 0.95 + FO 0.05 rank blend (playbook #2) | 0.83905 | COMPLETE |
+| 3 | `60075758` | `submission_part4_family_adapt.csv` | v12 part4-family 0.80 + adaptive2 (0.83905) 0.20 rank blend | **0.83907** | COMPLETE |
+| 4 | `60075778` | `submission_foalt_v49_refinement.csv` | v13 FO alt `v49_refinement` pure (playbook #5 probe, `corr_p4=0.99985`) | 0.83897 | COMPLETE |
+| 5 | `60075828` | `submission_adaptive_p4f72_ad20_v4908.csv` | v14 adaptive rank blend: `0.72 p4_family + 0.20 adaptive2 + 0.08 fo_v49` | **0.83907** | COMPLETE |
+
+*Note:* `submission_p4_fo_r90.csv` (playbook #3) and `submission_cons_top5.csv` (playbook #4, already submitted as v6) were intentionally skipped after Slot 2 confirmed `fo_main` monotonically degrades `part4_pure` (`0.83907` → `0.83905` at 5%, `0.83900` at 20%, `0.83889` at 40%, `0.83824` at 100%).
+
 ## Submit log (2026-12-17)
 | File | Public LB | Note |
 |---|---|---|
@@ -62,31 +73,31 @@ Logistic-on-ranks of Super+s133+FieldLLR+GIRAFFE+own: **OOF 0.83749** (worse tha
 | `submission_fo_super_r90.csv` | 0.83835 | FO-heavy residual hurt |
 
 ## What worked
-- Public **part4-family** notebooks (~0.83907 advertised) dominate current LB ceiling for us
-- Small FO residual into part4-family (top5) beat FO-heavy and Super-alone
-- Super-Bank is strong alone (0.83882) but below part4 consensus
+- Public **part4-family** pure (`submission_part4_pure.csv`) hit **`0.83907`** (+0.00007 over `cons_top5`)
+- Blending **`adaptive-2-samet-gentf-0-83905`** at 20% (`submission_part4_family_adapt.csv`, `corr_p4=0.999991`, `mean|dRank|=265.5`) held **`0.83907`** despite substantial diversity (unlike `fo_main` which dropped `-0.00002` at just 5%)
+- **FO alt `v49_refinement`** scored **`0.83897`** (+0.00073 vs `fo_main` `0.83824`), confirming `fo_main` is an outlier inside the FO notebook output
+- **3-way adaptive rank blend** (`submission_adaptive_p4f72_ad20_v4908.csv`: `0.72 p4_family + 0.20 adaptive2 + 0.08 fo_v49`) held **`0.83907`** (`corr_p4=0.999988`) and serves as a strong, diverse final-selection candidate alongside pure `part4`
+- Super-Bank is strong alone (`0.83882`) but below part4 consensus and `v49_refinement`
 
 ## What did not
-- FO notebook `submission.csv` is **not** a 0.83903 file for us (0.83824)
+- FO notebook `submission.csv` (`fo_main`) is **not** a `0.83903` file (`0.83824`) and **monotonically hurts** `part4_pure` even at 5% weight (`0.83907` → `0.83905`)
+- Note: `part4_pure`, `part4_hal_only`, `who`, and `nontree` notebook outputs all have `corr_p4 = 1.000000` (`(1-r)*1e5 = 0.00`); `giraffe_v4` is `0.999998` (`mean|dRank|=109.9`) with residual orthogonal to `adaptive2` (`r=+0.052`)
 - Hand FE / naive FO+super+s133 ledger (prior 0.83873)
 - Own LGB/XGB do **not** add to Super-Bank (`adds_anything` ≈ tie)
 - Stacking all unique OOF members with logit-on-ranks **hurt** vs Super (0.83749 < 0.83772)
 
-## Next submit window — exact playbook
-`python -m src.top_playbook` then `--submit` when quota opens (also `python -m src.build_next_subs`):
+## Next submit window — 2026-12-19 UTC (5 / 5 once reset)
+1. **Fresh public-kernel / #1-regime hunt** — break past the `0.83907` public ceiling (gap to `#10` is `0.00021`; 43 teams tied at `0.83907`)
+2. **`submission_giraffe_v4_pure.csv`** — untested pure `0.83907` HybGen (`mean|dRank|=109.9` vs `part4`, orthogonal residual to `adaptive2`)
+3. **Closer FO-alt probes** — `submission_foalt_giraffe_family_contrast.csv` (`corr_p4=0.999939`) or `submission_foalt_frontier_extension.csv` (`corr_p4=0.999884`) to see if any beat `v49_refinement` (`0.83897`)
+4. **Weight sweep on `adaptive2` & `part4`** — test `0.60–0.65 part4_family + 0.35–0.40 adaptive2` (or `adaptive2` raw) if no stronger `0.83910+` source emerges
+5. **Only submit new OOF-validated members** that improve nested CV over Super-Bank (`0.83772`) / `who` (`0.83778`)
 
-1. `submission_part4_pure.csv` — Part-4 bag alone (~0.83907 claimed; **untested**)
-2. `submission_p4_fo_r95.csv` — part4 0.95 + FO 0.05 rank
-3. `submission_p4_fo_r90.csv` — part4 0.90 + FO 0.10 rank
-4. `submission_cons_top5.csv` — known **0.83900** floor
-5. FO alt that differs from FO main: `submission_foalt_leader_wide_blend.csv` / `local_pair_final` / `v49_refinement`
-
-## Next ablation (to close 0.00014 → top-10)
-1. **Submit part4 pure** — if it lands ≥0.83907, gap shrinks to ~0.00007; may need one more nudge for #10
-2. **Probe FO alts** — notebook ships 25+ CSVs; main file flopped; find which one actually scored 0.83903
+## Next ablation (to close 0.00021 → top-10)
+1. **Hunt #1 (0.84164) / #10 (0.83928) method** — public kernels cap at `0.83907`; breaking into top-10 requires a genuinely new signal (post-processing, newer OOF bank, synthetic-data artifact/leak, or high-diversity neural/foundation model)
+2. **Probe closer FO alts** — `v49_refinement` already hit `0.83897`; check `giraffe_family_contrast` / `frontier_extension` / `orthogonal_peer_contrast` (`(1-r)*1e5 = 5.7–11.6`)
 3. **adds_anything on Field-LLR / FO10** into Super-Bank (bank README claims +0.00001 on 470-stack) — tiny but directional
-4. **Hunt #1 (0.84164) method** — public kernels still advertise 0.83907; #1 is a different regime (likely private OOF / newer bank)
-5. Multi-seed GenTF / RealMLP only if GPU time; shallow GBDT alone will not beat public stacks
+4. Multi-seed GenTF / RealMLP only if GPU time; shallow GBDT alone will not beat public stacks
 
 ## Selected for final (when ready)
-Keep **cons_top5 (0.83900)** + best of next window’s part4-pure / p4-FO residual / FO-alt probes.
+Keep **`submission_adaptive_p4f72_ad20_v4908.csv` (`0.83907`, ref `60075828`)** (most diverse 3-way ensemble) + **`submission_part4_pure.csv` (`0.83907`, ref `60075673`)** (or `submission_part4_family_adapt.csv`, ref `60075758`).
