@@ -1,54 +1,111 @@
 # Status — Novartis Breast Cancer Progression Prediction (`novartis-breastcancer`)
 
-Last updated: **2026-12-17** (UTC-5)
+Last updated: **2026-12-18** (UTC-5)
 
 ## Competition Metadata
 - **URL**: [novartis-breastcancer](https://www.kaggle.com/competitions/novartis-breastcancer/overview)
 - **Type / Prize**: Featured, Code Competition (`isKernelsSubmissionsOnly = True`), `$50,000 USD` (1st `$12k`, 2nd `$10k`, 3rd `$8k`, 4th–7th `$5k`)
 - **Status**: **Active** (launched `2026-12-17T18:29:21Z`)
 - **Deadlines**: Entry & team merger `2027-03-11T23:59:00Z` | Final `2027-03-18T23:59:00Z`
-- **Rules**: CPU/GPU notebook `<= 9h`, internet off, freely & publicly available external data allowed, max team size `5`, **3 submissions/day** (`3/3` used today; `0` remaining until next UTC reset)
+- **Rules**: CPU/GPU notebook `<= 9h`, internet off, freely & publicly available external data allowed, max team size `5`, **3 submissions/day**
+- **Quota**: **`0 / 3` remaining** for `2026-12-18` (prior subs `60040434`, `60041864`, `60042638` submitted `03:23–04:28 UTC`). **Next reset: `2026-12-19 00:00 UTC` (7:00 PM EST)**.
 - **Task**: Day-99 landmark survival ranking (`PROGRESSDAY > 99`, features `<= Day 99`)
 - **Metric**: **Domain-Stratified Harrell's C-index** (higher is better): `0.5 * C(STUDYTYPE=1) + 0.5 * C(STUDYTYPE=2)`
-- **Data**: `train.csv` `n = 1,146` (all `STUDYTYPE = 2`, 606 events / 540 censored); hidden test `~920` (`~346` `STUDYTYPE = 1`, `~574` `STUDYTYPE = 2`), split **35% Public (~322 pts)** / **65% Private (~598 pts)**
+- **Data**: `train.csv` `n = 1,146` (100% `STUDYTYPE = 2`, 606 events / 540 censored); hidden test `~920` (`~346` `STUDYTYPE = 1`, `~574` `STUDYTYPE = 2`), split **35% Public (~322 pts)** / **65% Private (~598 pts)**. Note: no lab tables exist (`ECG`, `ECOG`, `PriorMED`, `PriorRAD`, `PriorSUR`, `QS1`, `QS2`, `VS` only — so no NLR/PLR/ALBI/eGFR/Ki67).
 
-## Leaderboard Bar (2026-12-17 snapshot, **455 ranked teams**)
+## Leaderboard Bar (2026-12-18 snapshot)
 Public LB is **displayed rounded to 2 decimals** (sorted internally by exact unrounded score):
-- **#1**: `Aarav Sinha` — **`0.71`** (6 subs; **71 teams tied at `0.71`**; `0.72` displayed would be sole #1)
-- **#10**: `Артем Коваленко` — **`0.71`** (3 subs)
-- **Score distribution**: `0.71` (71), `0.70` (122), `0.69` (127), `0.68` (70), `0.67` (32), `0.66` (18)
-- **Our current rank**: **`#127 / 455`** (`Akhil Vydyula`) — **`0.70`** (3/3 daily subs used)
-- **Gap to #1**: **`0.01` rounded** (~`0.005–0.015` exact C-index depending on internal tie-break; within the ~`0.020` SE of a 322-patient 50/50 stratified public LB)
+- **#1**: `Aarav Sinha` — **`0.71`** (78 teams tied at `0.71`; `0.72` displayed would be sole #1)
+- **Our current rank**: **`#135 / 474`** (`Akhil Vydyula`) — **`0.70`** (Sub 1 holds our best internal unrounded score)
+- **Gap to #1**: **`0.01` rounded** (~`0.005–0.015` exact C-index; inside the ~`0.020` SE of a 322-patient 50/50 stratified public LB)
+
+## Key V5 Breakthroughs (`2026-12-18`)
+1. **Preprocessing bug fix (`cont_only_clip`, `exp16b`)**: Sub 1–3 applied `clip_q=0.01` + `z_clip=5.0` to *all* columns including rare binary flags, truncating/zeroing 14 critical rare oncology risk factors (`metaloc3` zmax=9.72, `any_cns` 9.34, `ecog_x_liver` 8.69, `therapy_chemo` 8.68, `er_neg` 8.06, `v3_SAESOC_16_bin` 6.84, `pm_set_other` 6.44, `pr_neg_x_liver` 6.32, `pm_ongoing` 5.81, `rec_her2` 5.72, etc.). Switching to quantile-clipping **only continuous columns** (`nunique > 5`) with `z_clip=8.0` lifted a single `AFT-Logistic` by `+0.0013`–`+0.0015` across all 6 proxies.
+2. **5 strictly trial-safe biological gems (`gems_5`, `src/features_v4.py`, `exp16b`)**: Forward-scanning isolated 5 low-variance domain-invariant features (while dropping 26 noisy `v4_prior` columns that diluted CV `-0.0022`):
+   - `v4_wt_ontx_pct`: on-treatment weight % change (Day ≤ 14 baseline → Day ≥ 45 late; `+0.0013` all, `+0.0017` `rct_elig`)
+   - `v4_grade_x_pr_neg`: Grade 3–4 × PR-negative (`+0.0012` all, `+0.0017` `complete`)
+   - `v4_wt_slope30`: 30-day weight slope (`+0.0008` all, `+0.0028` `young_premeno`)
+   - `v4_ecg_rr_mean_dd`: same-day deduplicated mean ECG RR interval (guards against triplicate RCT ECGs; `+0.0006` all)
+   - `v4_et_cls4_decay_3y`: prior tamoxifen/SERM (`PTMEDNAM=4`) 3-year recency (`+0.0004` all)
+3. **10×5-fold (50-fold) paired verification (`src/exp21_verify_10x5.py`)**:
+   - `V3_nocnt sub3_clip` → `V3_nocnt cont_clip`: **10/10 repeats won**, mean `+0.0013` (`0.6569 → 0.6582` mean10; `0.6591 → 0.6602` bag)
+   - `V3_nocnt cont_clip` → `V5_5g_nocnt`: **10/10 repeats won**, mean `+0.0029` (`0.6582 → 0.6611` mean10; `0.6602 → 0.6636` bag)
+   - Combined (`V3_nocnt sub3_clip` → `V5_5g_nocnt`): **10/10 repeats won**, mean **`+0.0042`** (`0.6569 → 0.6611` mean10; `0.6591 → 0.6636` bag) — a single linear `nocnt` model (143 cols, zero counts/MedDRA) now beats `exp13`'s entire ensemble (`0.6629`).
+4. **78-model diversity suite & blending (`src/exp18_v5_breakthrough.py`, `exp19`, `exp20`)**:
+   - Top 10 single models all beat `0.6629` (`kaft_p2_r_rg` `0.6637`, `kaft_p2_r` `0.6635`, `kaft_p2_n_cmpw` `0.6634`, `kaft_p2_n` `0.6634`, `kaft_p2_r_a0.01` `0.6632` / `rct=0.6638`, `aft_n_cmpw` `0.6632`, `aft_n_logi_a0.8` `0.6631`, `aft_n_t3_a0.6` `0.6631`).
+   - Useful orthogonal families added: gap-weighted Poly-2 pairwise ranking (`krank_p2_g0_n` `0.6620`, `krank_p2_g35_r_rg` `0.6617`), Spline AFT (`0.6626`), ElasticNet AFT (`0.6626`), Kernel Cox (`0.6626`), complete-modality upweighting (`cmpw`), plus `exp_ecg_v4_a50` (4% weight; beat zero-expert on 4/4 repeats).
+   - Dropped: `mlp_aft` (`0.6136`), `mlp_rank` (`0.6447`), `xgb_aft_logi_t` (`0.5000` degenerate), `exp_vs_v4_a80` / `exp_qol_v4_a80` (diluted V5 once weight/ECG gems moved into core).
+   - Strict nested 5-fold CV (`exp19`) confirmed weak-L2 simplex optimization overfits (`l2=0.5`: `0.6569` → `l2=8.0`: `0.6620–0.6629`); fixed near-uniform weights are superior at `n=1,146`.
 
 ## Local CV Progression (Repeated Stratified K-Fold, `STUDYTYPE = 2`)
-| Experiment / Iteration | CV Scheme | `all` | `rct_elig` | `complete` | `nsai` | `young_premeno` | Notes |
-|---|---|---:|---:|---:|---:|---:|---|
-| Sub 1 (17-model AFT/Kernel + 4% CB-AFT `l2=120`) | 5×10 | `0.6586` | `0.6554` | `0.6646` | `0.6382` | `0.6114` | V2 features, z-score blend |
-| `exp10b` V3 linear/kernel (`kaft_p2_qolv3`, single) | 4×5 | `0.6609` | `0.6608` | `0.6681` | `0.6443` | `0.6149` | +V3 ET/RAD/ECOG/MedDRA, no `_isna` |
-| `exp10b` `TREE_ONLY` (CB-AFT + IPCW-CB/ET + DTHaz + XGBCox + ETMart) | 4×5 | `0.6490` | `0.6464` | `0.6525` | `0.6289` | `0.6024` | Fixed CB-AFT `l2=45` (`0.6459` vs `0.6388`) |
-| `exp13` `LIN_QOLV3 + ECG(a=50) + VS(a=80)` | 4×5 | `0.6624` | `0.6624` | `0.6711` | `0.6467` | `0.6172` | Orthogonal late-fusion (`r ≈ 0.04–0.15`) |
-| `exp13` `+ Compact 62-feat + RCT-weighted AFT (1.8×)` | 4×5 | **`0.6629`** | **`0.6627`** | **`0.6716`** | **`0.6471`** | `0.6169` | **Best local CV** (`+0.0043` all / `+0.0073` rct vs Sub 1) |
-| Sub 2 `REG_HEAD` (61% lin/kern, 28% tree, 11% ECG/VS) | 5×5 | `0.6610` | `0.6591` | `0.6667` | — | — | 27 models, `196s` Kaggle CPU |
-| Sub 2 `TRIAL_HEAD` (45% lin/kern, 44% tree, 11% ECG/VS) | 5×5 | `0.6585` | `0.6564` | `0.6636` | — | — | Strictly trial-safe (`nocnt`, no MedDRA) |
-| Sub 3 `REG_HEAD` (74% lin/kern/comp, 14% tree, 12% ECG/VS) | 5×8 | `0.6608` | `0.6593` | `0.6678` | — | — | 33 models, `379s` Kaggle CPU |
-| Sub 3 `TRIAL_HEAD` (68% lin/kern/comp, 20% tree, 12% ECG/VS) | 5×8 | `0.6599` | `0.6580` | `0.6673` | — | — | +Compact 62/67-feat view, `rank_z` blend |
+| Experiment / Iteration | CV Scheme | `all` | `rct_elig` | `complete` | `nsai` | `young_premeno` | `fulv` | Notes |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Sub 1 (17-model AFT/Kernel + 4% CB-AFT) | 5×10 | `0.6586` | `0.6554` | `0.6646` | `0.6382` | `0.6114` | — | V2 features, `zscore` blend |
+| `exp13` Baseline (`LIN_QOLV3 + Compact + RCTW + E + V`) | 4×5 | `0.6629` | `0.6627` | `0.6716` | **`0.6471`** | `0.6169` | `0.6558` | Prior best local CV |
+| `exp14` Fine-tune (`exp_qol_a80` / `exp_med_a150`) | 4×5 | `0.6624` | — | — | — | — | — | Dropped (`-0.0001` to `-0.0005`) |
+| `exp16b` Single `AFT-Logi` V3 `nocnt` (`sub3_clip`) | 4×5 | `0.6588` | — | — | — | — | — | Baseline before clipping fix |
+| `exp16b` Single `AFT-Logi` V3 `nocnt` (`cont_clip`) | 4×5 | `0.6601` | — | — | — | — | — | `+0.0013` from `cont_only_clip` |
+| `exp16b` Single `AFT-Logi` V5 `nocnt` (`+gems_5`) | 4×5 | `0.6632` | — | — | — | — | — | Single linear beats `exp13` |
+| `exp18` Best single `kaft_p2_r_rg` | 4×5 | `0.6637` | — | — | — | — | — | Poly-2 Kernel AFT |
+| `exp18` Best single tree `dthaz_cb_t` / `cb_aft_norm_t` | 4×5 | `0.6459` | — | — | — | — | — | Bounded CatBoost (`l2=45`) |
+| `exp20` `eq10_diverse` (uniform 0.10 weights) | 4×5 | `0.6646` | — | — | — | — | — | Confirms no weight overfitting |
+| **Sub 4 `REG_S2`** (`W_PEAK_REG`, `zscore`, 20m) | 4×5 | `0.6646` | `0.6635` | `0.6736` | `0.6463` | `0.6201` | `0.6570` | `5×8` in notebook |
+| **Sub 4 `TRIAL_S1`** (`nocnt`, `zscore`, 20m) | 4×5 | `0.6640` | `0.6622` | `0.6731` | `0.6440` | `0.6205` | **`0.6589`** | 0% counts/MedDRA/trees |
+| **Sub 5 `REG_S2`** (`W_PEAK_REG`, `rank_z`, 20m) | 4×5 | **`0.6648`** | **`0.6637`** | **`0.6739`** | `0.6464` | **`0.6206`** | `0.6574` | **New best 4×5 CV** (`+0.0019` vs `exp13`, `+0.0062` vs Sub 1); 4/4 repeats |
+| **Sub 5 `TRIAL_S1`** (50% tree, `rank_z`, 17m) | 4×5 | `0.6579` | `0.6547` | `0.6645` | `0.6364` | `0.6153` | `0.6571` | Bounded-tree RCT hedge |
+| **Sub 6 `REG_S2`** (`W_PEAK_REG`, `probit`, 20m) | 4×5 | `0.6647` | `0.6635` | `0.6736` | `0.6462` | `0.6202` | `0.6572` | `5×8` in notebook |
+| **Sub 6 `TRIAL_S1`** (heavy-L2 + 12% tree, `probit`, 19m) | 4×5 | `0.6628` | `0.6603` | `0.6712` | `0.6418` | `0.6201` | **`0.6607`** | 0% counts/MedDRA, highest `fulv` |
+| Sub 3 `REG_HEAD` / `TRIAL_HEAD` (prior best `5×8`) | 5×8 | `0.6608` / `0.6599` | `0.6593` / `0.6580` | `0.6678` / `0.6673` | — | — | — | `379s` Kaggle CPU |
+| **Sub 4** Kaggle v1 (`REG` / `TRIAL`) | 5×8 | **`0.6639`** / **`0.6634`** | **`0.6633`** / `0.6621` | `0.6729` / **`0.6730`** | **`0.6464`** / `0.6441` | `0.6198` / **`0.6202`** | — | `145.8s` Kaggle CPU (`+0.0031`/`+0.0035` vs Sub 3) |
+| **Sub 5** Kaggle v1 (`REG` / `TRIAL`) | 5×6 | **`0.6641`** / `0.6574` | `0.6632` / `0.6546` | **`0.6733`** / `0.6644` | **`0.6464`** / `0.6363` | `0.6183` / `0.6139` | — | `189.4s` Kaggle CPU |
+| **Sub 6** Kaggle v1 (`REG` / `TRIAL`) | 5×8 | `0.6639` / `0.6625` | `0.6633` / `0.6608` | `0.6727` / `0.6711` | `0.6463` / `0.6426` | `0.6199` / `0.6196` | — | `239.1s` Kaggle CPU (`+0.0031`/`+0.0026` vs Sub 3) |
+
+### Leave-One-Subgroup-Out (LOSO) Domain-Shift Benchmark (`src/exp20_clean_peak_and_loso.py`)
+| Model | Mean LOSO | `NSAI→Fulv` | `Post→PreMeno` | `Old→Young` | `Incomp→Complete` |
+|---|---:|---:|---:|---:|---:|
+| `V3_reg sub3_clip (a=0.6)` (Sub 3 baseline) | `0.6251` | `0.6653` | `0.5522` | **`0.6208`** | `0.6620` |
+| **`V5_nocnt heavyL2 (a=1.4)`** | **`0.6305`** | `0.6706` | `0.5670` | `0.6176` | **`0.6670`** |
+| `V5_nocnt heavyL2 (a=2.5)` | `0.6299` | **`0.6713`** | `0.5664` | `0.6180` | `0.6641` |
+| `V5_nocnt Cox (a=2.0)` | `0.6275` | — | — | — | — |
+| `V5_nocnt CB-AFT (l2=45)` | `0.6063` | — | **`0.5764`** | — | — |
+
+Key finding: `V5_nocnt heavyL2 (a=1.4)` beats Sub 3 by **`+0.0054` mean LOSO** (`+0.0148` on `Post→PreMeno`), while bounded `CB-AFT` is **#1 on `Post→PreMeno` (`0.5764`, `+0.0242` vs Sub 3)** — directly hedging MONALEESA-7-like 100% premenopausal RCT cohorts.
 
 ## Submission Log
 | # | Sub Ref | Kernel & Version | Status | Public LB | Private LB | Description |
 |---:|---:|---|---|---:|---:|---|
 | 1 | `60040434` | [`novartis-bc-kernel-aft-survival-ensemble-v1` v1](https://www.kaggle.com/code/akhilchintu987/novartis-bc-kernel-aft-survival-ensemble-v1) | COMPLETE | **`0.70`** | — | 17-model 5×10 Kernel/Parametric AFT + Cox + RankNet + 4% CB-AFT (CV `0.6586`) |
 | 2 | `60041864` | [`novartis-bc-v2-twohead-aft-trees-ensemble` v2](https://www.kaggle.com/code/akhilchintu987/novartis-bc-v2-twohead-aft-trees-ensemble) | COMPLETE | `0.70` | — | 27-model 5×5 Two-Head V3 + IPCW + DTHaz + ECG/VS experts, 44% tree on `STUDYTYPE=1` (CV `0.6610`/`0.6585`) |
-| 3 | `60042638` | [`novartis-bc-v3-twohead-compact-ensemble` v1](https://www.kaggle.com/code/akhilchintu987/novartis-bc-v3-twohead-compact-ensemble) | COMPLETE | `0.70` | — | 33-model 5×8 Two-Head V3 `lin_peak` + Compact 62/67-feat view + ECG/VS experts, `rank_z` blend (CV `0.6608`/`0.6599`) |
+| 3 | `60042638` | [`novartis-bc-v3-twohead-compact-ensemble` v1](https://www.kaggle.com/code/akhilchintu987/novartis-bc-v3-twohead-compact-ensemble) | COMPLETE | `0.70` | — | 33-model 5×8 Two-Head V3 + Compact + ECG/VS experts, `rank_z` blend (CV `0.6608`/`0.6599`) |
+
+## Ready-to-Submit Batch (Next Reset: `2026-12-19 00:00 UTC`)
+All 3 notebooks are standalone, offline (`enable_internet: false`), CPU-only (`enable_gpu: false`), UTF-8 without BOM `kernel-metadata.json`, generated by `src/build_v5_subs.py`, and **passed** both the 920-row synthetic `STUDYTYPE=1/2` shift stress test and the 6-row dummy test (`src/smoke_v5_subs.py`: 0 NaNs/infs, exact `USUBJID` alignment, `tie_rate=0.0000` on unique 6-row test, `0.1511–0.1533` on `stress_920` which contains 117+ resampled duplicate feature rows).
+
+| Sub | Path | Kaggle Kernel (v1) | Folds | Blend | `S1` (`STUDYTYPE=1`) Head | Kaggle CPU | Status |
+|---|---|---|---|---|---|---:|---|
+| **Sub 4** | `notebooks/sub4_nb/` | [`akhilchintu987/novartis-bc-v4-peak-cv-zscore`](https://www.kaggle.com/code/akhilchintu987/novartis-bc-v4-peak-cv-zscore) | 5×8 (40) | `zscore` | 20m `nocnt` linear/kernel/compact (0% counts/MedDRA/trees) + `exp_ecg_v4_a50` | `145.8s` | **COMPLETE** + stress PASS (`submission.csv` 7 lines) |
+| **Sub 5** | `notebooks/sub5_nb/` | [`akhilchintu987/novartis-bc-v5-twohead-bounded-tree`](https://www.kaggle.com/code/akhilchintu987/novartis-bc-v5-twohead-bounded-tree) | 5×6 (30) | `rank_z` | 50% bounded trees (DTHaz-CB, CB-AFT, IPCW-CB, compact CB/XGB, LGB) + 46% heavy-L2/compact lin/kern + 4% ECG | `189.4s` | **COMPLETE** + stress PASS (`submission.csv` 7 lines) |
+| **Sub 6** | `notebooks/sub6_nb/` | [`akhilchintu987/novartis-bc-v6-shift-isolated-swing`](https://www.kaggle.com/code/akhilchintu987/novartis-bc-v6-shift-isolated-swing) | 5×8 (40) | `probit` | Strictly 0-count/0-MedDRA heavy-L2 (`a=1.4, 2.5` AFT, `a=2.0` Cox) + compact + orthogonal (`krank_p2_g35`, spline, enet) + ~12% bounded tree + ECG | `239.1s` | **COMPLETE** + stress PASS (`submission.csv` 7 lines) |
+
+920-row stress-test Spearman diversity on `STUDYTYPE=1` (`n=346`): `sub4 vs sub5 = 0.9736`, `sub5 vs sub6 = 0.9860`, `sub4 vs sub6 = 0.9961` (and `0.9998–0.9999` on `STUDYTYPE=2`, intentionally locking in Peak-CV `W_PEAK_REG`).
+
+### One-shot Submit Command (after `2026-12-19 00:00 UTC`)
+```python
+from kaggle.api.kaggle_api_extended import KaggleApi
+api = KaggleApi(); api.authenticate()
+subs = [
+    ("akhilchintu987/novartis-bc-v4-peak-cv-zscore", "Sub 4: V5 peak-CV zscore (0% tree on S1)"),
+    ("akhilchintu987/novartis-bc-v5-twohead-bounded-tree", "Sub 5: V5 two-head 50% bounded-tree S1"),
+    ("akhilchintu987/novartis-bc-v6-shift-isolated-swing", "Sub 6: V5 shift-isolated heavy-L2 + 12% tree probit"),
+]
+for slug, msg in subs:
+    print(slug, api.competition_submit_code(
+        file_name="submission.csv", message=msg,
+        competition="novartis-breastcancer", kernel=slug, kernel_version=1,
+    ))
+```
 
 ## Honest Feasibility Assessment
-- **High public-LB noise & shake-up**: Public LB is only ~`322` patients (`~121` `STUDYTYPE=1`, `~201` `STUDYTYPE=2`) rounded to 2 decimals. On `n=121` (~65 events), Harrell's C standard error is ~`0.035` (`~0.020` for the 50/50 average). Thus the entire `0.70–0.71` band (top ~193 teams) sits inside a single standard error on public LB, and private LB (65%, ~598 pts) will shake up heavily.
-- **Unobserved `STUDYTYPE=1` domain shift**: Train has zero `STUDYTYPE=1` (RCT) rows, yet `STUDYTYPE=1` is 50% of the score. Notably, top public `0.71` notebooks have *lower* local registry CV (`~0.642`) than ours (`~0.663`), meaning they currently rely on higher tree share / simpler clinical views or favorable variance on the ~121 public RCT rows.
-- **Top-1 feasibility**: The competition is fresh (3 months left, ends `2027-03-18`) and has no leaked scores. Hitting `0.71` (top ~70) is immediately reachable in the next submission batch; reaching true private-LB `#1` depends on winning the unobserved `STUDYTYPE=1` generalization gap without overfitting the noisy 2-decimal public LB.
-
-## Concrete Next Steps (Next Daily Quota)
-1. **Isolate the `STUDYTYPE=1` tree-vs-linear lever cleanly**: Sub 1 (4% tree, `zscore`, V2) held our best internal rank `#127` (`0.70`), while Sub 2 (44% tree, V3, `rank01`) and Sub 3 (20% tree, V3, `rank_z`) did not beat Sub 1's unrounded score. Next day, submit **two controlled A/B tests**:
-   - **Sub 4 (Pure `0.6629` Peak CV, 0–5% tree, `zscore`)**: tests whether our `+0.0043` CV gain (V3 + Compact + ECG/VS experts) lifts LB when we keep Sub 1's winning `95%` linear/kernel + `zscore` blending.
-   - **Sub 5 (70–75% Bounded Tree + Clinical Cox on `STUDYTYPE=1` only, `0.6629` Peak CV on `STUDYTYPE=2`)**: directly tests the other extreme from top public `0.71` notebooks (`helloromiro` / `kalidenaiarys` style heavy CatBoost + IPCW + XGBCox + ETMart on the RCT half) while preserving our massive `+0.020` CV lead on the registry half.
-   - **Sub 6 (Zero-Count / Zero-MedDRA V3 + `exp_ecg` + `exp_vs` on `STUDYTYPE=1` with `zscore` & stronger L2 `alpha=1.2`)**: isolates whether the `7` `CMCOUNT/MHCOUNT/CTCCOUNT/SAECOUNT` columns or `v3_med_flags` or ECG/VS experts helped/hurt `STUDYTYPE=1`.
-2. **External data (allowed if freely & publicly available)**: Investigate public HR+/HER2− breast cancer survival cohorts (e.g., Project Data Sphere / METABRIC / MSK-IMPACT / TCGA) for domain-invariant hazard priors or pretraining.
-3. **Final submission selection**: Once 2 final submissions must be picked before `2027-03-18`, hedge shake-up by picking (a) our highest-CV domain-regularized two-head ensemble (`~0.663+` CV) and (b) our strongest trial-robust tree-heavy two-head ensemble.
+- **Cannot prove `0.72` locally**: `STUDYTYPE=1` (50% of the score) is 100% absent from train, and the public LB (`~322` pts = `~121` `S1` + `~201` `S2`, rounded to 2 decimals) has `~0.020` SE and a `+0.04..0.05` positive offset relative to local registry CV.
+- **What we *did* legitimately gain**: `+0.0062` all / `+0.0083` `rct_elig` / `+0.0093` `complete` / `+0.0092` `young_premeno` CV over our `0.70` Sub 1 (`0.6586 → 0.6648`), verified 10/10 repeats on 10×5-fold CV (`+0.0042` from `cont_only_clip` + `gems_5` alone), plus `+0.0054` mean LOSO gain and `+0.0242` `Post→PreMeno` protection.
+- **Realistic outlook**: Breaking `0.71` is very well-supported if `S1` generalizes cleanly; displaying `0.72` (`>= 0.715` unrounded, sole #1) is plausible if `STUDYTYPE=1` favors one of our three orthogonal `S1` heads plus favorable public-LB variance, though private LB (65%, ~598 pts) will be the real judge.
