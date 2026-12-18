@@ -1,0 +1,19 @@
+{
+  "id": "akhilchintu987/rogii-wellbore-eda-v1-inference",
+  "title": "ROGII Wellbore EDA-v1 Inference",
+  "code_file": "infer_eda_v1.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "akhilchintu987/rogii-eda-weights",
+    "asimandia/rogii-wellbore-test"
+  ],
+  "competition_sources": [
+    "rogii-2-wellbore-curve-tracing"
+  ],
+  "kernel_sources": []
+}

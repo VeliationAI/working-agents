@@ -27,6 +27,7 @@ SUB_DIR.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(META))
 sys.path.insert(0, str(ROOT))
 
+from src.cc_link import extract_curves_window_cc_link
 from src.prep_cache_eda import downsample_2x_min_mean, load_rgb
 from src.tracker import (
     extract_curves_window_naive_cc,
@@ -172,6 +173,22 @@ def predict_well_curves(
             if args.post == "naive_cc":
                 local_c = extract_curves_window_naive_cc(
                     prob_w, mask_thr=args.mask_thr, min_len_local=args.min_len * 0.5,
+                )
+            elif args.post == "cc_link":
+                rgb_w = img6[wi * win_h : wi * win_h + vh, :w2, 0:3]
+                local_c = extract_curves_window_cc_link(
+                    prob_w,
+                    rgb_w,
+                    None,
+                    mask_thr=args.mask_thr,
+                    min_prob=args.min_prob,
+                    max_gap_y=args.max_gap_y,
+                    max_gap_x=args.max_gap_x,
+                    w_color=args.w_color,
+                    w_emb=0.0,
+                    link_thr=args.link_thr,
+                    min_len_local=args.min_len * 0.5,
+                    morph_close_v=args.morph_close_v,
                 )
             else:
                 rgb_w = img6[wi * win_h : wi * win_h + vh, :w2, 0:3]  # RGB_min preserves dark ink color
@@ -357,7 +374,8 @@ def main() -> None:
     ap.add_argument("--save-val-pred", type=str, default="")
     ap.add_argument("--infer-test", action="store_true")
     ap.add_argument("--out", type=str, default=str(SUB_DIR / "sub_eda_v1.csv.zip"))
-    ap.add_argument("--post", type=str, default="tracker", choices=["tracker", "naive_cc"])
+    ap.add_argument("--post", type=str, default="cc_link", choices=["tracker", "naive_cc", "cc_link"])
+    ap.add_argument("--morph-close-v", type=int, default=0)
     ap.add_argument("--tile-batch", type=int, default=4)
     ap.add_argument("--tta-hflip", action="store_true")
     ap.add_argument("--thin-blend", type=float, default=0.0)

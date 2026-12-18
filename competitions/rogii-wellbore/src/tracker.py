@@ -146,7 +146,7 @@ def extract_row_runs(
             rows_out.append([])
             continue
         # Find contiguous True runs via diff
-        padded = np.empty(w + 2, dtype=np.uint8)
+        padded = np.empty(w + 2, dtype=np.int8)
         padded[0] = 0
         padded[-1] = 0
         padded[1:-1] = mrow
