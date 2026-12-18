@@ -27,7 +27,7 @@ python -m kaggle competitions download -c movie-review-sentiment-analysis-kernel
 |---|---|---|---|
 | TF-IDF + LinearSVC/LogReg | 0.6602 (3-fold strat) | **0.64579** | https://www.kaggle.com/code/akhilchintu987/mrs-tfidf-svc-baseline |
 | DistilBERT-base-uncased | 0.7037 (8% holdout) | **0.68999** | https://www.kaggle.com/code/akhilchintu987/mrs-distilbert-fine-tune |
-| DeBERTa-v3-base | _running_ | _pending_ | https://www.kaggle.com/code/akhilchintu987/mrs-deberta-v3-base |
+| DeBERTa-v3-base | 0.7104 (8% holdout) | **0.71691** *(honest #1)* | https://www.kaggle.com/code/akhilchintu987/mrs-deberta-v3-base |
 
 ## Layout
 
