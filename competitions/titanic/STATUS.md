@@ -13,6 +13,7 @@ Goal: strongest **legitimate** public score (competition train/test only — no 
 | v3 hybrid WCG-homogeneous + full stack | 0.80382 | ~715 | |
 | v3b WCG-first strong ML flips | 0.80143 | | |
 | v3 WCG homogeneous family overrides | 0.79904 | | |
+| **EDA-v2 `ens4_eq` (LR+SVC+RF+Cat, 10×5 RSKF)** | **0.79186** | — | Ref `60077083`. `submissions/submission_eda_v2.csv`. 10×5 RSKF `0.85073` (+0.00225 vs `p23` LOO `0.84848`); +0.03110 over prior pure ensemble (`0.76076`), but WCG-first hybrid `0.81339` stays best (preserved `submission.csv`). |
 | Prior WCG / companion flips | 0.77511 | ~median | Campaign start |
 | v3 ensemble-only (LR-heavy OOF) | 0.76076 | | Overfit OOF; worse LB |
 | v2 Cat+LGB+RF | 0.77272 | | |
@@ -24,6 +25,11 @@ Goal: strongest **legitimate** public score (competition train/test only — no 
 - kill3+boyfam / p23 train accuracy: **0.84848**
 - Ensemble OOF: **0.85297** — did **not** beat WCG-first hybrids on LB
 - Gender baseline train: 0.78676
+- **EDA-v2 (2026-12-18):**
+  - `WCG-v2` exact LOO (with `Ticket[:-1]` + exact-ticket companion + cabin-sharing rescue): **0.84961** (`+0.00225` vs prior WCG `0.84736`)
+  - Repeated 10×5-fold `StratifiedKFold` (fixed `@0.5`): `SVC` `0.85522`, `LGBM` `0.85522`, `ENS4_EQ` (`LR+SVC+RF+Cat`) **0.85073** (LL `0.36415`), `ENS6_EQ` `0.84961` (AUC `0.89884`, LL `0.36456`), `NOWCG_6` `0.83165`
+  - `StratifiedGroupKFold(5)` (grouped by `Ticket`): `ENS6_EQ` `0.80135` (AUC `0.86587`, LL `0.42920`)
+  - EDA artifacts: `reports/eda_summary.md` and `reports/eda/*.png` (3 plots). Key finding: `TicketGroupSize != FamilySize` for `284/1,309` (`21.7%`) passengers (fixed `FarePerPerson = Fare / TicketGroupSize`), and within-ticket homogeneity for women/boys (`n>=2`) is `96.88%` (`64` tickets).
 
 ### Leaderboard honesty check (public CSV snapshot 2026-12-17)
 
