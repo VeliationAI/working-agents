@@ -9,6 +9,9 @@
 - Joined competition; Kaggle lite (~730MB) downloaded
 - Official ClimX repo cloned under `repo/ClimX`
 - Rules-compliant path: daily fields → official indices (no index-level blending)
+- Notebooks pushed to Kaggle (2026-12-16):
+  - https://www.kaggle.com/code/akhilchintu987/climx-full-res-delta-mapping-baseline
+  - https://www.kaggle.com/code/akhilchintu987/climx-native-gmst-analog-emulator
 
 ## In progress
 - Full-res **delta-mapping** baseline (`src/delta_map_fullres.py`, from public LB ~0.03 notebook)

@@ -24,15 +24,17 @@ def main() -> None:
     parser.add_argument("--message", type=str, default="U-Net + embeddings")
     args = parser.parse_args()
 
-    creds = Path.home() / ".kaggle" / "kaggle.json"
-    if not creds.exists():
-        print("Missing kaggle.json — cannot submit.")
+    has_creds = any(
+        (Path.home() / ".kaggle" / n).exists()
+        for n in ("access_token", "access_token.txt", "kaggle.json")
+    ) or bool(os.environ.get("KAGGLE_API_TOKEN"))
+    if not has_creds:
+        print("Missing Kaggle credentials (~/.kaggle/access_token or kaggle.json) — cannot submit.")
         sys.exit(2)
     if not args.file.exists():
         print(f"Missing {args.file}. Run: python -m src.infer")
         sys.exit(2)
 
-    os.environ.setdefault("KAGGLE_CONFIG_DIR", str(creds.parent))
     from kaggle.api.kaggle_api_extended import KaggleApi
 
     api = KaggleApi()

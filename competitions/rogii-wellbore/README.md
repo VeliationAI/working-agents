@@ -43,5 +43,5 @@ Public reference: baseline ~0.44 local / embeddings notebook ~0.60 LB.
 ```
 data/
   train/   # asimandia/rogii-wellbore-train
-  test/    # asimandia/rogii-wellbore-test-and-tools  (metric.py, sample_submission.csv, images)
+  test/    # asimandia/rogii-wellbore-test  (metric.py, sample_submission.csv, images)
 ```

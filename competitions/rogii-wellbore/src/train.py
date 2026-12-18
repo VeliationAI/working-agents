@@ -10,6 +10,7 @@ import yaml
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
+from .cached_dataset import CachedCropDataset
 from .dataset import WellCropDataset
 from .model import CurveEmbeddingUNet, dice_bce_loss, discriminative_loss
 from .paths import CKPT, CONFIG, TRAIN, ensure_dirs
@@ -25,6 +26,8 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=CONFIG)
     parser.add_argument("--batches", type=str, default="")
     parser.add_argument("--epochs", type=int, default=0)
+    parser.add_argument("--crops-per-well", type=int, default=0)
+    parser.add_argument("--cache-dir", type=Path, default=None)
     args = parser.parse_args()
     cfg = load_cfg(args.config)
     ensure_dirs()
@@ -35,18 +38,21 @@ def main() -> None:
         else list(cfg["train_batches"])
     )
     epochs = args.epochs or int(cfg["epochs"])
+    crops_per_well = args.crops_per_well or int(cfg.get("crops_per_well", 3))
 
-    if not TRAIN.exists() or not any(TRAIN.iterdir()):
-        raise SystemExit("No train data. Run: python -m src.download")
-
-    ds = WellCropDataset(
-        TRAIN,
-        batches=batches,
-        crop_h=cfg["image_height"],
-        crop_w=cfg["image_width"],
-        crops_per_well=6,
-        augment=True,
-    )
+    if args.cache_dir is not None:
+        ds = CachedCropDataset(args.cache_dir, augment=True)
+    else:
+        if not TRAIN.exists() or not any(TRAIN.iterdir()):
+            raise SystemExit("No train data. Run: python -m src.download")
+        ds = WellCropDataset(
+            TRAIN,
+            batches=batches,
+            crop_h=cfg["image_height"],
+            crop_w=cfg["image_width"],
+            crops_per_well=crops_per_well,
+            augment=True,
+        )
     loader = DataLoader(
         ds,
         batch_size=cfg["batch_size"],

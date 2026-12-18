@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import time
 import zipfile
 from pathlib import Path
 
@@ -25,11 +26,12 @@ def find_sample_submission(test_root: Path) -> Path:
     return hits[0]
 
 
-def find_test_image(test_root: Path, wid: str) -> Path | None:
-    for p in test_root.rglob(f"{wid}*"):
-        if p.suffix.lower() in {".tif", ".tiff", ".png"} and p.is_file():
-            return p
-    return None
+def index_test_images(test_root: Path) -> dict[str, Path]:
+    out: dict[str, Path] = {}
+    for p in test_root.rglob("*"):
+        if p.is_file() and p.suffix.lower() in {".tif", ".tiff", ".png"}:
+            out[p.stem] = p
+    return out
 
 
 def predict_well(
@@ -40,42 +42,37 @@ def predict_well(
     overlap: int,
     mask_thr: float,
 ) -> list:
+    """Run U-Net tile-by-tile and extract curves per tile (avoids huge full-image arrays)."""
     h, w = img.shape[:2]
-    # Accumulate soft mask + embeddings
-    prob_acc = np.zeros((h, w), dtype=np.float32)
-    emb_acc = np.zeros((model.embed_dim, h, w), dtype=np.float32)
-    weight = np.zeros((h, w), dtype=np.float32)
-
-    ys = list(range(0, max(h - tile_h, 0) + 1, max(tile_h - overlap, 1)))
+    step = max(tile_h - overlap, 1)
+    ys = list(range(0, max(h - tile_h, 0) + 1, step))
     if not ys or ys[-1] + tile_h < h:
         ys.append(max(0, h - tile_h))
 
+    all_curves: list = []
     model.eval()
     with torch.no_grad():
         for y0 in ys:
             y1 = min(y0 + tile_h, h)
-            # pad vertically if needed
             crop = img[y0:y1]
             pad = tile_h - crop.shape[0]
             if pad > 0:
                 crop = np.pad(crop, ((0, pad), (0, 0), (0, 0)), mode="edge")
-            # full width; if wider than training, process as-is (UNet is fully conv)
             x = torch.from_numpy(crop.transpose(2, 0, 1)).float()[None] / 255.0
-            x = x.to(device)
+            x = x.to(device, non_blocking=True)
             logits, embeds = model(x)
-            logits = logits[0, 0, : y1 - y0].float().cpu().numpy()
-            embeds = embeds[0, :, : y1 - y0].float().cpu().numpy()
-            prob = 1 / (1 + np.exp(-logits))
-            prob_acc[y0:y1] += prob
-            emb_acc[:, y0:y1] += embeds
-            weight[y0:y1] += 1.0
-
-    weight = np.maximum(weight, 1e-6)
-    prob_acc /= weight
-    emb_acc /= weight[None]
-    # Convert prob back to logits-ish for postprocess API
-    logits_full = np.log(np.clip(prob_acc, 1e-6, 1 - 1e-6) / np.clip(1 - prob_acc, 1e-6, 1))
-    return instances_to_curves(logits_full[None], emb_acc, mask_thr=mask_thr)
+            logits_np = logits[0, :, : y1 - y0].float().cpu().numpy()
+            embeds_np = embeds[0, :, : y1 - y0].float().cpu().numpy()
+            curves = instances_to_curves(
+                logits_np,
+                embeds_np,
+                mask_thr=mask_thr,
+                y_offset=y0,
+            )
+            all_curves.extend(curves)
+            if len(all_curves) >= 300:
+                break
+    return all_curves[:300]
 
 
 def main() -> None:
@@ -83,7 +80,7 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=CONFIG)
     parser.add_argument("--ckpt", type=Path, default=CKPT / "best.pt")
     parser.add_argument("--out", type=Path, default=SUBMISSIONS / "submission.csv.zip")
-    parser.add_argument("--limit", type=int, default=0, help="Debug: first N wells only")
+    parser.add_argument("--limit", type=int, default=0, help="First N wells only")
     args = parser.parse_args()
     ensure_dirs()
 
@@ -94,6 +91,7 @@ def main() -> None:
         raise SystemExit(f"Missing checkpoint {args.ckpt}. Train first.")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print("device:", device)
     blob = torch.load(args.ckpt, map_location=device, weights_only=False)
     model = CurveEmbeddingUNet(
         backbone=cfg["backbone"],
@@ -108,22 +106,29 @@ def main() -> None:
     if args.limit:
         df = df.head(args.limit)
 
+    print("indexing test images...")
+    index = index_test_images(TEST)
+    print(f"indexed {len(index)} images; running {len(df)} wells")
+
     rows = []
     for wid in tqdm(df["id"].astype(str).tolist(), desc="infer"):
-        path = find_test_image(TEST, wid)
+        t0 = time.time()
+        path = index.get(wid)
         if path is None:
             rows.append({"id": wid, "curves": "[]"})
+            print(f"{wid}: missing image")
             continue
         img = load_rgb(path)
         curves = predict_well(
             model,
             img,
             device,
-            tile_h=int(cfg.get("tile_h", 1600)),
-            overlap=int(cfg.get("tile_overlap", 128)),
+            tile_h=int(cfg.get("tile_h", 1280)),
+            overlap=int(cfg.get("tile_overlap", 96)),
             mask_thr=float(cfg.get("mask_threshold", 0.35)),
         )
         rows.append({"id": wid, "curves": curves_to_json(curves)})
+        print(f"{wid}: shape={img.shape} curves={len(curves)} sec={time.time()-t0:.1f}")
 
     out_csv = args.out.with_suffix("") if args.out.suffix == ".zip" else args.out
     if out_csv.suffix != ".csv":

@@ -1,0 +1,176 @@
+{
+  "appeal": {
+    "task": "appeal_pawpularity",
+    "n": 9912,
+    "baselines": {
+      "mean_rmse": 20.59095133915306,
+      "mean_mae": 15.425888557807498,
+      "mean_r2": 0.0
+    },
+    "linear": {
+      "rmse": 20.59495638401887,
+      "mae": 15.423602326455613,
+      "r2": -0.00038904801440642345,
+      "corr": 0.022651097927443596
+    },
+    "lightgbm": {
+      "rmse": 20.71362958400773,
+      "mae": 15.516103935426205,
+      "r2": -0.011951239497917765,
+      "corr": 0.024146059760595383
+    },
+    "feature_importance": {
+      "Subject Focus": 262.0,
+      "Eyes": 838.0,
+      "Face": 840.0,
+      "Near": 1686.0,
+      "Action": 358.0,
+      "Accessory": 987.0,
+      "Group": 1359.0,
+      "Collage": 675.0,
+      "Human": 1280.0,
+      "Occlusion": 1609.0,
+      "Info": 1307.0,
+      "Blur": 799.0
+    }
+  },
+  "urgency": {
+    "task": "urgency_adoption_speed",
+    "n": 14993,
+    "baselines": {
+      "majority_accuracy": 0.2799306342960048,
+      "majority_mae": 1.483558994197292
+    },
+    "logistic": {
+      "accuracy": 0.2958714066564397,
+      "mae": 1.3074768225171747
+    },
+    "lightgbm": {
+      "accuracy": 0.4063229507103315,
+      "mae": 0.9403054758887481
+    },
+    "feature_importance": {
+      "Type": 732.0,
+      "Age": 7608.0,
+      "Breed1": 6706.0,
+      "Breed2": 3692.0,
+      "Gender": 2073.0,
+      "Color1": 3527.0,
+      "Color2": 3972.0,
+      "Color3": 2014.0,
+      "MaturitySize": 1933.0,
+      "FurLength": 2158.0,
+      "Vaccinated": 1755.0,
+      "Dewormed": 1810.0,
+      "Sterilized": 1713.0,
+      "Health": 391.0,
+      "Quantity": 2224.0,
+      "Fee": 2395.0,
+      "State": 3742.0,
+      "VideoAmt": 503.0,
+      "PhotoAmt": 6793.0,
+      "DescLen": 17647.0,
+      "NameLen": 8621.0,
+      "HasFee": 77.0,
+      "IsPuppy": 164.0
+    }
+  },
+  "fundability": {
+    "blend": {
+      "appeal_weight": 0.55,
+      "urgency_weight": 0.45
+    },
+    "appeal_features": [
+      "Subject Focus",
+      "Eyes",
+      "Face",
+      "Near",
+      "Action",
+      "Accessory",
+      "Group",
+      "Collage",
+      "Human",
+      "Occlusion",
+      "Info",
+      "Blur"
+    ],
+    "urgency_features": [
+      "Type",
+      "Age",
+      "Breed1",
+      "Breed2",
+      "Gender",
+      "Color1",
+      "Color2",
+      "Color3",
+      "MaturitySize",
+      "FurLength",
+      "Vaccinated",
+      "Dewormed",
+      "Sterilized",
+      "Health",
+      "Quantity",
+      "Fee",
+      "State",
+      "VideoAmt",
+      "PhotoAmt",
+      "DescLen",
+      "NameLen",
+      "HasFee",
+      "IsPuppy"
+    ],
+    "tips": {
+      "Blur": "Reduce blur \u2014 sharper photos raise sponsor attention.",
+      "Face": "Show a clear face; face-forward shots convert better.",
+      "Eyes": "Visible eyes increase emotional engagement.",
+      "Subject Focus": "Keep the pet as the clear subject of the frame.",
+      "Near": "Move closer; near shots outperform distant ones.",
+      "Action": "A natural action pose can lift shareability.",
+      "Accessory": "Simple accessories can help storytelling without clutter.",
+      "Group": "Solo portraits usually outperform crowded group shots for fundraising.",
+      "Collage": "Prefer one strong photo over collage grids.",
+      "Human": "Minimize human occlusion unless it tells a rescue story.",
+      "Occlusion": "Avoid covering the pet\u2019s face or body.",
+      "Info": "Keep text overlays minimal on the hero image.",
+      "PhotoAmt": "Add more photos \u2014 richer galleries raise trust.",
+      "DescLen": "Write a fuller story (care needs, personality, timeline).",
+      "Vaccinated": "Highlight vaccination status for donor confidence.",
+      "Health": "Be transparent about health and care costs.",
+      "IsPuppy": "Young animals attract sponsors \u2014 feature age clearly.",
+      "HasFee": "Clarify any adoption fee vs medical sponsorship need."
+    },
+    "money_path": {
+      "donate_splits": {
+        "shelter": 1.0,
+        "platform": 0.0
+      },
+      "boost_price_usd": 2.99,
+      "boost_splits": {
+        "shelter": 0.8,
+        "platform": 0.2
+      },
+      "challenge_underwrite_usd": 0.1
+    },
+    "validation": {
+      "appeal": {
+        "rmse": 20.71362958400773,
+        "mae": 15.516103935426205,
+        "r2": -0.011951239497917765,
+        "corr": 0.024146059760595383
+      },
+      "urgency": {
+        "accuracy": 0.4063229507103315,
+        "mae": 0.9403054758887481
+      },
+      "appeal_baseline": {
+        "mean_rmse": 20.59095133915306,
+        "mean_mae": 15.425888557807498,
+        "mean_r2": 0.0
+      },
+      "urgency_baseline": {
+        "majority_accuracy": 0.2799306342960048,
+        "majority_mae": 1.483558994197292
+      }
+    }
+  }
+}

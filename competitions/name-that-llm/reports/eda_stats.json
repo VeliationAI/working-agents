@@ -1,0 +1,51 @@
+{
+  "n_train": 2699,
+  "n_test_visible": 3,
+  "n_models": 18,
+  "n_prompts": 150,
+  "missing_pairs": [
+    [
+      "p002",
+      [
+        "claude-fable-5"
+      ]
+    ]
+  ],
+  "dup_id": 0,
+  "dup_text": 0,
+  "dup_text_norm": 0,
+  "dup_prompt_model": 0,
+  "overlap_train_visible_test": 0,
+  "same_prompt_cos_median": 0.20853447224761668,
+  "cross_prompt_cos_median": 0.007193837525137543,
+  "prompt_separation_auc": 0.9970921963982035,
+  "r2_word_model": 0.010459215813047984,
+  "r2_word_prompt": 0.050465803829245925,
+  "early_vs_late_prompt_style_adv_auc": 0.474650217152046,
+  "formatting_nonzero_rows": {
+    "n_newline": 0,
+    "n_cr": 0,
+    "n_dbl_space": 0,
+    "n_tab": 0,
+    "n_bold": 0,
+    "n_italic": 15,
+    "n_star": 15,
+    "n_backtick": 0,
+    "n_code_fence": 0,
+    "n_dollar": 1,
+    "n_hash": 0,
+    "n_bullet": 0,
+    "n_numlist": 0,
+    "n_emoji": 1,
+    "n_nbsp": 0,
+    "n_thin": 0,
+    "leading_ws": 0,
+    "trailing_ws": 0,
+    "m_refusal": 10
+  },
+  "viol_spaced_cell56": {},
+  "viol_curly_cell56": {},
+  "viol_em_gemini_cell56": {
+    "gemini-3.7-flash": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "akhilchintu987/climx-fullres-delta-mapping",
+  "title": "ClimX Full-res Delta Mapping Baseline",
+  "code_file": "climx-fullres-delta-mapping.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [
+    "climx-main-track"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}
