@@ -1,0 +1,218 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "amp_dtype": "torch.bfloat16",
+  "params": 2806848,
+  "config": {
+    "d_model": 192,
+    "n_layers": 6,
+    "n_heads": 6,
+    "d_ff": 512,
+    "dropout": 0.05
+  },
+  "M_slots": 42,
+  "V_vocab": 648,
+  "batch_size": 1024,
+  "pre_epochs": 6,
+  "ft_epochs": 6,
+  "k_tta": 6,
+  "tta_perms": [
+    "orig_native",
+    "train_native",
+    "importance_desc",
+    "train_reverse",
+    "rand_4",
+    "rand_5"
+  ],
+  "probe_results": {
+    "train_native": {
+      "nats_per_row": 72.50999,
+      "bits_per_row": 104.6098,
+      "sec": 32.0
+    },
+    "orig_native": {
+      "nats_per_row": 72.47841,
+      "bits_per_row": 104.56424,
+      "sec": 31.7
+    },
+    "train_reverse": {
+      "nats_per_row": 72.56377,
+      "bits_per_row": 104.6874,
+      "sec": 32.7
+    },
+    "importance_desc": {
+      "nats_per_row": 72.57157,
+      "bits_per_row": 104.69865,
+      "sec": 31.7
+    }
+  },
+  "best_order_name": "orig_native",
+  "pre_history": [],
+  "fold_metrics": [
+    {
+      "fold": 0,
+      "resumed": true,
+      "auc_gen": 0.831804,
+      "auc_disc": 0.835651,
+      "auc_joint50": 0.835023
+    },
+    {
+      "fold": 1,
+      "resumed": true,
+      "auc_gen": 0.833128,
+      "auc_disc": 0.835976,
+      "auc_joint50": 0.835763
+    },
+    {
+      "fold": 2,
+      "resumed": true,
+      "auc_gen": 0.831302,
+      "auc_disc": 0.835167,
+      "auc_joint50": 0.834561
+    },
+    {
+      "fold": 3,
+      "best_ep": 6,
+      "auc_gen": 0.832456,
+      "auc_disc": 0.836435,
+      "auc_joint50": 0.835567,
+      "sec": 1792.2
+    },
+    {
+      "fold": 4,
+      "best_ep": 6,
+      "auc_gen": 0.832306,
+      "auc_disc": 0.835615,
+      "auc_joint50": 0.835088,
+      "sec": 1982.2
+    }
+  ],
+  "tta_curve_fold0": [],
+  "overall": {
+    "gen_auc": 0.832176,
+    "gen_ll": 0.35435,
+    "disc_auc": 0.835703,
+    "disc_ll": 0.3511,
+    "joint_auc": 0.835808,
+    "joint_w_gen": 0.146,
+    "corr_gen_disc": 0.98268
+  },
+  "adds_vs_part4_v35": {
+    "gentf_small_gen": {
+      "base_auc": 0.8378230826884578,
+      "blend_auc": 0.8378230826884578,
+      "delta_auc": 0.0,
+      "mean_w": 0.0,
+      "fold_ws": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folds_won": 0,
+      "rank_corr": 0.982502644179422
+    },
+    "gentf_small_disc": {
+      "base_auc": 0.8378230826884578,
+      "blend_auc": 0.8378214661711341,
+      "delta_auc": -1.6165173237769892e-06,
+      "mean_w": 0.015,
+      "fold_ws": [
+        0.02,
+        0.02,
+        0.0,
+        0.015,
+        0.02
+      ],
+      "folds_won": 1,
+      "rank_corr": 0.9929704999336136
+    },
+    "gentf_small_joint": {
+      "base_auc": 0.8378230826884578,
+      "blend_auc": 0.8378215678397687,
+      "delta_auc": -1.5148486891547464e-06,
+      "mean_w": 0.011000000000000001,
+      "fold_ws": [
+        0.015,
+        0.02,
+        0.0,
+        0.01,
+        0.01
+      ],
+      "folds_won": 1,
+      "rank_corr": 0.9935866244779594
+    },
+    "gentf_nll": {
+      "base_auc": 0.8378230826884578,
+      "blend_auc": 0.8378230826884578,
+      "delta_auc": 0.0,
+      "mean_w": 0.0,
+      "fold_ws": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "folds_won": 0,
+      "rank_corr": 0.13566381182670528
+    }
+  },
+  "adds_vs_av_stack": {
+    "gentf_small_gen": {
+      "base_auc": 0.8369410953851926,
+      "blend_auc": 0.836940717353837,
+      "delta_auc": -3.780313555523662e-07,
+      "mean_w": 0.025,
+      "fold_ws": [
+        0.035,
+        0.02,
+        0.015,
+        0.035,
+        0.02
+      ],
+      "folds_won": 3,
+      "rank_corr": 0.9839398145122557
+    },
+    "gentf_small_disc": {
+      "base_auc": 0.8369410953851926,
+      "blend_auc": 0.8369788536287401,
+      "delta_auc": 3.775824354756985e-05,
+      "mean_w": 0.154,
+      "fold_ws": [
+        0.18,
+        0.16,
+        0.12,
+        0.15,
+        0.16
+      ],
+      "folds_won": 4,
+      "rank_corr": 0.9938093518954931
+    },
+    "gentf_small_joint": {
+      "base_auc": 0.8369410953851926,
+      "blend_auc": 0.8369749258258371,
+      "delta_auc": 3.383044064453333e-05,
+      "mean_w": 0.155,
+      "fold_ws": [
+        0.18,
+        0.16,
+        0.115,
+        0.16,
+        0.16
+      ],
+      "folds_won": 4,
+      "rank_corr": 0.9945146114301734
+    }
+  },
+  "nll_diag": {
+    "corr_with_y": 0.081956,
+    "mean": 72.0136489868164,
+    "std": 5.0174641609191895,
+    "corr_with_p4_rank": 0.135664,
+    "dampen_interaction_delta_auc": 0.0,
+    "dampen_interaction_w": 0.0
+  },
+  "total_minutes": 76.05,
+  "submissions_made": 0
+}
