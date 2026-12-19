@@ -68,7 +68,12 @@ REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
 N_FOLDS = 5
-TARGET_TOTAL_MINUTES = 38.0  # Auto-calibrated budget for RTX 4050 Laptop GPU
+VARIANT = os.environ.get("GENTF_VARIANT", "small").strip().lower()
+if VARIANT not in {"small", "base"}:
+    raise ValueError(f"Unknown GENTF_VARIANT={VARIANT!r}; use 'small' or 'base'")
+TAG = f"gentf_{VARIANT}"
+DISPLAY_NAME = "GenTF-Base" if VARIANT == "base" else "GenTF-Small"
+TARGET_TOTAL_MINUTES = 180.0 if VARIANT == "base" else 38.0
 
 FLOAT_COLS = [
     "salary_hike_pct",
@@ -652,15 +657,23 @@ def main() -> None:
     folds = list(skf.split(np.zeros(n_tr), y_tr))
 
     # 2) Phase 0: Throughput benchmark on RTX 4050
-    cfg = dict(d_model=192, n_layers=6, n_heads=6, d_ff=512, dropout=0.05)
+    if VARIANT == "base":
+        cfg = dict(d_model=256, n_layers=8, n_heads=8, d_ff=768, dropout=0.05)
+        bench_batches = (256, 512)
+        best_bs = 256
+        vram_cap_gb = 5.2
+    else:
+        cfg = dict(d_model=192, n_layers=6, n_heads=6, d_ff=512, dropout=0.05)
+        bench_batches = (512, 1024)
+        best_bs = 512
+        vram_cap_gb = 4.8
     bench_model = GenTF(tok.V, tok.N_SLOTS, tok.slot_mask, **cfg).to(device)
     n_params = sum(p.numel() for p in bench_model.parameters())
-    print(f"[GenTF] GenTF-Small params: {n_params:,} ({cfg})", flush=True)
+    print(f"[GenTF] {DISPLAY_NAME} params: {n_params:,} ({cfg})", flush=True)
 
-    best_bs = 512
     sec_per_sample_train = 1e-4
     perm_t = torch.from_numpy(tok.cols_to_slot_perm(tok.orders_cols["orig_native"])).long().to(device)
-    for bs in (512, 1024):
+    for bs in bench_batches:
         try:
             torch.cuda.empty_cache()
             torch.cuda.reset_peak_memory_stats()
@@ -694,7 +707,7 @@ def main() -> None:
             peak_gb = torch.cuda.max_memory_allocated() / 1e9
             sps = (n_steps * bs) / dt
             print(f"[Bench] bs={bs:4d} | {sps:,.0f} rows/s | peak VRAM={peak_gb:.2f} GB", flush=True)
-            if peak_gb < 4.8:
+            if peak_gb < vram_cap_gb:
                 best_bs = bs
                 sec_per_sample_train = 1.0 / sps
         except RuntimeError as e:
@@ -707,9 +720,11 @@ def main() -> None:
     # Auto-calibrate epochs for ~38 min total
     pre_ep_sec = n_all * sec_per_sample_train
     ft_ep_sec = (0.8 * n_tr + n_og) * sec_per_sample_train
-    pre_epochs = int(np.clip(round((8.0 * 60.0) / max(pre_ep_sec, 1.0)), 6, 18))
+    pre_budget_sec = (18.0 * 60.0) if VARIANT == "base" else (8.0 * 60.0)
+    ft_budget_sec = (8.0 * 60.0) if VARIANT == "base" else (4.0 * 60.0)
+    pre_epochs = int(np.clip(round(pre_budget_sec / max(pre_ep_sec, 1.0)), 8 if VARIANT == "base" else 6, 18))
     # Reserve ~5 min per fold (train + val + final TTA)
-    ft_epochs = int(np.clip(round((4.0 * 60.0) / max(ft_ep_sec, 1.0)), 6, 12))
+    ft_epochs = int(np.clip(round(ft_budget_sec / max(ft_ep_sec, 1.0)), 6, 12))
     k_tta = 6 if ft_ep_sec > 35 else 8
     eval_bs = best_bs * 2
     print(
@@ -774,9 +789,9 @@ def main() -> None:
     nll_perms_t = tta_perms_t[:4]
 
     # 4) Phase 2: Stage A Transductive Unsupervised Pretraining (1M X-only rows)
-    pre_ckpt = MODELS_DIR / "gentf_small_pretrain.pt"
-    nll_oof_path = MODELS_DIR / "oof_gentf_nll.npy"
-    nll_te_path = MODELS_DIR / "test_gentf_nll.npy"
+    pre_ckpt = MODELS_DIR / f"{TAG}_pretrain.pt"
+    nll_oof_path = MODELS_DIR / f"oof_{TAG}_nll.npy"
+    nll_te_path = MODELS_DIR / f"test_{TAG}_nll.npy"
     pre_history: List[Dict] = []
 
     if pre_ckpt.exists() and nll_oof_path.exists() and nll_te_path.exists():
@@ -833,10 +848,10 @@ def main() -> None:
     print(f"\n=== Phase 3: Stage B 5-Fold Dual-Mode Fine-Tuning ({ft_epochs} ep/fold, K_tta={k_tta}) ===", flush=True)
     pre_state = torch.load(pre_ckpt, map_location="cpu", weights_only=True)
 
-    oof_gen_p = MODELS_DIR / "oof_gentf_small_gen.npy"
-    oof_disc_p = MODELS_DIR / "oof_gentf_small_disc.npy"
-    test_gen_p = MODELS_DIR / "test_gentf_small_gen.npy"
-    test_disc_p = MODELS_DIR / "test_gentf_small_disc.npy"
+    oof_gen_p = MODELS_DIR / f"oof_{TAG}_gen.npy"
+    oof_disc_p = MODELS_DIR / f"oof_{TAG}_disc.npy"
+    test_gen_p = MODELS_DIR / f"test_{TAG}_gen.npy"
+    test_disc_p = MODELS_DIR / f"test_{TAG}_disc.npy"
 
     oof_gen = np.zeros(n_tr, dtype=np.float32)
     oof_disc = np.zeros(n_tr, dtype=np.float32)
@@ -855,10 +870,10 @@ def main() -> None:
     best_order_t = torch.from_numpy(best_order_perm).long().to(device)
 
     for f, (tr_i, va_i) in enumerate(folds):
-        f_oof_g = MODELS_DIR / f"_tmp_gentf_f{f}_oof_g.npy"
-        f_oof_d = MODELS_DIR / f"_tmp_gentf_f{f}_oof_d.npy"
-        f_te_g = MODELS_DIR / f"_tmp_gentf_f{f}_te_g.npy"
-        f_te_d = MODELS_DIR / f"_tmp_gentf_f{f}_te_d.npy"
+        f_oof_g = MODELS_DIR / f"_tmp_{TAG}_f{f}_oof_g.npy"
+        f_oof_d = MODELS_DIR / f"_tmp_{TAG}_f{f}_oof_d.npy"
+        f_te_g = MODELS_DIR / f"_tmp_{TAG}_f{f}_te_g.npy"
+        f_te_d = MODELS_DIR / f"_tmp_{TAG}_f{f}_te_d.npy"
         if f_oof_g.exists() and f_oof_d.exists() and f_te_g.exists() and f_te_d.exists():
             og_f = np.load(f_oof_g)
             od_f = np.load(f_oof_d)
@@ -1014,8 +1029,8 @@ def main() -> None:
     w_gen = gd_res["mean_w"]
     oof_joint = ((1.0 - w_gen) * to_probit(oof_disc) + w_gen * to_probit(oof_gen)).astype(np.float32)
     test_joint = ((1.0 - w_gen) * to_probit(test_disc) + w_gen * to_probit(test_gen)).astype(np.float32)
-    np.save(MODELS_DIR / "oof_gentf_small_joint.npy", oof_joint)
-    np.save(MODELS_DIR / "test_gentf_small_joint.npy", test_joint)
+    np.save(MODELS_DIR / f"oof_{TAG}_joint.npy", oof_joint)
+    np.save(MODELS_DIR / f"test_{TAG}_joint.npy", test_joint)
 
     auc_gen = roc_auc_score(y_tr, oof_gen)
     auc_disc = roc_auc_score(y_tr, oof_disc)
@@ -1025,9 +1040,9 @@ def main() -> None:
     corr_gd = float(np.corrcoef(rankdata(oof_gen), rankdata(oof_disc))[0, 1])
 
     print("\n=== Phase 4: Overall 5-Fold OOF & adds_anything ===", flush=True)
-    print(f"  gentf_small_gen  (Bayes LLR): AUC={auc_gen:.6f} | LogLoss={ll_gen:.5f}", flush=True)
-    print(f"  gentf_small_disc (y-last)   : AUC={auc_disc:.6f} | LogLoss={ll_disc:.5f}", flush=True)
-    print(f"  gentf_small_joint (w_g={w_gen:.2f}): AUC={auc_joint:.6f} | corr(gen,disc)={corr_gd:.5f}", flush=True)
+    print(f"  {TAG}_gen  (Bayes LLR): AUC={auc_gen:.6f} | LogLoss={ll_gen:.5f}", flush=True)
+    print(f"  {TAG}_disc (y-last)   : AUC={auc_disc:.6f} | LogLoss={ll_disc:.5f}", flush=True)
+    print(f"  {TAG}_joint (w_g={w_gen:.2f}): AUC={auc_joint:.6f} | corr(gen,disc)={corr_gd:.5f}", flush=True)
 
     adds_p4: Dict[str, Dict] = {}
     p4 = load_part4_oof()
@@ -1035,9 +1050,9 @@ def main() -> None:
     if p4 is not None:
         print(f"  Anchor Part4_v35 OOF AUC = {roc_auc_score(y_tr, p4):.6f}", flush=True)
         for nm, arr in [
-            ("gentf_small_gen", oof_gen),
-            ("gentf_small_disc", oof_disc),
-            ("gentf_small_joint", oof_joint),
+            (f"{TAG}_gen", oof_gen),
+            (f"{TAG}_disc", oof_disc),
+            (f"{TAG}_joint", oof_joint),
             ("gentf_nll", tr_nll),
         ]:
             r = nested_blend_1d(p4, arr, y_tr, folds, use_probit=True)
@@ -1050,9 +1065,9 @@ def main() -> None:
         av = np.load(av_p)
         print(f"  Anchor av_stack OOF AUC  = {roc_auc_score(y_tr, av):.6f}", flush=True)
         for nm, arr in [
-            ("gentf_small_gen", oof_gen),
-            ("gentf_small_disc", oof_disc),
-            ("gentf_small_joint", oof_joint),
+            (f"{TAG}_gen", oof_gen),
+            (f"{TAG}_disc", oof_disc),
+            (f"{TAG}_joint", oof_joint),
         ]:
             r = nested_blend_1d(av, arr, y_tr, folds, use_probit=True)
             adds_av[nm] = r
@@ -1104,12 +1119,13 @@ def main() -> None:
         "total_minutes": round(total_min, 2),
         "submissions_made": 0,
     }
-    with open(MODELS_DIR / "meta_gentf_s6e12.json", "w", encoding="utf-8") as fh:
+    meta_name = "meta_gentf_s6e12.json" if VARIANT == "small" else f"meta_{TAG}_s6e12.json"
+    with open(MODELS_DIR / meta_name, "w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=2)
 
     # Write Markdown report
     lines = [
-        "# Transductive Multi-Order Digit-Level `GenTF-Small` Report — `playground-series-s6e12`",
+        f"# Transductive Multi-Order Digit-Level `{DISPLAY_NAME}` Report — `playground-series-s6e12`",
         "",
         f"Canonical split: **`StratifiedKFold(5, shuffle=True, random_state=42)`** (`699,689` rows + `5,000` `orig_2026` augmented inside each train fold).  ",
         f"Hardware: **`{gpu_name}`** (`{amp_dtype}`). Runtime: **`{total_min:.1f} min`**. Params: **`{n_params:,}`** (`M={tok.M}` lossless slots, `V={tok.V}` disjoint tokens, `bs={best_bs}`, `pre_ep={pre_epochs}`, `ft_ep={ft_epochs}`, `K_tta={k_tta}`).  ",
@@ -1125,12 +1141,12 @@ def main() -> None:
 
     lines += [
         "",
-        "## 2. Full 5-Fold OOF Performance (`GenTF-Small`)",
+        f"## 2. Full 5-Fold OOF Performance (`{DISPLAY_NAME}`)",
         "| Model Variant | OOF AUC | OOF LogLoss | Notes |",
         "|---|---:|---:|---|",
-        f"| `gentf_small_gen` | **`{auc_gen:.6f}`** | `{ll_gen:.5f}` | Pure Bayes LLR (`y`-first, `K={k_tta}` perms) |",
-        f"| `gentf_small_disc` | **`{auc_disc:.6f}`** | `{ll_disc:.5f}` | Discriminative (`y`-last, `K={k_tta}` perms) |",
-        f"| **`gentf_small_joint`** | **`{auc_joint:.6f}`** | — | Nested probit blend (`w_gen={w_gen:.2f}`, `corr={corr_gd:.5f}`) |",
+        f"| `{TAG}_gen` | **`{auc_gen:.6f}`** | `{ll_gen:.5f}` | Pure Bayes LLR (`y`-first, `K={k_tta}` perms) |",
+        f"| `{TAG}_disc` | **`{auc_disc:.6f}`** | `{ll_disc:.5f}` | Discriminative (`y`-last, `K={k_tta}` perms) |",
+        f"| **`{TAG}_joint`** | **`{auc_joint:.6f}`** | — | Nested probit blend (`w_gen={w_gen:.2f}`, `corr={corr_gd:.5f}`) |",
         "",
         "### Per-Fold Breakdown",
         "| Fold | Best Ep | `gen` AUC | `disc` AUC | `joint50` AUC |",
@@ -1175,8 +1191,9 @@ def main() -> None:
         f"- Mean = `{nll_diag['mean']:.4f}` nats/row (std `{nll_diag['std']:.4f}`), `corr(y) = {nll_diag['corr_with_y']:+.5f}`"
         + (f", `corr(Part4_v35) = {nll_diag['corr_with_p4_rank']:+.5f}`, dampen interaction `Δ AUC = {nll_diag['dampen_interaction_delta_auc']:+.6f}` (`w={nll_diag['dampen_interaction_w']:.3f}`)." if "corr_with_p4_rank" in nll_diag else "."),
     ]
-    (REPORTS_DIR / "gentf_s6e12_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"\n[GenTF] ALL DONE in {total_min:.1f} min! Report -> {REPORTS_DIR / 'gentf_s6e12_report.md'}", flush=True)
+    report_name = "gentf_s6e12_report.md" if VARIANT == "small" else f"{TAG}_s6e12_report.md"
+    (REPORTS_DIR / report_name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"\n[GenTF] ALL DONE in {total_min:.1f} min! Report -> {REPORTS_DIR / report_name}", flush=True)
 
 
 if __name__ == "__main__":

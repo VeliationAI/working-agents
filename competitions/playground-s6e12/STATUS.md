@@ -1,13 +1,18 @@
 # S6E12 status — path to #1
 
-**Best public so far: 0.83907** (+0.00007 vs prior `0.83900`; tied across `submission_part4_pure.csv`, `submission_part4_family_adapt.csv`, and `submission_adaptive_p4f72_ad20_v4908.csv`)  
-**Live rank:** **#134 / 2,178** (top 6.15%, team Akhil Vydyula; up from #236 / 2,096; 127 teams strictly > `0.83907`, 43 teams at `0.83907`; checked 2026-12-18 23:58 UTC)  
-**Top-10 threshold (2026-12-18 23:58 UTC):** **0.83928** (Altan Sener; #11–#12 at `0.83925`, #13–#14 at `0.83922`, #15 at `0.83919`, #16–#32 at `0.83918`)  
-**Public #1 (2026-12-18 23:58 UTC):** **0.84164** (URAD; 5 teams now `>= 0.84007`, then `-0.00049` cliff to #6 `0.83958`). Later same day a forum/LB check put Some Blend at **0.84187**.  
-**Gap to top-10:** **0.00021** (`0.83907` → `0.83928`) | **Gap to #1:** about **0.0026–0.0028** LB  
-**Daily limit:** **5 / 5 held**. **0 submitted on 2026-12-19 UTC**. The old `0.90` CV gate is unreachable here; the current user goal is **#1 only**. A candidate still has to beat the live LB path before a daily slot is used.
+**Best public so far: 0.83907** (`submission_adaptive_p4f72_ad20_v4908.csv` and the two other `0.83907` files)  
+**Live rank:** **#153 / 2,268** (checked 2026-12-19 23:14 UTC)  
+**Public #1:** **Some Blend `0.84187`** | **#2** proofbytrustmebro `0.84184` | **#10** VELVRIN `0.83930`  
+**Gap to #1:** **0.00280** LB (`≈ 0.00288` OOF at `LB ≈ OOF + 0.0011`)  
+**Daily limit:** **5 / 5 held**. **0 submitted on 2026-12-19 UTC**. Goal is **#1 only**.
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## Evening attempt 2026-12-19 23:17 UTC
+See `reports/recon_d19_evening.md` and `reports/goodpjw_artifacts_d19.md`.
+- 0.84 teams still have **no public method**. Discussion `769820` remains at 0 comments.
+- Refreshed goodpjw artifacts: best solo `gtf_big_s22` **`0.836940`**, nested add vs Part4 **`+0.000000`**.
+- Running: local **GenTF-Base** on RTX 4050; Kaggle **Gemma-3 270M LoRA v5**; Kaggle **YDF**. Submissions still held.
 
 ## Completed 2026-12-19 — GenTF-Small and 403-model OOF audit
 - **Local GenTF-Small** (`reports/gentf_s6e12_report.md`): joint OOF **`0.835808`**. vs `Part4_v35` (`0.837823`): gen `+0.000000`, disc/joint `-0.000002`. vs own `av_plus_prev_own` (`0.836941`): disc `+0.000038` (4/5). **Not submitted.**

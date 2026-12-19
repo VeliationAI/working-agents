@@ -251,6 +251,12 @@ def build_model(model_dir: str, yes_id: int, no_id: int, prior_logit: float, loa
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     )
     peft_base = get_peft_model(base, lora_cfg)
+    if hasattr(peft_base, "gradient_checkpointing_enable"):
+        peft_base.gradient_checkpointing_enable()
+    if hasattr(peft_base, "enable_input_require_grads"):
+        peft_base.enable_input_require_grads()
+    if hasattr(peft_base, "config"):
+        peft_base.config.use_cache = False
     model = Gemma3BinaryClassifier(peft_base, hidden, init_vec, prior_logit)
     return model
 
@@ -279,6 +285,10 @@ def main() -> None:
     n_gpus = torch.cuda.device_count()
     gpu_name = torch.cuda.get_device_name(0)
     cc = torch.cuda.get_device_capability(0)
+    # T4x2 DataParallel with batch 64/GPU OOMed at 14.06 GiB. Use one GPU.
+    if n_gpus > 1:
+        print(f"[Gemma3] Using 1 of {n_gpus} GPUs to keep T4 memory under 15 GiB.", flush=True)
+        n_gpus = 1
     print(f"[Gemma3] GPUs={n_gpus} x {gpu_name} (cc={cc}) | PyTorch={torch.__version__}", flush=True)
 
     model_dir = find_model_dir()
@@ -332,10 +342,15 @@ def main() -> None:
         use_scaler = True
         load_dtype = torch.float32  # Keep fp32 master weights on T4 to prevent Gemma-3 fp16 overflow
 
-    per_gpu_bs = 64 if cc[0] < 8 else 128
+    per_gpu_bs = 8 if cc[0] < 8 else 32
     train_bs = per_gpu_bs * n_gpus
     eval_bs = per_gpu_bs * 2 * n_gpus
-    print(f"[Gemma3] Precision: load={load_dtype} amp={amp_dtype} scaler={use_scaler} | train_bs={train_bs} eval_bs={eval_bs}", flush=True)
+    grad_accum = 4 if cc[0] < 8 else 2
+    print(
+        f"[Gemma3] Precision: load={load_dtype} amp={amp_dtype} scaler={use_scaler} | "
+        f"train_bs={train_bs} eval_bs={eval_bs} accum={grad_accum} ckpt=on",
+        flush=True,
+    )
 
     skf = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
     folds = list(skf.split(np.zeros(len(tr)), y_tr.astype(np.int64)))
@@ -416,15 +431,37 @@ def main() -> None:
             betas=(0.9, 0.95),
         )
         scaler = torch.amp.GradScaler("cuda", enabled=use_scaler)
-        total_steps = epochs_per_fold * len(fit_loader)
+        steps_per_epoch = math.ceil(len(fit_loader) / grad_accum)
+        total_steps = epochs_per_fold * steps_per_epoch
         warm = max(1, int(0.05 * total_steps))
         step = 0
+        micro = 0
 
         for ep in range(1, epochs_per_fold + 1):
             model.train()
             loss_sum = 0.0
             t_ep = time.time()
+            micro = 0
+            opt.zero_grad(set_to_none=True)
             for bi, bm, by in fit_loader:
+                bi = bi.to(device, non_blocking=True)
+                bm = bm.to(device, non_blocking=True)
+                by = by.to(device, non_blocking=True)
+                if amp_dtype is not None:
+                    with torch.amp.autocast("cuda", dtype=amp_dtype):
+                        lg = model(bi, bm)
+                        loss = F.binary_cross_entropy_with_logits(lg, by) / grad_accum
+                    scaler.scale(loss).backward()
+                else:
+                    lg = model(bi, bm)
+                    loss = F.binary_cross_entropy_with_logits(lg, by) / grad_accum
+                    loss.backward()
+
+                loss_sum += float(loss.item()) * grad_accum
+                micro += 1
+                if micro % grad_accum != 0:
+                    continue
+
                 if step < warm:
                     mult = (step + 1) / warm
                 else:
@@ -433,32 +470,33 @@ def main() -> None:
                 opt.param_groups[0]["lr"] = 1.5e-4 * mult
                 opt.param_groups[1]["lr"] = 1.0e-3 * mult
 
-                bi = bi.to(device, non_blocking=True)
-                bm = bm.to(device, non_blocking=True)
-                by = by.to(device, non_blocking=True)
-                opt.zero_grad(set_to_none=True)
                 if amp_dtype is not None:
-                    with torch.amp.autocast("cuda", dtype=amp_dtype):
-                        lg = model(bi, bm)
-                        loss = F.binary_cross_entropy_with_logits(lg, by)
-                    scaler.scale(loss).backward()
                     scaler.unscale_(opt)
                     torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
                     scaler.step(opt)
                     scaler.update()
                 else:
-                    lg = model(bi, bm)
-                    loss = F.binary_cross_entropy_with_logits(lg, by)
-                    loss.backward()
                     torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
                     opt.step()
+                opt.zero_grad(set_to_none=True)
 
-                loss_sum += float(loss.item())
                 step += 1
-                if step % 1000 == 0 or step == len(fit_loader):
+                if step % 500 == 0 or step == total_steps:
                     dt = time.time() - t_ep
-                    sps = (step * train_bs) / max(dt, 1.0)
-                    print(f"  [F{f} ep{ep} step {step:5d}/{total_steps}] bce={loss_sum/step:.5f} | {sps:,.0f} rows/s | {dt/60:.1f}m", flush=True)
+                    sps = (micro * train_bs) / max(dt, 1.0)
+                    print(f"  [F{f} ep{ep} step {step:5d}/{total_steps}] bce={loss_sum/max(micro,1):.5f} | {sps:,.0f} rows/s | {dt/60:.1f}m", flush=True)
+
+            if micro % grad_accum != 0:
+                if amp_dtype is not None:
+                    scaler.unscale_(opt)
+                    torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
+                    scaler.step(opt)
+                    scaler.update()
+                else:
+                    torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
+                    opt.step()
+                opt.zero_grad(set_to_none=True)
+                step += 1
 
             # Check mid/end fold val AUC
             va_lg = predict_loader(model, val_loader, device, amp_dtype)
