@@ -1,11 +1,11 @@
 # S6E12 status — path to top-10
 
 **Best public so far: 0.83907** (+0.00007 vs prior `0.83900`; tied across `submission_part4_pure.csv`, `submission_part4_family_adapt.csv`, and `submission_adaptive_p4f72_ad20_v4908.csv`)  
-**Live rank:** **#134 / 2,167** (top 6.2%, team Akhil Vydyula; up from #236 / 2,096; 127 teams strictly > `0.83907`, 43 teams at `0.83907`; checked 2026-12-18 19:14 UTC)  
-**Top-10 threshold (2026-12-18):** **0.83928** (Altan Sener; #11–#12 at `0.83925`)  
-**Public #1 (2026-12-18):** **0.84164** (URAD) — large jump; not explained by 0.83907 notebooks  
+**Live rank:** **#134 / 2,178** (top 6.15%, team Akhil Vydyula; up from #236 / 2,096; 127 teams strictly > `0.83907`, 43 teams at `0.83907`; checked 2026-12-18 23:58 UTC)  
+**Top-10 threshold (2026-12-18 23:58 UTC):** **0.83928** (Altan Sener; #11–#12 at `0.83925`, #13–#14 at `0.83922`, #15 at `0.83919`, #16–#32 at `0.83918`)  
+**Public #1 (2026-12-18 23:58 UTC):** **0.84164** (URAD; 5 teams now `>= 0.84007`, then `-0.00049` cliff to #6 `0.83958`)  
 **Gap to top-10:** **0.00021** (`0.83907` → `0.83928`) | **Gap to #1:** **0.00257** (`0.83907` → `0.84164`)  
-**Daily limit:** **0 / 5 remaining** on 2026-12-18 UTC window (v10–v14 submitted 2026-12-18; resets 2026-12-19 00:00 UTC).
+**Daily limit:** **5 / 5 quota held pending user-set 0.90 CV gate** (2026-12-19 UTC window reset verified at 00:17 UTC; **0 submitted** per explicit user override).
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
 
@@ -86,12 +86,16 @@ Logistic-on-ranks of Super+s133+FieldLLR+GIRAFFE+own: **OOF 0.83749** (worse tha
 - Own LGB/XGB do **not** add to Super-Bank (`adds_anything` ≈ tie)
 - Stacking all unique OOF members with logit-on-ranks **hurt** vs Super (0.83749 < 0.83772)
 
-## Next submit window — 2026-12-19 UTC (5 / 5 once reset)
-1. **Fresh public-kernel / #1-regime hunt** — break past the `0.83907` public ceiling (gap to `#10` is `0.00021`; 43 teams tied at `0.83907`)
-2. **`submission_giraffe_v4_pure.csv`** — untested pure `0.83907` HybGen (`mean|dRank|=109.9` vs `part4`, orthogonal residual to `adaptive2`)
-3. **Closer FO-alt probes** — `submission_foalt_giraffe_family_contrast.csv` (`corr_p4=0.999939`) or `submission_foalt_frontier_extension.csv` (`corr_p4=0.999884`) to see if any beat `v49_refinement` (`0.83897`)
-4. **Weight sweep on `adaptive2` & `part4`** — test `0.60–0.65 part4_family + 0.35–0.40 adaptive2` (or `adaptive2` raw) if no stronger `0.83910+` source emerges
-5. **Only submit new OOF-validated members** that improve nested CV over Super-Bank (`0.83772`) / `who` (`0.83778`)
+## Live Recon & Audit (2026-12-19 UTC) — Read-Only
+See `reports/recon_d19.md` (outputs saved to `data/nb_out_d19/`, raw dumps in `models/recon_d19_*.json`). **0 submissions made**; Step 3 cancelled per user override (**5 / 5 quota held pending user-set 0.90 CV gate**).
+- **New public LB ceiling (`0.83918`, +0.00011 vs `0.83907`):** `goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83918` (97 votes), `mikeyu2026/s6e12-beyond-the-three-way-tie-lb-0-83918`, `katsudonchan/road-to-20th-0-83918-s6e12-public-lab`, and `sameershaikh27/employee-attrition-blend-anatomy`. 17 teams are tied at `0.83918` (#16–#32).
+- **Rank-collapse & overfitting warning:** `goodpjw2008`, `katsudonchan` (exact MD5 `bb5a0593cd64`), and `mikeyu2026` have **exact rank identity** (`Spearman = 1.0000000`, `mean|dRank| = 0.0`). `beyond-the-three-way-tie` reaches `0.83918` via a **9-file local quadratic affine blend with large negative weights** (`Part 4 v28 = -0.954`, `Part 4 v27 = -0.592`) fit directly to displayed 5-decimal public LB scores (no matching OOF). `blend-anatomy` is `mean|dRank| = 304.2` away.
+- **New verified OOF SOTA (`0.837823`):** `denpugovkin/attrition-can-catboost-confirm-a-glm-shift/oof.parquet` (100% exact fold & ID match to `StratifiedKFold(5, seed=42)`) achieves **`0.837823`** (`Part4_v35`, `+0.000103` vs `Super-Bank 352` `0.83772`, `+0.000043` vs `who` `0.83778`); `Part4_v35 + 0.05 glm` (rank) hits **`0.837824`**. `denpugovkin/attrition-one-gentf-update-on-two-rankings` `Part4_v33` hits `0.837800`. Note: both notebooks' `submission.csv` (`0.83915`) add an extra public-LB-tuned step without matching OOF (`rho(Part4_v35, submission.csv) = 0.99905`).
+- **Updated datasets:** `dariushafshar/s6e12-oof-super-bank` updated `2026-12-17T16:36 UTC` to **393 models, one split** (`1,616 MB`; local copy is `2026-12-13`, 352 `in_stack`). Also updated: `goodpjw2008/s6e12-attrition-series-artifacts` (149.2 MB), `superduperspacezebra/s6e12-giraffe-pure-oof-bank` (98.0 MB), `realvisheshbhardawaj/s6e12-0-83914-rank-blend-reproduction-assets` (9.7 MB), `amanatar/s6e12-5fold-canonical-oof-bank` (93.8 MB). No v2 of `employee-attrition-and-hr-analytics-2026`.
+- **Discussion takeaways:** Empirical `LB ≈ OOF + 0.0011 ± 0.0002` (thread `769787`); mixing mismatched fold splits inflates OOF (`+0.00016`) while barely moving LB (`+0.00002`). Public LB paired-difference noise floor ≈ `0.0001–0.0002` (thread `769344`). No public explanation yet for `#1–#5` (`0.84007–0.84164`; thread `769820` has 0 replies).
+
+## Next submit window — 2026-12-19 UTC (5 / 5 held — gated)
+**HOLD:** All **5 / 5** submissions are held pending the user-set **`0.90` local CV gate** (current verified OOF SOTA is `0.837823`; `#1` LB is `0.84164` ≈ `0.8405` OOF equivalent). Only submit if the gate is met or explicitly revised by the user.
 
 ## Next ablation (to close 0.00021 → top-10)
 1. **Hunt #1 (0.84164) / #10 (0.83928) method** — public kernels cap at `0.83907`; breaking into top-10 requires a genuinely new signal (post-processing, newer OOF bank, synthetic-data artifact/leak, or high-diversity neural/foundation model)
