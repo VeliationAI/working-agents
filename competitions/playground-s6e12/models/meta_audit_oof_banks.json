@@ -1,0 +1,181 @@
+{
+  "runtime_sec": 6900.4,
+  "n_valid": 403,
+  "n_rejected": 0,
+  "sb_fold_match": 1.0,
+  "noir_fold_match": 1.0,
+  "part4_auc": 0.8378230826884578,
+  "sb393_stack_auc": 0.8378364121866168,
+  "part4_plus_sb393_nested": {
+    "blend_auc": 0.8378896071364635,
+    "delta_auc": 6.652444800570034e-05,
+    "mean_w": 0.5239999999999999,
+    "folds_won": 5
+  },
+  "greedy_all": {
+    "label": "All (Part4 + sb393_stack + top 30)",
+    "nested_auc": 0.8378757792664786,
+    "delta_vs_p4": 5.269657802076111e-05,
+    "folds_won": 5,
+    "bootstrap_ci": {
+      "n_sub": 59973,
+      "B": 400,
+      "mean": 5.7017152053586986e-05,
+      "std": 5.89716442917843e-05,
+      "p05": -3.4852089438847094e-05,
+      "p50": 5.527484635942104e-05,
+      "p95": 0.0001514184318018807,
+      "prob_pos": 0.8325
+    },
+    "top_weights": [
+      [
+        "Part4_v35",
+        0.483
+      ],
+      [
+        "sb393_stack",
+        0.4552
+      ],
+      [
+        "dimitriostsiakoulias_m038_r1b_hybrid_rev_ema",
+        0.0115
+      ],
+      [
+        "sametsssx_fo10_csv",
+        0.0112
+      ],
+      [
+        "subodhdahal_gentf_d192_l4_e20_multi4_jr32c_10f1s",
+        0.008
+      ],
+      [
+        "subodhdahal_gentf_d192_l4_e6_reversed_jr_5f5s",
+        0.0078
+      ],
+      [
+        "superduperspacezebra_giraffe_hybgen1m_drv_desc",
+        0.0078
+      ],
+      [
+        "sametsssx_fo10_rev",
+        0.0075
+      ]
+    ]
+  },
+  "greedy_no_alt_fold": {
+    "label": "No-Alt-Fold (Part4 + top 30 5-fold)",
+    "nested_auc": 0.8378313129808891,
+    "delta_vs_p4": 8.230292431243846e-06,
+    "folds_won": 4,
+    "bootstrap_ci": {
+      "n_sub": 59973,
+      "B": 400,
+      "mean": 7.289417113274244e-06,
+      "std": 4.2199596576870925e-05,
+      "p05": -6.318027063893505e-05,
+      "p50": 7.4448208786659364e-06,
+      "p95": 7.469616520311965e-05,
+      "prob_pos": 0.575
+    },
+    "top_weights": [
+      [
+        "Part4_v35",
+        0.7401
+      ],
+      [
+        "sametsssx_fo10_mean",
+        0.0588
+      ],
+      [
+        "dimitriostsiakoulias_m038_r1b_hybrid_rev_ema",
+        0.0535
+      ],
+      [
+        "subodhdahal_gentf_d192_l4_e6_reversed_jr_5f5s",
+        0.0343
+      ],
+      [
+        "superduperspacezebra_giraffe_hybgen1m_drv_desc",
+        0.0229
+      ],
+      [
+        "subodhdahal_gentf_d192_l4_e20_multi4_jr32c_10f1s",
+        0.0208
+      ],
+      [
+        "subodhdahal_gentf_d192_l4_e6_csv_jr_5f5s",
+        0.0158
+      ],
+      [
+        "dimitriostsiakoulias_m037_r1b_fast_d192_ema",
+        0.0158
+      ],
+      [
+        "dimitriostsiakoulias_m028_r1b_causal_perm4",
+        0.0146
+      ],
+      [
+        "sametsssx_fo10_rev",
+        0.0118
+      ],
+      [
+        "superduperspacezebra_giraffe_hybgen1m_rev_csv",
+        0.0115
+      ]
+    ]
+  },
+  "greedy_exact_5f": {
+    "label": "Strict Exact-5F (Part4 + top 30 exact SKF5-42)",
+    "nested_auc": 0.8378378456235883,
+    "delta_vs_p4": 1.4762935130474553e-05,
+    "folds_won": 3,
+    "bootstrap_ci": {
+      "n_sub": 59973,
+      "B": 400,
+      "mean": 1.3857161818140728e-05,
+      "std": 4.04491609549293e-05,
+      "p05": -5.6209213022984096e-05,
+      "p50": 1.4359871515101652e-05,
+      "p95": 7.728832653695058e-05,
+      "prob_pos": 0.6475
+    },
+    "top_weights": [
+      [
+        "Part4_v35",
+        0.7667
+      ],
+      [
+        "sametsssx_fo10_mean",
+        0.0615
+      ],
+      [
+        "dimitriostsiakoulias_m038_r1b_hybrid_rev_ema",
+        0.059
+      ],
+      [
+        "dimitriostsiakoulias_m037_r1b_fast_d192_ema",
+        0.035
+      ],
+      [
+        "sametsssx_fo10_rev",
+        0.0318
+      ],
+      [
+        "dimitriostsiakoulias_m028_r1b_causal_perm4",
+        0.0188
+      ],
+      [
+        "sametsssx_fo10_csv",
+        0.0154
+      ],
+      [
+        "qiuqiuh_gentf_v4_swiglu",
+        0.0079
+      ]
+    ]
+  },
+  "best_label": "All (Part4 + sb393_stack + top 30)",
+  "best_nested_auc": 0.8378757792664786,
+  "best_oof_logloss": 0.3493320941925049,
+  "submissions_made": 0
+}

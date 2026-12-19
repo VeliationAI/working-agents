@@ -1,13 +1,17 @@
-# S6E12 status — path to top-10
+# S6E12 status — path to #1
 
 **Best public so far: 0.83907** (+0.00007 vs prior `0.83900`; tied across `submission_part4_pure.csv`, `submission_part4_family_adapt.csv`, and `submission_adaptive_p4f72_ad20_v4908.csv`)  
 **Live rank:** **#134 / 2,178** (top 6.15%, team Akhil Vydyula; up from #236 / 2,096; 127 teams strictly > `0.83907`, 43 teams at `0.83907`; checked 2026-12-18 23:58 UTC)  
 **Top-10 threshold (2026-12-18 23:58 UTC):** **0.83928** (Altan Sener; #11–#12 at `0.83925`, #13–#14 at `0.83922`, #15 at `0.83919`, #16–#32 at `0.83918`)  
-**Public #1 (2026-12-18 23:58 UTC):** **0.84164** (URAD; 5 teams now `>= 0.84007`, then `-0.00049` cliff to #6 `0.83958`)  
-**Gap to top-10:** **0.00021** (`0.83907` → `0.83928`) | **Gap to #1:** **0.00257** (`0.83907` → `0.84164`)  
-**Daily limit:** **5 / 5 quota held pending user-set 0.90 CV gate** (2026-12-19 UTC window reset verified at 00:17 UTC; **0 submitted** per explicit user override).
+**Public #1 (2026-12-18 23:58 UTC):** **0.84164** (URAD; 5 teams now `>= 0.84007`, then `-0.00049` cliff to #6 `0.83958`). Later same day a forum/LB check put Some Blend at **0.84187**.  
+**Gap to top-10:** **0.00021** (`0.83907` → `0.83928`) | **Gap to #1:** about **0.0026–0.0028** LB  
+**Daily limit:** **5 / 5 held**. **0 submitted on 2026-12-19 UTC**. The old `0.90` CV gate is unreachable here; the current user goal is **#1 only**. A candidate still has to beat the live LB path before a daily slot is used.
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## Completed 2026-12-19 — GenTF-Small and 403-model OOF audit
+- **Local GenTF-Small** (`reports/gentf_s6e12_report.md`): joint OOF **`0.835808`**. vs `Part4_v35` (`0.837823`): gen `+0.000000`, disc/joint `-0.000002`. vs own `av_plus_prev_own` (`0.836941`): disc `+0.000038` (4/5). **Not submitted.**
+- **403-model audit** (`reports/audit_oof_banks_d19.md`, runtime `6900s` CPU): `403/403` valid, fold match `1.000000`. Best nested pair is **`Part4_v35` + `sb393_stack` = `0.837890`** (`+0.000067`, 5/5). Greedy all-pool nested OOF **`0.837876`** (`+0.000053`; bootstrap 90% CI `[-0.000035, +0.000151]` includes 0). Candidate CSV saved locally and **not submitted** — mapped LB is still under the live `0.83907` and far from #1.
 
 ## Akhil Vydyula Playbook Run (2026-12-19 UTC)
 See `reports/akhil_vydyula_s6e12_report.md` and `reports/akhil_vydyula/01–04_*.png` (`src/av_features.py`, `src/av_dl.py`, `src/av_run.py`; RTX 4050 Laptop GPU, `64.2 min`).
@@ -101,8 +105,8 @@ See `reports/recon_d19.md` (outputs saved to `data/nb_out_d19/`, raw dumps in `m
 - **Updated datasets:** `dariushafshar/s6e12-oof-super-bank` updated `2026-12-17T16:36 UTC` to **393 models, one split** (`1,616 MB`; local copy is `2026-12-13`, 352 `in_stack`). Also updated: `goodpjw2008/s6e12-attrition-series-artifacts` (149.2 MB), `superduperspacezebra/s6e12-giraffe-pure-oof-bank` (98.0 MB), `realvisheshbhardawaj/s6e12-0-83914-rank-blend-reproduction-assets` (9.7 MB), `amanatar/s6e12-5fold-canonical-oof-bank` (93.8 MB). No v2 of `employee-attrition-and-hr-analytics-2026`.
 - **Discussion takeaways:** Empirical `LB ≈ OOF + 0.0011 ± 0.0002` (thread `769787`); mixing mismatched fold splits inflates OOF (`+0.00016`) while barely moving LB (`+0.00002`). Public LB paired-difference noise floor ≈ `0.0001–0.0002` (thread `769344`). No public explanation yet for `#1–#5` (`0.84007–0.84164`; thread `769820` has 0 replies).
 
-## Next submit window — 2026-12-19 UTC (5 / 5 held — gated)
-**HOLD:** All **5 / 5** submissions are held pending the user-set **`0.90` local CV gate** (current verified OOF SOTA is `0.837823`; `#1` LB is `0.84164` ≈ `0.8405` OOF equivalent). Only submit if the gate is met or explicitly revised by the user.
+## Next submit window — 2026-12-19 UTC (5 / 5 held)
+**HOLD:** Do not spend a daily slot on the bank-audit blend (`nested OOF 0.837890`). It does not beat the current public LB `0.83907` and cannot reach #1. Submit only a candidate that is both locally honest and capable of beating the live leaderboard path.
 
 ## Next ablation (to close 0.00021 → top-10)
 1. **Hunt #1 (0.84164) / #10 (0.83928) method** — public kernels cap at `0.83907`; breaking into top-10 requires a genuinely new signal (post-processing, newer OOF bank, synthetic-data artifact/leak, or high-diversity neural/foundation model)
