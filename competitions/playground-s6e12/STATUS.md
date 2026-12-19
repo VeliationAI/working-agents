@@ -9,6 +9,13 @@
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
 
+## Akhil Vydyula Playbook Run (2026-12-19 UTC)
+See `reports/akhil_vydyula_s6e12_report.md` and `reports/akhil_vydyula/01–04_*.png` (`src/av_features.py`, `src/av_dl.py`, `src/av_run.py`; RTX 4050 Laptop GPU, `64.2 min`).
+- **Screening (150k 3-fold):** `32` collinear pairs (`|r|>0.995`) dropped; outlier clipping `p01_999` (`0.831470`) beat `none` (`0.831445`) & `iqr` (`0.831392`); `scale_pos_weight=1.0` calibrated prior matched AUC (`0.831445` vs `0.831461` sqrt) with far better LogLoss (`0.3550` vs `0.3895`/`0.5050`). Greedy forward block selection kept **`B0_raw` + `B1_orig_aug` (`+0.000192`) + `B2_clean_outliers` (`+0.000051`)** = **`34` final cols** (rejected `B3..B8`).
+- **Full 5-fold (`StratifiedKFold(5, seed=42)`):** `xgb_av_d4` **`0.836214`**, `xgb_av_d2` `0.836119`, `cat_av_d4` **`0.836119`** (`+0.00012` vs `cat_eda_v2_d4` with only 34 cols), `optuna_xgb_av` `0.836119` (12 trials, 200k), `lgb_av_l7` `0.836071`, custom PyTorch **`dl_tok_dcn_res`** **`0.835004`** (peaked epoch 2 — needs stronger regularization/lower LR), `logreg_gam_av` `0.832111`. FLAML (120s, 200k holdout): `xgboost` `0.830848`. (`autogluon`, `interpret`, `pytabkit` not installed.)
+- **Nested stacks & `adds_anything`:** `av_stack_logit` = **`0.836618`**; **`av_plus_prev_own` (21 own models) = `0.836941`** (**new best own OOF**, `+0.000161` vs `blend_all_own` `0.83678`). Against `Part4_v35` (`0.837823` OOF SOTA): **`+0.000000`** (confirming `asteriospanoras`'s finding that only causal **GenTF** transformers add orthogonal signal beyond the `0.8378` stack).
+- **Submission:** Saved & verified `submissions/submission_akhil_vydyula_v1.csv` (`299,867` rows, 0 NaNs, mean `0.17839`). **Not submitted** (`5/5` held — `0.836941 < 0.90` gate).
+
 ## EDA & EDA-v2 Ablation (2026-12-18)
 See `reports/eda_summary.md` and `reports/eda/01–04_*.png` (`src/run_eda.py`).
 - **Key findings:** `699,689` train / `299,867` test / `5,000` `orig_2026` rows, **0 nulls**, **0 exact duplicates / overlaps**, adversarial val AUC = **`0.49946`** (max KS `0.00267`), `id` AUC = **`0.49942`**. Target `Yes` = `17.792%` (`orig_2026` `17.900%`).
