@@ -1,0 +1,22 @@
+{
+  "id": "akhilchintu987/s6e12-google-ydf-oblique-5f",
+  "title": "s6e12-google-ydf-oblique-5f",
+  "code_file": "s6e12_google_ydf_oblique_5f.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "uditjain13/employee-attrition-and-hr-analytics-2026",
+    "dariushafshar/s6e12-oof-super-bank"
+  ],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "kernel_sources": [
+    "denpugovkin/attrition-can-catboost-confirm-a-glm-shift"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "akhilchintu987/s6e12-all-approaches-playbook",
+  "title": "s6e12-all-approaches-playbook",
+  "code_file": "s6e12_all_approaches_playbook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "uditjain13/employee-attrition-and-hr-analytics-2026",
+    "dariushafshar/s6e12-oof-super-bank",
+    "noir1112/s6e12-attrition-oof-and-test-prediction-bank"
+  ],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "kernel_sources": [
+    "denpugovkin/attrition-can-catboost-confirm-a-glm-shift"
+  ],
+  "model_sources": []
+}
