@@ -663,7 +663,12 @@ def run_ydf(name, learner_fn):
     for f, (tr_i, va_i) in enumerate(folds):
         df_fit = pd.concat([X_tr.iloc[tr_i], X_og], ignore_index=True)
         df_va = X_tr.iloc[va_i]
-        m = learner_fn(SEED + f).train(df_fit, valid=df_va, verbose=0)
+        learner = learner_fn(SEED + f)
+        # YDF RandomForestLearner rejects a validation set; GBDTs use it for early stopping.
+        if "RandomForest" in type(learner).__name__:
+            m = learner.train(pd.concat([df_fit, df_va], ignore_index=True), verbose=0)
+        else:
+            m = learner.train(df_fit, valid=df_va, verbose=0)
         oof[va_i] = m.predict(df_va.drop(columns=["target"]))
         pred += m.predict(X_te) / N_FOLDS
         print(f"  [{name} F{f}] AUC={roc_auc_score(y[va_i], oof[va_i]):.6f}", flush=True)

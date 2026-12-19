@@ -38,6 +38,9 @@ os.environ["TOKENIZERS_PARALLELISM"] = "true"
 
 
 def ensure_packages() -> None:
+    # Kaggle's image ships torchao 0.10.0, and recent peft refuses anything <= 0.16.0.
+    # We do not use torchao quantization, so remove it before importing peft.
+    subprocess.call([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"])
     try:
         import peft  # noqa: F401
         import transformers
