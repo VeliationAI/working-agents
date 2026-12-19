@@ -1,0 +1,21 @@
+{
+  "id": "akhilchintu987/s6e12-eda-and-forensic-hunt-h1-h7",
+  "title": "s6e12-eda-and-forensic-hunt-h1-h7",
+  "code_file": "s6e12_eda_and_forensic_hunt.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "uditjain13/employee-attrition-and-hr-analytics-2026"
+  ],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "kernel_sources": [
+    "denpugovkin/attrition-can-catboost-confirm-a-glm-shift"
+  ],
+  "model_sources": []
+}

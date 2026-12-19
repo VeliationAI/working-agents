@@ -1,0 +1,22 @@
+{
+  "id": "akhilchintu987/s6e12-oof-bank-audit-d19",
+  "title": "s6e12-oof-bank-audit-d19",
+  "code_file": "s6e12_oof_bank_audit_d19.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "dariushafshar/s6e12-oof-super-bank",
+    "noir1112/s6e12-attrition-oof-and-test-prediction-bank"
+  ],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "kernel_sources": [
+    "denpugovkin/attrition-can-catboost-confirm-a-glm-shift"
+  ],
+  "model_sources": []
+}
