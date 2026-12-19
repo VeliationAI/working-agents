@@ -1,0 +1,21 @@
+---
+description: End-to-end ML & Kaggle workflow for alias "akhil vydyula" ("my approach", "akhil vydyula playbook"). Covers EDA, cleaning/outliers/imbalance, FE/binning/transforms/forward selection, correlation/importance, small-vs-large data scaling, GBDTs, AutoML, deep learning, custom PyTorch training, and nested stacking.
+alwaysApply: false
+---
+
+# Akhil Vydyula Approach (`akhil vydyula`)
+
+Apply this full playbook whenever the user asks for **"akhil vydyula"**, **"my approach"**, or **"akhil vydyula playbook"** (full reference also stored in personal store `akhil_vydyula_approach.md`).
+
+1. **Zero leakage & CV-first:** Never use external ground-truth lookups. Fit all encoders, scalers, imputers, binners, OOF target encoders (nested inner folds), and selectors strictly inside CV. Match split to test structure (`StratifiedKFold`, `GroupKFold`, temporal, or repeated CV for `n < 5k`). Honor any user CV submit gate.
+2. **EDA (`src/run_eda.py`):** Shapes, balance, missingness, duplicates & label conflicts, train∩test overlap, adversarial val AUC, `id`/order checks, univariate metric vs OOF-TE (non-monotonicity), correlations, top 2-way/3-way interactions, and domain/synthetic artifacts. Save 3–5 visually verified PNGs + `reports/eda_summary.md`.
+3. **Cleaning, outliers & imbalance:** Deterministic/structural imputation first + safe inference-time imputation for all columns. Clip/winsorize **continuous columns only** (`nunique > 5`) — never rare binary flags. Deduplicate same-day longitudinal rows. Align imbalance handling to metric (keep calibrated priors for AUC/LogLoss/C-index; OOF thresholds/multipliers/Sinkhorn for F1/Balanced Acc).
+4. **FE, binning & transforms:** `log1p`/`sqrt`/Yeo-Johnson/rank/quantile-normal; quantile/KBins, rounding/digits/modulo; dual numeric + exact-token representation; hand-crafted domain ratios/deltas/interactions/anomaly flags; nested inner-fold 1-way/2-way OOF TE; `train+test` `log1p` freq encoding (when i.i.d.); original-dataset train-only augmentation + `log(P_syn/P_orig)`; feature-only group aggregations (`mean/std/diff`).
+5. **Selection & diagnostics:** Drop constant cols; prune redundant collinear pairs (`|r| > 0.99`); plot gain/MI/permutation importance; run greedy forward selection/ablation (fast subsample → full CV on large data) keeping only blocks/features that consistently lift paired CV.
+6. **Scale-aware modeling:** Small data (`n < 10k`) → repeated CV, strong L1/L2, compact sets, linear/kernel/bounded trees, near-uniform weights. Large data (`n >= 100k`) → 5/10-fold, GPU `hist`, sparse linear/GAM, `float32`, multi-seed bagging.
+7. **Diverse models, AutoML & DL:**
+   - GBDTs: `LightGBM`, `XGBoost` (shallow + deeper), `CatBoost` (native cats).
+   - Additive/linear: sparse OHE `LogisticRegression`/`Ridge`, `EBM` (GA2M) if installed.
+   - Deep learning / custom training: custom PyTorch loop (e.g., Token-Embedding + PLR/Periodic numeric + ResNet-MLP / DCNv2 / RealMLP / TabM-style) with `AdamW`, cosine LR, AMP (if GPU), early stopping, and metric-aligned loss.
+   - AutoML / HPO: run installed `FLAML` / `AutoGluon` / `PyTabKit` / `Optuna` under a bounded budget (report if not installed).
+8. **Stacking, calibration & forensic check:** Strictly nested logit/rank/Ridge meta-stack; test `adds_anything` vs existing best OOF. Inspect isotonic-calibrated residuals for leftover signal & self-Bayes ceiling. Save verified submission CSV (submit only if gate passes), update `STATUS.md`, and push clean code/reports to GitHub.
