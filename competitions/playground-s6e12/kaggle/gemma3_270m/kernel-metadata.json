@@ -1,0 +1,21 @@
+{
+  "id": "akhilchintu987/s6e12-gemma3-270m-lora-5f",
+  "title": "s6e12-gemma3-270m-lora-5f",
+  "code_file": "train_gemma3_270m.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "uditjain13/employee-attrition-and-hr-analytics-2026"
+  ],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "kernel_sources": [],
+  "model_sources": [
+    "google/gemma-3/transformers/gemma-3-270m/2"
+  ]
+}
