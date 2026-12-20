@@ -1,12 +1,17 @@
 # S6E12 status — path to #1
 
 **Best public so far: 0.83936** (`submission_mzishran_083936.csv`, ref `60170759`, 2026-12-20 14:36 UTC)  
-**Live rank:** **#25 / 2,347** (checked 2026-12-20 17:37 UTC)  
+**Live rank:** **#26** (checked 2026-12-20 18:15 UTC)  
 **Public #1:** **proofbytrustmebro `0.84242`**  
-**Gap to #1:** **0.00306** LB  
-**Daily limit:** **2 / 5 used** on 2026-12-20 UTC. Goal is **#1 only**.
+**Public #3 / submit bar:** **URAD `0.84164`**  
+**Gap to #3:** **0.00228** LB  
+**Daily limit:** **2 / 5 used** on 2026-12-20 UTC.  
+**Submit gate:** do **not** submit until a candidate can score **top 3** (`>= 0.84164` on the live public board).
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## Submit gate (`2026-12-20 18:15 UTC`)
+User instruction: **do not submit until we get a top 3 score**. Current top 3 bar is **`0.84164`**. Live best remains `0.83936`. No new submissions under this gate.
 
 ## D20 evening recon (`2026-12-20 17:53 UTC`)
 See `reports/recon_d20_evening.md`. **0 submissions.**
