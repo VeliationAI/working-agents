@@ -1,12 +1,18 @@
 # S6E12 status — path to #1
 
 **Best public so far: 0.83925** (`submission_part4_083925_prepared.csv`, ref `60139138`, 2026-12-20 00:38 UTC)  
-**Live rank:** **#26 / 2,277** (checked 2026-12-20 03:10 UTC; 17 teams strictly better, 19 tied at `0.83925`)  
+**Live rank:** **#32 / 2,284** (checked 2026-12-20 05:28 UTC)  
 **Public #1:** **proofbytrustmebro `0.84203`**  
 **Gap to #1:** **0.00278** LB  
 **Daily limit:** **1 / 5 used** on 2026-12-20 UTC. Goal is **#1 only**.
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## D20 FE / augmentation / residual EDA (`2026-12-20 05:46 UTC`)
+See `reports/fe_aug_eda_d20.md`. **0 new submissions.**
+- Residual EDA on `v20_pure` still tracks survey scores, especially `engagement_score` and `burnout_score`.
+- Five GPU XGB runs: raw, orig weight 1/3, and 63-col FE with orig weight 1/3. Best solo OOF `0.836007`. Best nested blend vs `v20_pure` is `0.837920` (`-0.000200`, 3/5).
+- Submit gate failed. Live best remains `0.83925`.
 
 ## D20 gap analysis (`2026-12-20 03:10 UTC`)
 See `reports/recon_d20.md` and `reports/analyze_d20_gap.md`. **0 submissions.**
