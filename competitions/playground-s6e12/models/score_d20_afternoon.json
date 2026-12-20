@@ -1,0 +1,168 @@
+{
+  "v20_auc": 0.8381203535292582,
+  "judge_fold_match": 1.0,
+  "rows": [
+    {
+      "name": "next2060_gpt2",
+      "solo": 0.8362969890641686,
+      "spearman_v20": 0.9936289788282339,
+      "nested_auc": 0.838122271791548,
+      "delta": 1.91826228979064e-06,
+      "mean_w": 0.052000000000000005,
+      "folds_won": 3
+    },
+    {
+      "name": "golden_dfm_s0",
+      "solo": 0.8355586629700397,
+      "spearman_v20": 0.9916096591508868,
+      "nested_auc": 0.8381212337031171,
+      "delta": 8.801738589081509e-07,
+      "mean_w": 0.028000000000000004,
+      "folds_won": 2
+    },
+    {
+      "name": "goodpjw_gamb_l3_r_oof",
+      "solo": 0.8362529121778287,
+      "spearman_v20": 0.9935452987690416,
+      "nested_auc": 0.8381208987552419,
+      "delta": 5.452259836946638e-07,
+      "mean_w": 0.032,
+      "folds_won": 3
+    },
+    {
+      "name": "goodpjw_glm_nb256_oof",
+      "solo": 0.8334690677546538,
+      "spearman_v20": 0.981411906116573,
+      "nested_auc": 0.8381207505327072,
+      "delta": 3.9700344900417406e-07,
+      "mean_w": 0.028000000000000004,
+      "folds_won": 3
+    },
+    {
+      "name": "goodpjw_cat_te_d6_oof",
+      "solo": 0.8361030087938408,
+      "spearman_v20": 0.9935342994510091,
+      "nested_auc": 0.8381203535292582,
+      "delta": 0.0,
+      "mean_w": 0.0,
+      "folds_won": 0
+    },
+    {
+      "name": "ydf_oblique_gbdt",
+      "solo": 0.8345208985869077,
+      "spearman_v20": 0.9884833318912981,
+      "nested_auc": 0.8381203535292582,
+      "delta": 0.0,
+      "mean_w": 0.0,
+      "folds_won": 0
+    },
+    {
+      "name": "goodpjw_gamb_l4_oof",
+      "solo": 0.8362548464166183,
+      "spearman_v20": 0.9935494079534413,
+      "nested_auc": 0.8381202953002236,
+      "delta": -5.8229034594070583e-08,
+      "mean_w": 0.028000000000000004,
+      "folds_won": 3
+    },
+    {
+      "name": "goodpjw_gamb_l4_r_oof",
+      "solo": 0.8362548464166183,
+      "spearman_v20": 0.9935494079534413,
+      "nested_auc": 0.8381202953002236,
+      "delta": -5.8229034594070583e-08,
+      "mean_w": 0.028000000000000004,
+      "folds_won": 3
+    },
+    {
+      "name": "goodpjw_gtf_e20_s11_oof",
+      "solo": 0.8368326096033568,
+      "spearman_v20": 0.9959153561738956,
+      "nested_auc": 0.8381198274778673,
+      "delta": -5.260513908922348e-07,
+      "mean_w": 0.004,
+      "folds_won": 0
+    },
+    {
+      "name": "yekenot_realmlp",
+      "solo": 0.8368296045620187,
+      "spearman_v20": 0.9958095371366699,
+      "nested_auc": 0.8381197747093322,
+      "delta": -5.788199259892934e-07,
+      "mean_w": 0.004,
+      "folds_won": 0
+    },
+    {
+      "name": "next2060_realmlp",
+      "solo": 0.836812714615709,
+      "spearman_v20": 0.9956046509049538,
+      "nested_auc": 0.8381197368419554,
+      "delta": -6.166873027790842e-07,
+      "mean_w": 0.004,
+      "folds_won": 0
+    },
+    {
+      "name": "next2060_gentf_fixed_bag4",
+      "solo": 0.8373496507372523,
+      "spearman_v20": 0.9972967319410685,
+      "nested_auc": 0.838119719084858,
+      "delta": -6.344444001271654e-07,
+      "mean_w": 0.036,
+      "folds_won": 2
+    },
+    {
+      "name": "next2060_gentf_random",
+      "solo": 0.8368275610224644,
+      "spearman_v20": 0.9959119896944327,
+      "nested_auc": 0.83811950400961,
+      "delta": -8.49519648182806e-07,
+      "mean_w": 0.004,
+      "folds_won": 0
+    },
+    {
+      "name": "next2060_glmboost",
+      "solo": 0.8367083281048387,
+      "spearman_v20": 0.9954710181578379,
+      "nested_auc": 0.8381192799964599,
+      "delta": -1.073532798323562e-06,
+      "mean_w": 0.012,
+      "folds_won": 0
+    },
+    {
+      "name": "ydf_axis_gbdt",
+      "solo": 0.8357679985419317,
+      "spearman_v20": 0.9918462348272628,
+      "nested_auc": 0.8381190598796765,
+      "delta": -1.2936495816795457e-06,
+      "mean_w": 0.02,
+      "folds_won": 2
+    },
+    {
+      "name": "goodpjw_gtf_big_s21_oof",
+      "solo": 0.8369361777026672,
+      "spearman_v20": 0.9961583770183067,
+      "nested_auc": 0.8381182394710541,
+      "delta": -2.1140582040501954e-06,
+      "mean_w": 0.012,
+      "folds_won": 0
+    },
+    {
+      "name": "goodpjw_gtf_big_s22_oof",
+      "solo": 0.8369404670856001,
+      "spearman_v20": 0.9961582410909028,
+      "nested_auc": 0.8381180247030463,
+      "delta": -2.328826211872581e-06,
+      "mean_w": 0.012,
+      "folds_won": 0
+    }
+  ],
+  "best": {
+    "name": "next2060_gpt2",
+    "solo": 0.8362969890641686,
+    "spearman_v20": 0.9936289788282339,
+    "nested_auc": 0.838122271791548,
+    "delta": 1.91826228979064e-06,
+    "mean_w": 0.052000000000000005,
+    "folds_won": 3
+  }
+}

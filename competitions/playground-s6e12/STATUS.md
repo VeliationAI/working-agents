@@ -1,12 +1,19 @@
 # S6E12 status — path to #1
 
-**Best public so far: 0.83925** (`submission_part4_083925_prepared.csv`, ref `60139138`, 2026-12-20 00:38 UTC)  
-**Live rank:** **#32 / 2,284** (checked 2026-12-20 05:28 UTC)  
-**Public #1:** **proofbytrustmebro `0.84203`**  
-**Gap to #1:** **0.00278** LB  
-**Daily limit:** **1 / 5 used** on 2026-12-20 UTC. Goal is **#1 only**.
+**Best public so far: 0.83936** (`submission_mzishran_083936.csv`, ref `60170759`, 2026-12-20 14:36 UTC)  
+**Live rank:** **#17 / 2,335** (checked 2026-12-20 14:37 UTC)  
+**Public #1:** **proofbytrustmebro `0.84225`**  
+**Gap to #1:** **0.00289** LB  
+**Daily limit:** **2 / 5 used** on 2026-12-20 UTC. Goal is **#1 only**.
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## D20 afternoon recon (`2026-12-20 14:37 UTC`)
+See `reports/recon_d20_afternoon.md`. **1 submission.**
+- Live score **`0.83936`** (ref `60170759`). Rank `#72` → `#17`. Gap to `#1` is **`0.00289`**.
+- Public pack moved to `0.83936` via residual-rank fusion. Submitted the scored `mzishran` V23 file (SHA-256 `203ee8f7…`).
+- Honest OOF still peaks at `v20_pure` **`0.838120`**. New GPT-2 / GenTF / RealMLP / GIRAFFE v5 / YDF members do not beat it. YDF RF `0.890781` is validation-fold leakage.
+- 0.84 teams still have no public method. Public blends cannot close `#1`.
 
 ## D20 FE / augmentation / residual EDA (`2026-12-20 05:46 UTC`)
 See `reports/fe_aug_eda_d20.md`. **0 new submissions.**
@@ -137,4 +144,4 @@ See `reports/recon_d19.md` (outputs saved to `data/nb_out_d19/`, raw dumps in `m
 4. Multi-seed GenTF / RealMLP only if GPU time; shallow GBDT alone will not beat public stacks
 
 ## Selected for final (when ready)
-Keep **`submission_part4_083925_prepared.csv` (`0.83925`, ref `60139138`)** plus one earlier diverse `0.83907` file if a second slot is needed: **`submission_adaptive_p4f72_ad20_v4908.csv` (`0.83907`, ref `60075828`)**.
+Keep **`submission_mzishran_083936.csv` (`0.83936`, ref `60170759`)** as the live public pick, plus honest CV file **`submission_amanatar_v20_pure.csv`** (OOF `0.838120`) if a second slot is needed for private shakeup.
