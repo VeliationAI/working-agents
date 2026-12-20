@@ -1,6 +1,6 @@
 # PTCG AI Battle Challenge Playground — Status
 
-*Last updated: 2026-12-20 02:05 UTC*
+*Last updated: 2026-12-20 02:10 UTC*
 
 ## Competition
 - URL: https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground
@@ -20,11 +20,11 @@
 ## Live Standing
 - Account: `akhilchintu987` / team **Akhil Vydyula**
 - Score: **`719.1`** (initialized at `600.0` after validation; still converging)
-- Rank: **#536 / 1,109**
+- Rank: **#535 / 1,109**
 - Submission: ref **`60141749`**, `2026-12-20 01:53:25 UTC`, status `COMPLETE`, file `submission.tar.gz`
 - Description: `Hydrapple PIMC 93s public 1175 lineage; local self-play OK`
 - Daily quota used today (UTC): **1 / 5**
-- #1: **`1481.4`** (knshnb) | #2: `1440.1` | #10: `1256.7` | median: `686.9`
+- #1: **`1485.3`** (knshnb) | #2: `1440.1` | #10: `1256.7` | median: `686.9`
 
 ## What we ran
 No competition folder existed at start. We entered recon, downloaded data, inspected public agents, locally validated the strongest public archive, then submitted it.
@@ -47,10 +47,10 @@ Other public archives inspected but not submitted:
 ## Submit ladder
 | Ver | Date (UTC) | Public | Rank | Notes |
 |---|---|---|---|---|
-| v1 Hydrapple PIMC 93s | 2026-12-20 01:53 | `719.1` (from `600.0`) | #536 / 1,109 | ref `60141749`; rating still climbing |
+| v1 Hydrapple PIMC 93s | 2026-12-20 01:53 | `719.1` (from `600.0`) | #535 / 1,109 | ref `60141749`; rating still climbing |
 
 ## Path toward top 1
-The public 1175 agent is a valid first board entry, but #1 is **1481.4**, about 300 rating above that public snapshot. Next steps:
+The public 1175 agent is a valid first board entry, but #1 is **1485.3**, about 300 rating above that public snapshot. Next steps:
 
 1. Let ref `60141749` play more ladder episodes before spending another slot. New agents get extra games; 719 is not the settled strength.
 2. Download the latest official daily episode dumps and rebuild a current meta / deck table.
