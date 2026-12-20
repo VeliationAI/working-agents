@@ -1,12 +1,21 @@
 # S6E12 status — path to #1
 
 **Best public so far: 0.83925** (`submission_part4_083925_prepared.csv`, ref `60139138`, 2026-12-20 00:38 UTC)  
-**Live rank:** **#23 / 2,271** (checked 2026-12-20 00:39 UTC; 14 teams strictly better, 14 tied at `0.83925`)  
+**Live rank:** **#26 / 2,277** (checked 2026-12-20 03:10 UTC; 17 teams strictly better, 19 tied at `0.83925`)  
 **Public #1:** **proofbytrustmebro `0.84203`**  
 **Gap to #1:** **0.00278** LB  
 **Daily limit:** **1 / 5 used** on 2026-12-20 UTC. Goal is **#1 only**.
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## D20 gap analysis (`2026-12-20 03:10 UTC`)
+See `reports/recon_d20.md` and `reports/analyze_d20_gap.md`. **0 submissions.**
+- Live score remains **`0.83925`**. Rank slipped `#23` → `#26` as more teams matched or passed `0.83925`. `#1` is unchanged.
+- 0.84 teams still have **no public method**. Discussion `769820` remains at 0 comments. Public kernel ceiling is still `0.83925`; katsudonchan `0.83925` is MD5-identical to goodpjw.
+- The live `0.83925` file has **no OOF**. Residual work used `Part4_v35` OOF `0.837823` vs train labels. Mid-risk bands still hold most pair errors. Generator burnout/WLB residuals and DGP 3-leaf LGBM do **not** beat `Part4_v35` (ridge `-0.000096`, 0/5; DGP nested `-0.000001`).
+- New honest OOF: amanatar `v20_pure` **`0.838120`**, fold match `1.000000`, beats `Part4_v35` on **5/5** folds, nested blend `0.838123`. This is above nested local best `0.837890`. denpugovkin `Davut_shift` is `0.837953` (5/5) but author-screened.
+- `v20_pure` is prepared locally as `submissions/submission_amanatar_v20_pure.csv` and **not submitted**. Super-Bank offset maps `0.838120` to about `0.83922`, below live `0.83925`. amanatar themselves keep `v20` as pure CV and use a public-leader blend for the `0.83924+` path.
+- Still running: Kaggle Gemma-3 270M LoRA v5; Kaggle YDF. Next #1 step is a new generator-inversion model on top of `v20_pure`, not another public blend.
 
 ## Evening attempt 2026-12-19 23:17 UTC
 See `reports/recon_d19_evening.md` and `reports/goodpjw_artifacts_d19.md`.
