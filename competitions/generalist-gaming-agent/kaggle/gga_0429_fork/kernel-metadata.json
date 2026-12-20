@@ -1,0 +1,26 @@
+{
+  "id": "akhilchintu987/gga-0429-turn-mode-fork",
+  "title": "gga-0429-turn-mode-fork",
+  "code_file": "gga_0429_turn_mode.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "dfranzen/pennyroyal-v253"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "kernel_sources": [
+    "ozertuu/gga-0-397-sglang-cache-builder"
+  ],
+  "model_sources": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:17b2fc7f27c25c6c2fd4230ec8e66097ab2b89fc88e1e4d6f338b72e1ee0bc3e",
+  "machine_shape": "NvidiaRtxPro6000"
+}

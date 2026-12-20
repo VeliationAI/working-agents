@@ -1,15 +1,16 @@
 # GGA Private Top-1 Campaign — Status
 
-*Last updated: 2026-12-18*
+*Last updated: 2026-12-20*
 
 ## Objective
 Maximize **private** leaderboard rank (16 hidden games; deadline **2027-03-01 23:59 UTC**, merger **2027-02-22**). Public score is a diagnostic only (4 sample + 12 hidden = 16 games; sample solvers add **0%** to private).
 
-## Live Standing (2026-12-18)
-- **Rank**: **#1,243 / 3,055** (top 40.7%, tied with 16 teams at `0.349`, ranks 1,230–1,245)
-- **Best Public LB**: **`0.349`** (ref `59993005`, submitted `2026-12-17 04:27:20 UTC`, `scriptVersionId=383957760`, 1 total submission)
-- **Benchmarks**: Median `0.326` | P75 `0.376` | Top 10% `0.398` (`+0.049`) | Top 5% `0.410` (`+0.061`) | Top 1% `0.435` (`+0.086`) | **#1 `0.588`** (`+0.239`, Daniel Franzen)
-- **Daily submission quota**: **5 / 5 remaining** (0 used on `2026-12-18`)
+## Live Standing (2026-12-20)
+- **Rank**: **#970 / 3,137**
+- **Best Public LB**: **`0.369`** (v3, submitted `2026-12-18 19:29:04 UTC`)
+- **#1**: `0.588` (Daniel Franzen) | **#10**: `0.468`
+- **Best public notebook**: `ozertuu/gga-agent-0-429` titled `0.429+`
+- **Daily submission quota**: unused on `2026-12-20` UTC as of this update
 
 ## Stack
 - Qwen3.8-Flash-Next W4A16 (69.85 GB) + INT4 MTP drafter (3.79 GB) on SGLang (Pennyroyal v2.5.3), FP8 KV cache (1.05M tokens, 12.02 GB target + 1.00 GB draft), 6.61 GB VRAM headroom on RTX PRO 6000 (94.17 GB avail)
@@ -68,7 +69,8 @@ Smoke checks also passing: `scripts/latency_stability_check.py`, `scripts/privat
 | Ver | Date | Public | Solver-off proxy | Notes | Finalist? |
 |---|---|---|---|---|---|
 | v1/v2 | 2026-12-17 | `0.349` | — | ref=`59993005` (`scriptVersionId=383957760`); had `LEARNED[:400]` freeze + protocol bugs | |
-| v3 | 2026-12-18 | queued | 50/50 harness | Pushed & `QUEUED` on RTX PRO 6000; submit via `poll_and_submit.py` once `COMPLETE` | |
+| v3 | 2026-12-18 | `0.369` | 50/50 harness | Protocol/parser/memory/schedule fixes | |
+| 0.429 fork | 2026-12-20 | pending | — | `akhilchintu987/gga-0429-turn-mode-fork` v1, public `ozertuu/gga-agent-0-429`. Commit queued on RTX Pro 6000; submit after `COMPLETE`. | |
 
 ## Ablation log
 | Change | Expect | Result |
@@ -83,9 +85,9 @@ Smoke checks also passing: `scripts/latency_stability_check.py`, `scripts/privat
 | v3 early-freeze `UNSTICK` when `notes` empty | Escape opening menus before first coach reply | Fires at step **13** (vs 60+) |
 
 ## Next Steps
-1. Poll `akhilchintu987/gga-private-top1-actor-coach` v3 until `COMPLETE`, then submit `submission.parquet` (`poll_and_submit.py --submit --version 3`).
-2. Compare v3 Public LB against `0.349` (and consider a second repeat seed given `~0.03–0.05` LB variance, since 5/5 daily quota is open).
-3. Next high-leverage private-LB iteration (v4): investigate `ozertuu/gga-agent-0-429` V21+ / `kindasomethin` turn-mode handling for **keyboard-only** turn-based games (excluding 2048/merge heuristics), plus richer controller telemetry (`s.lead` adoption) and multi-turn `obs.program_left_s` / `obs.held` feedback in `_act_prompt`.
+1. Wait for `akhilchintu987/gga-0429-turn-mode-fork` to leave `QUEUED`, then submit v1.
+2. Compare the public score against our `0.369` and the notebook's claimed `0.429`. Public variance is about `0.03–0.05`.
+3. After the score lands, keep the better of v3 and the 0.429 fork, then iterate turn-mode / controller changes one at a time.
 
 ## Finalist policy
 Use `python scripts/finals_select.py --mark vA vB` (max 2). Prefer highest solver-off proxy among healthy runs; never public-only.
