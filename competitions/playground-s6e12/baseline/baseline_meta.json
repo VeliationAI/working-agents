@@ -1,0 +1,25 @@
+{
+  "cv": "StratifiedKFold(5, shuffle=True, random_state=42)",
+  "seed": 42,
+  "n_train": 699689,
+  "positive_rate": 0.17791761768442838,
+  "honest_oof_baseline": {
+    "name": "Part4_v35",
+    "oof_auc": 0.837823,
+    "fold_auc": [
+      0.837784,
+      0.838257,
+      0.836829,
+      0.838522,
+      0.837736
+    ]
+  },
+  "best_nested_local_oof": {
+    "name": "Part4_v35 + sb393_stack",
+    "oof_auc": 0.83789
+  },
+  "audit_greedy_oof": 0.837876,
+  "public_lb": 0.83907,
+  "prepared_unsubmitted_public_file": "submissions/submission_part4_083925_prepared.csv",
+  "note": "0.836941 is the best own-model OOF, not the current baseline."
+}
