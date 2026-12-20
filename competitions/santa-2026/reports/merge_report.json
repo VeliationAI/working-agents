@@ -1,0 +1,245 @@
+{
+  "total_instructions": 124190,
+  "n_puzzles": 1000,
+  "sources_used": {
+    "tmp_lb\\datasets\\alexchilton__santa-2026-rudolph-programs\\rudolph_programs.csv": 879,
+    "tmp_lb\\datasets\\evgendvorkin__santa-2026-arithmetic-program-atlas\\submission_V102_124211.csv": 107,
+    "tmp_lb\\datasets\\georgymamarin__santa-2026-two-program-lineages\\best_programs.csv": 13,
+    "tmp_lb\\kernel_outputs\\goodpjw2008__santa-2026-gap-guided-gpu-rebuild-lb-124-190\\submission.csv": 1
+  },
+  "source_stats": [
+    {
+      "path": "tmp_lb\\datasets\\alexchilton__santa-2026-rudolph-programs\\rudolph_programs.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124424,
+      "improved_puzzles": 1000
+    },
+    {
+      "path": "tmp_lb\\datasets\\evgendvorkin__santa-2026-arithmetic-program-atlas\\submission_V102_124211.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124211,
+      "improved_puzzles": 115
+    },
+    {
+      "path": "tmp_lb\\datasets\\georgymamarin__santa-2026-two-program-lineages\\bank.csv",
+      "rows": 2796,
+      "valid_ids": 987,
+      "failed_rows": 0,
+      "total": null,
+      "improved_puzzles": 3
+    },
+    {
+      "path": "tmp_lb\\datasets\\georgymamarin__santa-2026-two-program-lineages\\best_programs.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 13
+    },
+    {
+      "path": "tmp_lb\\datasets\\georgymamarin__santa-2026-two-program-lineages\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\datasets\\goodpjw2008__santa-2026-dag-lns-programs\\frontier_20nov.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 135916,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\datasets\\goodpjw2008__santa-2026-dag-lns-programs\\frontier_22nov.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 132236,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\datasets\\goodpjw2008__santa-2026-dag-lns-programs\\our_programs.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\datasets\\goodpjw2008__santa-2026-dag-lns-programs\\public_frontier.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\datasets\\ishankarnick__santa-2026-frontier-programs\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\datasets\\ozertuu__santa-2026-sota-portfolio-programs\\best_programs.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\datasets\\zhurunda__santa-2026-verified-frontier-programs\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124436,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\akibshaikh07__santa-2026-124-191-every-instruction-counts\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\alexchilton__rudolph-the-red-nosed-register-allocator\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124424,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\boruikang__santa-2026-live-intel-frontier-lb-124-193\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124193,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\cosmorin__santa-2026-world-1-public-exact-124-191\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\dennis6886__santa-2026-elf-calculator-public-merge\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\dennis6886__santa-2026-public-program-portfolio\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124199,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\ghazarosbarseghyan91__santa-2026-error-chunk-merge\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124194,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\goodpjw2008__santa-2026-deep-rebuild-annealing-lb-124-308\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124308,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\goodpjw2008__santa-2026-deep-rebuild-annealing-lb-124-308\\submission_live_merge.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124308,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\goodpjw2008__santa-2026-gap-guided-gpu-rebuild-lb-124-190\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124190,
+      "improved_puzzles": 1
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\goodpjw2008__santa-2026-gap-guided-gpu-rebuild-lb-124-190\\submission_live_merge.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124190,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\hazard1919__124-193-verified-public-lab-santa-2026\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124193,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\helloromiro__s26-rewrite-the-graph-124-192\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124192,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\jinusun__santa-2026-lb-124-191-register-wall-atlas\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\leoprovorov__cut-regrow-value-set-search-santa-2026\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124193,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\ozertuu__santa-2026-open-frontier-lb-124-191\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    },
+    {
+      "path": "tmp_lb\\kernel_outputs\\sefacicek46__santa-2026-hyperwalk-pollard-rho-lb-124-191\\submission.csv",
+      "rows": 1000,
+      "valid_ids": 1000,
+      "failed_rows": 0,
+      "total": 124191,
+      "improved_puzzles": 0
+    }
+  ],
+  "submission": "submissions\\submission.csv"
+}
