@@ -4,7 +4,7 @@
   "code_file": "s6e12_part4_gentf_bag.ipynb",
   "language": "python",
   "kernel_type": "notebook",
-  "is_private": true,
+  "is_private": false,
   "enable_gpu": false,
   "enable_tpu": false,
   "enable_internet": true,
@@ -25,7 +25,8 @@
     "jinusun/s6e12-pair-token-members-oof",
     "abulrob/s6e12-artifacts",
     "asteriospanoras/s6e12-starter-assets",
-    "sadamtorres/s6e12-attrition-v2-artifacts"
+    "sadamtorres/s6e12-attrition-v2-artifacts",
+    "akhilchintu987/s6e12-part4-mike-v1-pin"
   ],
   "kernel_sources": [
     "chovyxu/two-view-graphsage-for-employee-attrition",
