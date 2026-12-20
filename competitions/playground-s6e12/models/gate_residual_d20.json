@@ -1,0 +1,55 @@
+{
+  "v20_auc": 0.8381203535292582,
+  "rows": [
+    {
+      "name": "giraffe_v6",
+      "solo": 0.837522,
+      "global_delta": -0.000001,
+      "gate50_delta": -0.000001,
+      "gate50_folds_won": 0,
+      "gate70_delta": 0.000000,
+      "gate70_folds_won": 0
+    },
+    {
+      "name": "k60_lgb",
+      "solo": 0.837198,
+      "global_delta": 0.000000,
+      "gate50_delta": -0.000001,
+      "gate50_folds_won": 0,
+      "gate70_delta": 0.000000,
+      "gate70_folds_won": 0
+    },
+    {
+      "name": "k60_mlp_upper",
+      "solo": 0.837172,
+      "global_delta": 0.000000,
+      "gate50_delta": 0.000000,
+      "gate50_folds_won": 0,
+      "gate70_delta": 0.000000,
+      "gate70_folds_won": 0
+    },
+    {
+      "name": "gpt2",
+      "solo": 0.836297,
+      "global_delta": 0.000002,
+      "gate50_delta": -0.000003,
+      "gate50_folds_won": 3,
+      "gate70_delta": -0.000001,
+      "gate70_folds_won": 0
+    },
+    {
+      "name": "gentf_bag4",
+      "solo": 0.837350,
+      "global_delta": -0.000001,
+      "gate50_delta": -0.000001,
+      "gate50_folds_won": 0,
+      "gate70_delta": 0.000000,
+      "gate70_folds_won": 0
+    }
+  ],
+  "residual": {
+    "auc": 0.8380926366414704,
+    "delta": -2.7716887787798683e-05,
+    "folds_won": 1
+  }
+}

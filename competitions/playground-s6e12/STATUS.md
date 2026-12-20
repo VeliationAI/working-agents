@@ -1,12 +1,19 @@
 # S6E12 status — path to #1
 
 **Best public so far: 0.83936** (`submission_mzishran_083936.csv`, ref `60170759`, 2026-12-20 14:36 UTC)  
-**Live rank:** **#17 / 2,335** (checked 2026-12-20 14:37 UTC)  
-**Public #1:** **proofbytrustmebro `0.84225`**  
-**Gap to #1:** **0.00289** LB  
+**Live rank:** **#25 / 2,347** (checked 2026-12-20 17:37 UTC)  
+**Public #1:** **proofbytrustmebro `0.84242`**  
+**Gap to #1:** **0.00306** LB  
 **Daily limit:** **2 / 5 used** on 2026-12-20 UTC. Goal is **#1 only**.
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## D20 evening recon (`2026-12-20 17:53 UTC`)
+See `reports/recon_d20_evening.md`. **0 submissions.**
+- Live score remains **`0.83936`**. Rank slipped `#17` → `#25`. `#1` is now **`0.84242`**. Gap **`0.00306`**.
+- Public notebook ceiling is still `0.83936`. Nearby public files differ from ours by mean `|dRank|` `74–393`.
+- GIRAFFE v6 (`0.837522`) and upper-risk gating do not beat `v20_pure` `0.838120`. Residual LGBM on v20 is `0.838093` (`-0.000028`, 1/5).
+- 0.84 teams still have no public method. Hold remaining daily slots.
 
 ## D20 afternoon recon (`2026-12-20 14:37 UTC`)
 See `reports/recon_d20_afternoon.md`. **1 submission.**
