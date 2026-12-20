@@ -10,6 +10,15 @@
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
 
+## D20 alternative models (`2026-12-20 22:10 UTC`)
+See `reports/alt_models_d20.md`. **0 competition submissions.** Top-3 gate still holds.
+- TabPFN-4 API OOF from Philipp Singer: solo **0.836226**, nested vs `v20_pure` **0.838118** (`-0.000002`, 0/5).
+- TabICLv2 from Hugging Face, context = 5,000 original rows: solo **0.825334**, nested delta **+0.000000**.
+- H2O AutoML 5-fold: solo **0.833479**, nested delta **+0.000000**. Every fold selected a stacked ensemble.
+- TabICLv2 5-fold on competition folds and DistilBERT text classification are still running on Kaggle.
+- ChatGPT was not called because no OpenAI API key is available.
+- Live public score remains **0.83936**. Public #1 is **0.84256**. Top-3 bar is **0.84164**.
+
 ## D20 notebooks (`2026-12-20 20:10 UTC`)
 **0 competition submissions.** Top-3 gate still holds.
 - Public replay: [s6e12-public-083936-verified-replay](https://www.kaggle.com/code/akhilchintu987/s6e12-public-083936-verified-replay) wrote SHA-256 `203ee8f7…`, matching the scored `0.83936` file.

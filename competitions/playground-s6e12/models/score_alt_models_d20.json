@@ -1,0 +1,104 @@
+{
+  "v20_auc": 0.8381203535292582,
+  "submissions": 0,
+  "rows": [
+    {
+      "name": "tabicl_original_context",
+      "status": "scored",
+      "solo_auc": 0.8253335318593856,
+      "fold_auc": [
+        0.8255032713028911,
+        0.8254599789180467,
+        0.8249993647587023,
+        0.8254897914646138,
+        0.8252166689277207
+      ],
+      "spearman_vs_v20": 0.9565426914585115,
+      "nested_rank": {
+        "auc": 0.8381203535292582,
+        "delta": 0.0,
+        "mean_w": 0.0,
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folds_won": 0
+      },
+      "nested_probit": {
+        "auc": 0.8381203535292582,
+        "delta": 0.0,
+        "mean_w": 0.0,
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folds_won": 0
+      }
+    },
+    {
+      "name": "h2o_automl",
+      "status": "scored",
+      "solo_auc": 0.8334790492753497,
+      "fold_auc": [
+        0.8335438565508125,
+        0.8340377976040679,
+        0.8327211549547746,
+        0.8337688610979249,
+        0.8333469387618295
+      ],
+      "spearman_vs_v20": 0.9856208926491171,
+      "nested_rank": {
+        "auc": 0.8381203535292582,
+        "delta": 0.0,
+        "mean_w": 0.0,
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folds_won": 0
+      },
+      "nested_probit": {
+        "auc": 0.8381203535292582,
+        "delta": 0.0,
+        "mean_w": 0.0,
+        "weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "folds_won": 0
+      }
+    },
+    {
+      "name": "tabicl_v2_5f",
+      "status": "missing"
+    },
+    {
+      "name": "distilbert_text",
+      "status": "missing"
+    },
+    {
+      "name": "ydf_rf_v3",
+      "status": "missing"
+    },
+    {
+      "name": "ydf_axis_v3",
+      "status": "missing"
+    },
+    {
+      "name": "ydf_oblique_v3",
+      "status": "missing"
+    }
+  ]
+}
