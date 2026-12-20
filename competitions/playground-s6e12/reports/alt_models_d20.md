@@ -20,6 +20,7 @@ Live public score remains **0.83936** (ref `60170759`). Public #1 Some Blend **0
 | LGBM XAI | kirikiti public OOF | 0.835465 | 0.99156 | 0.838120 | +0.000000 | 0/5 |
 | TabICLv2, Hugging Face `jingang/TabICL`, context = 5,000 original rows | local GPU | 0.825334 | 0.95654 | 0.838120 | +0.000000 | 0/5 |
 | H2O AutoML stacked ensemble | Kaggle, 12 min per fold | 0.833479 | 0.98562 | 0.838120 | +0.000000 | 0/5 |
+| DistilBERT, Hugging Face `distilbert-base-uncased`, rows written as text | Kaggle GPU, 1 epoch, 160,000 training rows per fold | 0.828694 | 0.97007 | 0.838120 | +0.000000 | 0/5 |
 
 TabPFN-4 test predictions have Spearman correlation 0.99342 with the live 0.83936 submission. Liam O'Brien's TabPFN-4 test predictions have correlation 0.99514 with that submission. Gaurav Dutta's TabPFN-3.5 test predictions, titled with public score 0.83589, have correlation 0.98765.
 
@@ -30,7 +31,7 @@ The original dataset has 5,000 rows and zero exact feature overlap with competit
 ## Still running
 
 - [s6e12-tabicl-v2-5f-d20](https://www.kaggle.com/code/akhilchintu987/s6e12-tabicl-v2-5f-d20): TabICLv2, 100,000-row context drawn from each fold's training rows. Status RUNNING.
-- [s6e12-distilbert-text-5f-d20](https://www.kaggle.com/code/akhilchintu987/s6e12-distilbert-text-5f-d20): Hugging Face DistilBERT fine-tuned on rows written as text. Status RUNNING.
+- [s6e12-distilbert-text-5f-d20](https://www.kaggle.com/code/akhilchintu987/s6e12-distilbert-text-5f-d20): finished. Fold AUCs 0.828153, 0.831805, 0.826586, 0.827629, 0.829892. Out-of-fold ids match `train.csv`. Runtime 6246 s. Nested blend weight is 0 on all five folds.
 - [s6e12-google-ydf-oblique-5f](https://www.kaggle.com/code/akhilchintu987/s6e12-google-ydf-oblique-5f): corrected YDF version 3. Status RUNNING.
 
 ChatGPT was not called: this machine has no OpenAI API key.
