@@ -6,11 +6,11 @@
 Maximize **private** leaderboard rank (16 hidden games; deadline **2027-03-01 23:59 UTC**, merger **2027-02-22**). Public score is a diagnostic only (4 sample + 12 hidden = 16 games; sample solvers add **0%** to private).
 
 ## Live Standing (2026-12-20)
-- **Rank**: **#970 / 3,137**
+- **Rank**: **#971 / 3,143**
 - **Best Public LB**: **`0.369`** (v3, submitted `2026-12-18 19:29:04 UTC`)
 - **#1**: `0.588` (Daniel Franzen) | **#10**: `0.468`
 - **Best public notebook**: `ozertuu/gga-agent-0-429` titled `0.429+`
-- **Daily submission quota**: unused on `2026-12-20` UTC as of this update
+- **Daily submission quota**: unused on `2026-12-20` UTC as of this update (fork never reached a submittable `COMPLETE`)
 
 ## Stack
 - Qwen3.8-Flash-Next W4A16 (69.85 GB) + INT4 MTP drafter (3.79 GB) on SGLang (Pennyroyal v2.5.3), FP8 KV cache (1.05M tokens, 12.02 GB target + 1.00 GB draft), 6.61 GB VRAM headroom on RTX PRO 6000 (94.17 GB avail)
@@ -22,10 +22,12 @@ Maximize **private** leaderboard rank (16 hidden games; deadline **2027-03-01 23
 ## Kernel
 - https://www.kaggle.com/code/akhilchintu987/gga-private-top1-actor-coach
 - **v2** (`2026-12-17 05:45:23 UTC`): **COMPLETE** (418 s, `model=ready`, placeholder `submission.parquet` sha256 `5f52384572ba...`). Confirmed **0 differing cells** vs the local pre-v3 `submit_gga.ipynb` (same code as submission `59993005`, `0.349`). Not re-submitted because EDA exposed the `LEARNED[:400]` freeze bug and 5 protocol/parser bugs.
-- **v3** (`2026-12-18`, proof tag `gga-private-top1-v3`): **Pushed & `QUEUED`** on `NvidiaRtxPro6000` (`err=''`), kernel source slug updated to `ozertuu/gga-0-397-sglang-cache-builder`. Once `COMPLETE` (~7 min after dequeue), submit with:
-  ```powershell
-  .\.venv\Scripts\python.exe competitions\generalist-gaming-agent\scripts\poll_and_submit.py --wait-s 3600 --submit --version 3
-  ```
+- **v3** (`2026-12-18`): submitted as ref `60076293`, public **`0.369`**. Kernel `akhilchintu987/gga-private-top1-actor-coach` is `COMPLETE`.
+- **0.429 fork** `akhilchintu987/gga-0429-turn-mode-fork`:
+  - Live metadata still requests `enable_gpu=true` and `machine_shape=NvidiaRtxPro6000`.
+  - **v1 ERROR** after queue: SGLang setup asserted `torch.cuda.is_available()` → `CUDA unavailable`. Failure message from the API was empty. No `submission.parquet` scoring run was submitted.
+  - **v2 ERROR** on an identical re-push retry: same `CUDA unavailable` assert (~53 s). v1 extracted the prebuilt SGLang cache; v2 installed Pennyroyal from wheels. Both died before model serve.
+  - Background poller for v1 exited 1 on a transient `SSLError` to `api.kaggle.com` while the kernel was still `QUEUED`; later status checks showed the kernel had moved to `ERROR`.
 
 ## EDA & Diagnostic Summary (2026-12-18)
 Full report: `reports/eda_summary.md` | Plots: `reports/eda/01_leaderboard_distribution.png` .. `04_coach_memory_and_games.png` | Script: `src/run_eda.py`
@@ -61,7 +63,7 @@ Smoke checks also passing: `scripts/latency_stability_check.py`, `scripts/privat
 | Gate | Target | Status |
 |---|---|---|
 | First submit | On board, server healthy | **Done** — ref `59993005`, Public **`0.349`** (#1,243 / 3,055) |
-| Week 2 public | ≥ ~0.38 | **v3 pushed (`QUEUED`)** — submit on COMPLETE (~6h rerun) |
+| Week 2 public | ≥ ~0.38 | **v3 scored `0.369`**; 0.429 fork v1/v2 **ERROR** (`CUDA unavailable`), not submitted |
 | Mid campaign | Public ≥ ~0.45 + rising solver-off proxy | pending |
 | Finals | 2 selected; private-first | pending — deadline Mar 1 2027 |
 
@@ -70,7 +72,7 @@ Smoke checks also passing: `scripts/latency_stability_check.py`, `scripts/privat
 |---|---|---|---|---|---|
 | v1/v2 | 2026-12-17 | `0.349` | — | ref=`59993005` (`scriptVersionId=383957760`); had `LEARNED[:400]` freeze + protocol bugs | |
 | v3 | 2026-12-18 | `0.369` | 50/50 harness | Protocol/parser/memory/schedule fixes | |
-| 0.429 fork | 2026-12-20 | pending | — | `akhilchintu987/gga-0429-turn-mode-fork` v1, public `ozertuu/gga-agent-0-429`. Commit queued on RTX Pro 6000; submit after `COMPLETE`. | |
+| 0.429 fork | 2026-12-20 | not submitted | — | `akhilchintu987/gga-0429-turn-mode-fork` v1 and v2 both **ERROR**: `CUDA unavailable` during SGLang GPU check. Best public remains `0.369`. | |
 
 ## Ablation log
 | Change | Expect | Result |
@@ -85,9 +87,10 @@ Smoke checks also passing: `scripts/latency_stability_check.py`, `scripts/privat
 | v3 early-freeze `UNSTICK` when `notes` empty | Escape opening menus before first coach reply | Fires at step **13** (vs 60+) |
 
 ## Next Steps
-1. Wait for `akhilchintu987/gga-0429-turn-mode-fork` to leave `QUEUED`, then submit v1.
-2. Compare the public score against our `0.369` and the notebook's claimed `0.429`. Public variance is about `0.03–0.05`.
-3. After the score lands, keep the better of v3 and the 0.429 fork, then iterate turn-mode / controller changes one at a time.
+1. **Blocker:** do not submit `gga-0429-turn-mode-fork` v1/v2. Both commits ended `ERROR` with `CUDA unavailable` even though metadata requests RTX Pro 6000. A code change is not clearly safe until a session actually sees the GPU.
+2. After a future commit prints `GPU: NVIDIA RTX PRO 6000 ...` and reaches `COMPLETE`, submit `submission.parquet` only if no fork submission already exists.
+3. Compare any new public score against `0.369` and the notebook's claimed `0.429`. Public variance is about `0.03–0.05`.
+4. Keep the better of v3 and a successful 0.429 fork, then iterate turn-mode / controller changes one at a time.
 
 ## Finalist policy
 Use `python scripts/finals_select.py --mark vA vB` (max 2). Prefer highest solver-off proxy among healthy runs; never public-only.
