@@ -1,10 +1,10 @@
 # S6E12 status — path to #1
 
-**Best public so far: 0.83907** (`submission_adaptive_p4f72_ad20_v4908.csv` and the two other `0.83907` files)  
-**Live rank:** **#153 / 2,268** (checked 2026-12-19 23:14 UTC)  
-**Public #1:** **Some Blend `0.84187`** | **#2** proofbytrustmebro `0.84184` | **#10** VELVRIN `0.83930`  
-**Gap to #1:** **0.00280** LB (`≈ 0.00288` OOF at `LB ≈ OOF + 0.0011`)  
-**Daily limit:** **5 / 5 held**. **0 submitted on 2026-12-19 UTC**. Goal is **#1 only**.
+**Best public so far: 0.83925** (`submission_part4_083925_prepared.csv`, ref `60139138`, 2026-12-20 00:38 UTC)  
+**Live rank:** **#23 / 2,271** (checked 2026-12-20 00:39 UTC; 14 teams strictly better, 14 tied at `0.83925`)  
+**Public #1:** **proofbytrustmebro `0.84203`**  
+**Gap to #1:** **0.00278** LB  
+**Daily limit:** **1 / 5 used** on 2026-12-20 UTC. Goal is **#1 only**.
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
 
@@ -13,7 +13,7 @@ See `reports/recon_d19_evening.md` and `reports/goodpjw_artifacts_d19.md`.
 - 0.84 teams still have **no public method**. Discussion `769820` remains at 0 comments.
 - Refreshed goodpjw artifacts: best solo `gtf_big_s22` **`0.836940`**, nested add vs Part4 **`+0.000000`**.
 - Running: local **GenTF-Base** on RTX 4050; Kaggle **Gemma-3 270M LoRA v5**; Kaggle **YDF**. Submissions still held.
-- Prepared on `akhilchintu987`: fork `s6e12-part4-gentf-bag-083925` finished. `submission.csv` is byte-identical to public Part 4 `0.83925` output (`md5 9fa86209fa153f98d6a2da08bc537b9d`, 299,867 rows). Local copy: `submissions/submission_part4_083925_prepared.csv`. **Not submitted.**
+- Submitted on 2026-12-20 UTC: `submission_part4_083925_prepared.csv` scored **`0.83925`** (ref `60139138`). Rank moved from `#153` to `#23`.
 - Plan Steps 1-4 executed in `reports/plan_steps_1_4.md`. Frozen honest baseline is `Part4_v35` OOF `0.837823`, not own-model `0.836941`. Public GenTF d192/d256 members score `0.83683–0.83694` and do not beat the baseline. Local GenTF-Base aborted at pretrain epoch 8/8.
 
 ## Completed 2026-12-19 — GenTF-Small and 403-model OOF audit
@@ -122,4 +122,4 @@ See `reports/recon_d19.md` (outputs saved to `data/nb_out_d19/`, raw dumps in `m
 4. Multi-seed GenTF / RealMLP only if GPU time; shallow GBDT alone will not beat public stacks
 
 ## Selected for final (when ready)
-Keep **`submission_adaptive_p4f72_ad20_v4908.csv` (`0.83907`, ref `60075828`)** (most diverse 3-way ensemble) + **`submission_part4_pure.csv` (`0.83907`, ref `60075673`)** (or `submission_part4_family_adapt.csv`, ref `60075758`).
+Keep **`submission_part4_083925_prepared.csv` (`0.83925`, ref `60139138`)** plus one earlier diverse `0.83907` file if a second slot is needed: **`submission_adaptive_p4f72_ad20_v4908.csv` (`0.83907`, ref `60075828`)**.
