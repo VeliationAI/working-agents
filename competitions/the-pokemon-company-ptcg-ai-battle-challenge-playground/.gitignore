@@ -1,0 +1,14 @@
+data/
+refs/
+agent/
+agent_sample/
+submissions/*.tar.gz
+tmp_lb/
+__pycache__/
+*.pyc
+*.tar.gz
+*.zip
+model.pt
+*.dll
+*.so
+*.dylib
