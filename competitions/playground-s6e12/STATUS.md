@@ -13,6 +13,7 @@ See `reports/recon_d19_evening.md` and `reports/goodpjw_artifacts_d19.md`.
 - 0.84 teams still have **no public method**. Discussion `769820` remains at 0 comments.
 - Refreshed goodpjw artifacts: best solo `gtf_big_s22` **`0.836940`**, nested add vs Part4 **`+0.000000`**.
 - Running: local **GenTF-Base** on RTX 4050; Kaggle **Gemma-3 270M LoRA v5**; Kaggle **YDF**. Submissions still held.
+- Prepared on `akhilchintu987`: fork `s6e12-part4-gentf-bag-083925` finished. `submission.csv` is byte-identical to public Part 4 `0.83925` output (`md5 9fa86209fa153f98d6a2da08bc537b9d`, 299,867 rows). Local copy: `submissions/submission_part4_083925_prepared.csv`. **Not submitted.**
 
 ## Completed 2026-12-19 — GenTF-Small and 403-model OOF audit
 - **Local GenTF-Small** (`reports/gentf_s6e12_report.md`): joint OOF **`0.835808`**. vs `Part4_v35` (`0.837823`): gen `+0.000000`, disc/joint `-0.000002`. vs own `av_plus_prev_own` (`0.836941`): disc `+0.000038` (4/5). **Not submitted.**
