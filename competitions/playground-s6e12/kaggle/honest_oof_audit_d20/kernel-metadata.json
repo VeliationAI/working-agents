@@ -1,0 +1,21 @@
+{
+  "id": "akhilchintu987/s6e12-honest-oof-audit-d20",
+  "title": "s6e12-honest-oof-audit-d20",
+  "code_file": "s6e12_honest_oof_audit_d20.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "amanatar/s6e12-5fold-canonical-oof-bank",
+    "superduperspacezebra/s6e12-giraffe-pure-oof-bank",
+    "next2060/s6e12-oof-judge"
+  ],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "akhilchintu987/s6e12-public-083936-verified-replay",
+  "title": "s6e12-public-083936-verified-replay",
+  "code_file": "s6e12_public_083936_verified_replay.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [
+    "playground-series-s6e12"
+  ],
+  "kernel_sources": [
+    "mzishran/employee-attrition-residual-rank-fusion"
+  ],
+  "model_sources": []
+}

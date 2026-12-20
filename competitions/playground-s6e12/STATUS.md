@@ -1,14 +1,21 @@
 # S6E12 status — path to #1
 
 **Best public so far: 0.83936** (`submission_mzishran_083936.csv`, ref `60170759`, 2026-12-20 14:36 UTC)  
-**Live rank:** **#26** (checked 2026-12-20 18:15 UTC)  
-**Public #1:** **proofbytrustmebro `0.84242`**  
+**Live rank:** **#30** (checked 2026-12-20 20:06 UTC)  
+**Public #1:** **Some Blend `0.84256`**  
 **Public #3 / submit bar:** **URAD `0.84164`**  
 **Gap to #3:** **0.00228** LB  
 **Daily limit:** **2 / 5 used** on 2026-12-20 UTC.  
 **Submit gate:** do **not** submit until a candidate can score **top 3** (`>= 0.84164` on the live public board).
 
 Metric: **ROC AUC**. Target: `attrition` (Yes/No).
+
+## D20 notebooks (`2026-12-20 20:10 UTC`)
+**0 competition submissions.** Top-3 gate still holds.
+- Public replay: [s6e12-public-083936-verified-replay](https://www.kaggle.com/code/akhilchintu987/s6e12-public-083936-verified-replay) wrote SHA-256 `203ee8f7…`, matching the scored `0.83936` file.
+- Honest OOF audit: [s6e12-honest-oof-audit-d20](https://www.kaggle.com/code/akhilchintu987/s6e12-honest-oof-audit-d20) reproduced `v20_pure` **`0.838120`**. Best nested add is GPT-2 `+0.000002` (3/5).
+- YDF notebook patched so Random Forest trains on the train fold only. Version 3 is running.
+- Live board: `#1` is now Some Blend `0.84256`. Top-3 bar remains `0.84164`.
 
 ## Submit gate (`2026-12-20 18:15 UTC`)
 User instruction: **do not submit until we get a top 3 score**. Current top 3 bar is **`0.84164`**. Live best remains `0.83936`. No new submissions under this gate.
