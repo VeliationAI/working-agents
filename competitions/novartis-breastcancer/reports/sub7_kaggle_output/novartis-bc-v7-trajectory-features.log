@@ -1,0 +1,37 @@
+[{"stream_name":"stderr","time":9.712343936,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.712501161,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.712513095,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.712518073,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.480454998,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.480516193,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.480522361,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.480526975,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.90467314,"data":"Preset: sub7 | CV: 5x6 | Blend: rank_z | Data: /kaggle/input/competitions/novartis-breastcancer\n"}
+,{"stream_name":"stdout","time":23.936616913,"data":"Train: (1146, 352) | Test: (6, 352) | Test STUDYTYPE: {1: 3, 2: 3}\n"}
+,{"stream_name":"stdout","time":23.970734903,"data":"V5 feature sets: nocnt=148, reg=162, tree=155, comp=72, ecg_v4=44\n"}
+,{"stream_name":"stdout","time":77.389603394,"data":"  completed fold 8/30 (56.5s)\n"}
+,{"stream_name":"stdout","time":130.241508568,"data":"  completed fold 16/30 (109.3s)\n"}
+,{"stream_name":"stdout","time":182.995986305,"data":"  completed fold 24/30 (162.1s)\n"}
+,{"stream_name":"stdout","time":222.473301237,"data":"  completed fold 30/30 (201.6s)\n"}
+,{"stream_name":"stdout","time":222.476791097,"data":"\n"}
+,{"stream_name":"stdout","time":222.47681414,"data":"=== 5x6-fold CV Results (sub7) ===\n"}
+,{"stream_name":"stdout","time":222.548989566,"data":"  REG_HEAD (S2)      | all=0.6664 rct=0.6666 cmp=0.6770 nsai=0.6508 yng=0.6222\n"}
+,{"stream_name":"stdout","time":222.62034987,"data":"  TRIAL_HEAD (S1)    | all=0.6600 rct=0.6582 cmp=0.6684 nsai=0.6412 yng=0.6156\n"}
+,{"stream_name":"stdout","time":222.641454368,"data":"\n"}
+,{"stream_name":"stdout","time":222.641501742,"data":"Wrote submission.csv (6 rows, std=1.2484, tie_rate=0.0000) in 201.8s\n"}
+,{"stream_name":"stdout","time":222.647737748,"data":"         USUBJID  prediction\n"}
+,{"stream_name":"stdout","time":222.647764954,"data":"4795cdeb28d919b0    1.678340\n"}
+,{"stream_name":"stdout","time":222.647787475,"data":"5cb6a749c9ebbc49    3.042881\n"}
+,{"stream_name":"stdout","time":222.647793625,"data":"615ce78eb40c918b    2.182439\n"}
+,{"stream_name":"stdout","time":222.647798582,"data":"6ce13da84ac72202   -0.220322\n"}
+,{"stream_name":"stdout","time":222.647803265,"data":"97cdfc22aa0886ca    0.223371\n"}
+,{"stream_name":"stdout","time":222.647808482,"data":"be3f914c85201df6    0.692183\n"}
+,{"stream_name":"stderr","time":226.513029804,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":226.513084885,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":226.698755247,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":226.698786414,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":227.68774446,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":227.781353364,"data":"[NbConvertApp] Writing 137221 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":231.048620275,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":232.536932806,"data":"[NbConvertApp] Writing 1012745 bytes to __results__.html\n"}
+]
