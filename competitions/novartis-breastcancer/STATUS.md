@@ -1,6 +1,6 @@
 # Status — Novartis Breast Cancer Progression Prediction (`novartis-breastcancer`)
 
-Last updated: **2026-12-18** (UTC-5)
+Last updated: **2026-12-20** (UTC-5)
 
 ## Competition Metadata
 - **URL**: [novartis-breastcancer](https://www.kaggle.com/competitions/novartis-breastcancer/overview)
@@ -104,6 +104,24 @@ for slug, msg in subs:
         competition="novartis-breastcancer", kernel=slug, kernel_version=1,
     ))
 ```
+
+## 2026-12-20 Update: Sub 7 Trajectory Features
+
+Leaderboard snapshot on 2026-12-20: **2,286 teams**. Three teams display **0.72**, and 713 teams display **0.71**. Our team, Akhil Vydyula, remains at **0.70**, rank **#1009**. The Kaggle submission list still contains only Sub 1, Sub 2, and Sub 3. Sub 4, Sub 5, and Sub 6 were built as notebooks and were not submitted.
+
+Exp 23 added the five Exp 22 trajectory features to the full Sub 5 ensemble: late-vs-baseline ECG RR, HR, and QTcF changes, mean pulse pressure, and late QS1 score 1. Details are in `reports/exp23_results.md`.
+
+| Check | Sub 5 registry head | Sub 7 registry head | Sub 5 trial head | Sub 7 trial head |
+|---|---:|---:|---:|---:|
+| 4×5 CV | 0.6651 | **0.6677** | 0.6584 | **0.6606** |
+| 5×6 CV, notebook scheme | 0.6641 | **0.6664** | 0.6574 | **0.6600** |
+| Mean leave-one-subgroup-out | 0.6280 | **0.6312** | 0.6266 | **0.6298** |
+
+Scaling the low-coverage ECG deltas by observed-only standard deviation gave a smaller gain: registry head 0.6670 and trial head 0.6601 on 4×5 CV. Standard V5 scaling was kept. A TabICL horizon classifier scored 0.6326 alone, and blending it into either head lowered validation, so it was excluded.
+
+Candidate notebook: [`akhilchintu987/novartis-bc-v7-trajectory-features`](https://www.kaggle.com/code/akhilchintu987/novartis-bc-v7-trajectory-features), source in `notebooks/sub7_nb/`. It is private, offline, and CPU-only. Local stress and placeholder runs matched the experiment code. **No competition submission was made.**
+
+The five features were chosen on the same training patients, and the trial cohort has no local labels. A public score for Sub 7 is unknown until a submission is authorized.
 
 ## Honest Feasibility Assessment
 - **Cannot prove `0.72` locally**: `STUDYTYPE=1` (50% of the score) is 100% absent from train, and the public LB (`~322` pts = `~121` `S1` + `~201` `S2`, rounded to 2 decimals) has `~0.020` SE and a `+0.04..0.05` positive offset relative to local registry CV.

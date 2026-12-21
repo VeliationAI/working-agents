@@ -1,0 +1,17 @@
+{
+  "id": "akhilchintu987/novartis-bc-v7-trajectory-features",
+  "title": "novartis-bc-v7-trajectory-features",
+  "code_file": "novartis_sub7.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [],
+  "competition_sources": [
+    "novartis-breastcancer"
+  ],
+  "kernel_sources": [],
+  "model_sources": []
+}

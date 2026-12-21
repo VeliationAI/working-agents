@@ -1,0 +1,19 @@
+Preset: sub5 | CV: 4x5 | Blend: rank_z | Data: C:\Users\akhil\OneDrive\Documents\AI_Agent_book_series\competitions\novartis-breastcancer\data
+Train: (1146, 349) | Test: (6, 349) | Test STUDYTYPE: {1: 3, 2: 3}
+V5 feature sets: nocnt=145, reg=159, tree=152, comp=69, ecg_v4=44
+  completed fold 8/20 (136.2s)
+  completed fold 16/20 (269.5s)
+  completed fold 20/20 (332.8s)
+
+=== 4x5-fold CV Results (sub5) ===
+  REG_HEAD (S2)      | all=0.6659 rct=0.6654 cmp=0.6755 nsai=0.6488 yng=0.6225
+  TRIAL_HEAD (S1)    | all=0.6597 rct=0.6569 cmp=0.6668 nsai=0.6394 yng=0.6168
+
+Wrote C:\Users\akhil\OneDrive\Documents\AI_Agent_book_series\competitions\novartis-breastcancer\submissions\exp23_ecg2_obs_local.csv (6 rows, std=1.2614, tie_rate=0.0000) in 333.2s
+         USUBJID  prediction
+4795cdeb28d919b0    1.711539
+5cb6a749c9ebbc49    3.071975
+615ce78eb40c918b    2.214638
+6ce13da84ac72202   -0.241081
+97cdfc22aa0886ca    0.279545
+be3f914c85201df6    0.671996

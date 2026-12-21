@@ -1,0 +1,8 @@
+TabICL features=340 ckpt=C:\Users\akhil\.cache\huggingface\hub\models--jingang--TabICL\snapshots\4dcd344ece2c00be9e831fdd35bed57b5ad83e19\tabicl-classifier-v2-20260212.ckpt folds=1x5 estimators=2
+  repeat 1 fold 1: C=0.6137 (64s)
+  repeat 1 fold 2: C=0.6735 (120s)
+  repeat 1 fold 3: C=0.6099 (175s)
+  repeat 1 fold 4: C=0.6241 (238s)
+  repeat 1 fold 5: C=0.6449 (299s)
+repeat 1 OOF C=0.6326
+tabicl_smoke: bagged OOF C=0.6326; repeat mean=0.6326

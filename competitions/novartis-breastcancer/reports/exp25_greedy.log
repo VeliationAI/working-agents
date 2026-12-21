@@ -1,0 +1,29 @@
+Preset: sub5 | CV: 4x5 | Blend: rank_z | Data: C:\Users\akhil\OneDrive\Documents\AI_Agent_book_series\competitions\novartis-breastcancer\data
+Train: (1146, 352) | Test: (6, 352) | Test STUDYTYPE: {1: 3, 2: 3}
+V5 feature sets: nocnt=148, reg=162, tree=155, comp=72, ecg_v4=44
+  completed fold 4/4 (109.1s)
+
+=== 4x5-fold CV Results (sub5) ===
+  REG_HEAD (S2)      | all=0.6385 rct=0.6431 cmp=0.6686 nsai=0.6244 yng=0.6255
+  TRIAL_HEAD (S1)    | all=0.6351 rct=0.6416 cmp=0.6616 nsai=0.6233 yng=0.6210
+
+Wrote C:\Users\akhil\OneDrive\Documents\AI_Agent_book_series\competitions\novartis-breastcancer\submissions\exp25_greedy_local.csv (6 rows, std=1.2375, tie_rate=0.0000) in 109.5s
+         USUBJID  prediction
+4795cdeb28d919b0    1.682493
+5cb6a749c9ebbc49    3.149115
+615ce78eb40c918b    2.210897
+6ce13da84ac72202   -0.121378
+97cdfc22aa0886ca    0.251719
+be3f914c85201df6    0.905135
+
+=== LOSO ensemble (greedy) ===
+  REG   NSAI->Fulv         n= 238 C=0.6675
+  REG   Post->PreMeno      n= 119 C=0.5662
+  REG   Old->Young         n= 364 C=0.6208
+  REG   Incomp->Complete   n= 673 C=0.6703
+  REG   mean LOSO = 0.6312
+  TRIAL NSAI->Fulv         n= 238 C=0.6630
+  TRIAL Post->PreMeno      n= 119 C=0.5767
+  TRIAL Old->Young         n= 364 C=0.6194
+  TRIAL Incomp->Complete   n= 673 C=0.6601
+  TRIAL mean LOSO = 0.6298
