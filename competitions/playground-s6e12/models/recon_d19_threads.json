@@ -1,0 +1,446 @@
+{
+  "769179": {
+    "id": 769179,
+    "title": "GIRAFFE v4: Open 1M-Row Unlabeled Pretrained Tabular Model (0.83709 solo / 0.83737 from scratch)",
+    "author": "superduperspacezebra",
+    "votes": 3,
+    "post_date": "2026-12-17 09:49:26.616000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 3,
+        "date": "2026-12-17 09:49",
+        "body": "Hi everyone, Sharing **GIRAFFE v4** under **CC0-1.0**: full 5-fold OOF/test predictions plus the **14 MB PyTorch foundation checkpoint** (`hybgen1m_pretrained_d256_6L.pt`) pretrained without labels on all `999,556` `train + test` rows (`y = MASK`, `uncond_nll = 1.67645`). ### Key Results (All 699,689 Rows, Strict Outer-5-Fold CV, Zero External OOFs) - **GIRAFFE-HybGen-1M (53-feat Field-LLR, solo):** `0.837091` (6-layer alternating Causal AdaMixer + Causal Attention, `d=256`, 10 fixed orders, zero early stopping) - **100% From-Scratch GIRAFFE v4 (7 pure families, `w >= 0`):** `0.837368` (`0.837370` nested LR \u2014 `+154e-6` vs `NARWHAL v2`, `+159e-6` vs `fieldllr_lr`) - **Zero-Artifact L-BFGS Audit on 352-model `Davut V10`:** `+5.39e-6` (`skf42`) / `+5.38e-6` (`skf7`), `4/5` folds, `5/7` ID blocks alone (`w = 0.0494`) ### Two Quick Honest Negative Findings 1. **Unconditional Surprise (`-log p(x)`):** scores `0.6510` solo without labels, but appending all 43 surprise features linearly to 53-"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-18 11:00",
+        "body": "On a reconstruction of my perm4 blend, Subodh's order contrast added 0.0000028 AUC using the released OOF. Dimitrios's m037 minus m016 (GenTF vs XGBoost) added 0.0000038. The comparison between two GenTF versions, m038 minus m037, stayed near zero. In a smaller GenTF rerun, Subodh's order contrast changed sign between the two splits."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-18 10:23",
+        "body": "I added HybGen to the 38-model correction on my 265-model stack. Mean fold AUC rose by 0.0000017 and 0.0000053 on two splits of the stacker. Both paired intervals included zero. Keeping the two GenTF columns and adding HybGen beat replacing them on both splits."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-17 14:09",
+        "body": "Congratulations on the strong GIRAFFE v4 result \u2014 and especially on reporting the negative findings so precisely. The unconditional-surprise result is a clean reminder that standalone signal does not guarantee conditional value: 0.6510 solo looks tempting, yet appending all 43 surprise features to the 53-feature Field-LLR dropped strict outer-5-fold CV by 94.8e-6 (0.836997 vs. 0.837091), presumably because much of that information was already encoded. I also found the contrast comparison convincing: cross-pipeline differences inflated OOF by +13.6e-6 while public LB fell by 0.00002, whereas restricting to same-author, same-split matched pairs held across 3/3 tests. That matched-pair discipline resonates with our S6E11 experience, where we were only 453rd on public at the deadline but finished 164th on private at 0.94948 \u2014 another reason I now trust paired, same-split comparisons far more than small unpaired OOF deltas. The move from 0.837091 solo to 0.837368 for the from-scratch ensemb"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-17 13:02",
+        "body": "The same-pipeline contrast result is the part I would trust most here. Cross-pipeline differences can quietly encode split and preprocessing choices, so an OOF gain with a public LB drop is exactly the warning sign. Did the matched-pair version stay stable when you changed the outer fold seed, or was that only checked on the fixed 5-fold split?"
+      }
+    ]
+  },
+  "769344": {
+    "id": 769344,
+    "title": "Is a +0.0003 public gain real? Measuring LB noise on 700k OOF rows",
+    "author": "ik786786",
+    "votes": 2,
+    "post_date": "2026-12-17 18:35:49.026000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 2,
+        "date": "2026-12-17 18:35",
+        "body": "Places 2 to 16 on the public LB sit within about 0.00045 of each other, so I wanted to know which gains the public LB can actually see. I trained LightGBM, XGBoost and CatBoost on the same 5 folds, then scored the OOF predictions on many random subsets the size of the public (60k rows) and private (240k rows) parts. One submission's public AUC moves with an SD of about 0.0021 (5-95% range 0.0069). But every team is scored on the same public rows, so most of that is a shared shift of the whole LB against the private one. The gap between two similar submissions moves much less: SD 0.0001-0.0002. A +0.0003 blend gain was ranked correctly in all 400 draws. A 0.0001 gap between different model families (CatBoost vs LightGBM) was ranked the wrong way about 1 time in 3. So gaps of about 0.0002-0.0004 are real when OOF agrees, and 0.0001 is close to a coin flip. Keeping the best of ~30 public scores can add about +0.0003 of pure luck, which will not carry over to the private 80%. Two smaller r"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-18 03:34",
+        "body": "The paired difference is the right way to look at this. One caveat I would add is selection: if many blends were tried and only the best public gain was kept, even a 0.0003 gap can be optimistic. A small set of blends chosen on OOF first makes the comparison much cleaner."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-18 01:41",
+        "body": "Your ~0.0001\u20130.0002 paired-difference std lines up closely with the ~0.00013 noise floor I've been using on 5-fold OOF here. One way to stress-test the IID OOF assumption is to run the same comparison across multiple CV seeds and track paired fold wins (e.g., 14/15 or 15/15 folds) rather than resampling a single OOF vector, which also captures split and training variance. It's also worth checking whether a small gain holds separately on exact-duplicate vs. unique feature rows, since synthetic-generator clusters can make random subsampling slightly optimistic if train and test share those clusters. Nice, clean write-up."
+      }
+    ]
+  },
+  "769367": {
+    "id": 769367,
+    "title": "Why is everyone stuck at 0.838, and which gains will survive private?",
+    "author": "asteriospanoras",
+    "votes": 1,
+    "post_date": "2026-12-17 19:42:26.311000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-18 14:07",
+        "body": "Thanks for separating \"the classes overlap\" from \"we have not tuned enough yet\" \u2014 the pair-level view is what convinced me. Georgy's 41% of ranking errors coming from pairs in the 50th\u201390th percentile of predicted risk, your finding that leavers rated under 20% cause most of the wrongly ordered pairs, and the residual model moving the 112-model stack from 0.83762 to 0.83750 (\u221211.7 units of 0.00001) all point the same way: another similar model is unlikely to rescue the same low-rated leavers. One question on the decomposition: did you also compare each risk band's share of wrong pairs with its share of all positive\u2013negative pairs available in that band? The raw 41% could partly reflect pair density in the middle, so the excess over that baseline would show whether the middle is intrinsically harder or mainly where most comparable pairs sit. That distinction seems worth having before trying risk-varying blend weights, especially given Georgy's result that they lost in all eight checks."
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-18 10:23",
+        "body": "In two of my stronger OOF blends, about 41% of positive-negative ranking errors came from pairs with both rows between the 50th and 90th percentiles of predicted risk. For a pairwise correction, weights that varied by risk lost to global weights in all eight checks."
+      },
+      {
+        "author": "",
+        "votes": -2,
+        "date": "2026-12-18 01:17",
+        "body": "Sharing our result: **0.83908** (39th of 2,023) in S6E12, with the full blend public: https://www.kaggle.com/code/cosmorin/how-to-reach-0-83908-in-s6e12-public-blend"
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-17 19:42",
+        "body": "Hi all, Last month I asked in [S6E11 | Will the Top Survive Private?](https://www.kaggle.com/code/asteriospanoras/s6e11-lb-0-95799-will-the-top-survive-private) how much of the public top was real, and many of you liked it. My own answer came at the end: across my submissions, a higher public score mostly went with a lower private score. So this season I asked the same question again, but started one step earlier: why are we all stuck in the first place? The result is a different notebook: [S6E12 | Why Is Everyone Stuck at 0.838?](https://www.kaggle.com/code/asteriospanoras/s6e12-why-is-everyone-stuck-at-0-838) It covers, mostly with charts and plain words: - why this month is so much harder than the last one - how much the classes overlap, and where the mistakes come from - which new models add information, and which gains are visible only on the public board - what you can do without heavy compute Many of the current models are quite heavy, so I did not run them all. I used the out-o"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-18 14:08",
+        "body": ""
+      }
+    ]
+  },
+  "769787": {
+    "id": 769787,
+    "title": "S6E12: I did the accounting on the public board - the CV\u2192LB offset is constant, and the top files are one prediction",
+    "author": "mikhail84",
+    "votes": 1,
+    "post_date": "2026-12-18 18:09:04.541000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-18 18:09",
+        "body": "Hi all, I like the \"ignore the public LB\" advice that is going around, so I went through my own submissions and the public file outputs and did the accounting. Numbers, no opinions. ![](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F18115227%2F30161321a6dd607042961fa0a78c389d%2Flb_anatomy.png?generation=1797616878434019&alt=media) **1. The OOF \u2192 public LB offset is constant.** Same 5-fold `StratifiedKFold(42)` split, full 699,689 rows: | run | OOF AUC | public LB | |---|---|---| | LightGBM + XGBoost, plain | 0.83535 | 0.83667 | | ... tuned | 0.83601 | 0.83710 | | ... medium | 0.83609 | 0.83714 | | ... strong | 0.83611 | 0.83720 | | ... xstrong | 0.83627 | 0.83732 | | nested ridge stack, 346 public OOF members | 0.837695 | 0.83881 | | + 44 members from other fold splits | 0.837852 | 0.83883 | Every point sits on **LB \u2248 OOF + 0.0011 \u00b1 0.0002** (panel A). The last row is the instructive one: +0.00016 nested OOF turned into **+0.00002 LB** \u2014 mix"
+      }
+    ]
+  },
+  "765716": {
+    "id": 765716,
+    "title": "How noisy is a one-tick public gain? 20/80 split simulated on OOF",
+    "author": "utkarshkviim",
+    "votes": 1,
+    "post_date": "2026-12-07 14:32:10.921000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-12 06:33",
+        "body": "I guess your goal is to show that a 1u improvement on the public LB is not necessarily reliable: you keep the models fixed and test them across 600 different data splits. I would suggest another approach: keep the data split fixed and test different model combinations. I ran a small experiment with publicly available OOFs: 1. Load 300+ public OOFs. 2. Fix a single 70% / 6% / 24% split of the OOF rows, representing training, pseudo-public and pseudo-private. 3. Randomly select 100\u2013200 models as a candidate group, and repeat this 50\u2013100 times. 4. For each candidate group, use the same blender (e.g. logistic regression on logits, C=0.01): run 5-fold CV on the training subset, then refit on the whole training subset and score pseudo-public and pseudo-private. 5. Compute the standard deviations of the CV\u2013private and public\u2013private gaps across all experiments. The whole experiment uses cuML logistic regression and takes under 10 minutes on GPU. It shows: - The standard deviations of the CV\u2013p"
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-08 08:28",
+        "body": "You asked for numbers from a bank where the step truly gains. I have not run your notebook. These are my own draws of 59,973 OOF rows (public size, no 20/80 split, so they say nothing about private) for four pairs where both files were submitted. The gain is nested CV on all 700k rows, the SD is over 300 to 400 draws, and everything is in ticks of 0.00001. | step | OOF gain | SD on a public-sized draw | public gain | |---|---|---|---| | 10 tabular models, plus 3 fixed-order transformers | +37 | 11.1 | +21 | | 16 models, plus the same 3 | +14 | 6.9 | +8 | | 133 public models, plus the same 3 | +15 | 6.7 | +2 | | 133 public models, plus 11 transformers | +20 | 8.0 | -3 | If rank distance is one minus Spearman, your law comes within 8% on the two pairs where I have that number, and they lie an order of magnitude outside the steps you fitted. The distance between the two OOF columns is 4.4e-4 for the third row and 6.2e-4 for the fourth, so the law gives 7.3 and 8.6 ticks, and I measured 6."
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-07 14:32",
+        "body": "The top of the board now moves one tick (1e-5) at a time, and the public board is only 20% of test (~60k rows). I wanted to know how much a +1 tick on public says about the private 80%, so I simulated it: draw a test-sized sample of OOF rows, split it 20/80 at random, and score a base file and small steps away from it (base + d x (other - base) on normal-rank scores), 600 times. What came out (base: a public OOF with AUC 0.83782): The noise of a step's public change follows SD ~ 1.1 ticks x sqrt(rank distance / 1e-5), almost exactly (R^2 = 1.000 over 21 steps). So a step that moves the ranks by 1e-5 carries about 1.1 ticks of public noise, and one that moves them by 5e-5 about 2.5 ticks. Private noise is about 2.3x smaller. All the steps I could test truly lose on the 700k OOF rows. Even so, small ones printed a public gain in 15-40% of the draws, and when public showed +1 tick or more, private went up in at most 4% of those draws. One file's public AUC alone has an SE of about 0.0019 "
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-12 05:18",
+        "body": "Here's a data point from a step that did gain: my rank blend \u2192 v2 GBDT+GLM stack moved OOF AUC from 0.83611 to 0.83676 (roughly 5\u00d7 my ~0.00013 fold-noise bar), and public moved 0.83737 \u2192 0.83818. Both sets of OOF/test predictions are in my public prediction bank with shared seed-42 folds, so you could run your 20/80 simulation on a real gain instead of steps toward weaker members. I'd be curious what fraction of your simulated splits flip the sign at that size."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-11 05:50",
+        "body": "This is useful for someone at my level. I am at 0.83636 on the public board, so a one tick move would not tell me much on its own. I would rather check whether a change holds up across folds before I trust it. The paired comparison point is the part I need to remember when I pick my final two."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-08 14:44",
+        "body": "This matches what I've been seeing with my 5-fold CV setup. When I stack diverse tabular families like CatBoost and TabM in log-odds space, a change that consistently adds 5 to 10 ticks across all 5 folds will still bounce around or even dip slightly on the public 20% slice just from sampling variance. One thing that's helped me avoid chasing public LB noise is checking fold-level consistency before looking at the overall OOF delta. If a tweak or a new meta-feature only moves 2 out of 5 folds, or relies on tuning blend weights directly on the full OOF without nested CV, it's usually fitting noise. Blending in log-odds rather than raw probabilities also keeps the extreme predictions better calibrated, so small weight shifts don't swing ranks unpredictably on a 60k slice."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-07 22:45",
+        "body": "This is a good idea in general, but it still may not be more than a mental exercise. The gist of it is in this statement from your notebook: > This notebook repeatedly draws a test-sized sample from the OOF rows, splits it 20/80 at random (as Kaggle did), and measures, for real steps between real files There are random splits and random splits. They may be the same in terms of class ratios, but they will not be the same in terms of class difficulty ratios. Kaggle will likely have a split with uniform distributions for class ratios, but they would have to work extra hard and not split the data randomly to make sure that public and private subsets have equal proportions of easy and difficult data points. If you consult public and private scores from S6E11, you will see that CV scores, and for the most part public LB values, were generally larger than private LB scores by ~0.003. That means public LB subset was easier to predict than a private LB subset. We simply don't know in any given "
+      }
+    ]
+  },
+  "765314": {
+    "id": 765314,
+    "title": "Two quiet stacking pitfalls: rank-scaled test files, and the 10-fold split that nests in the 5-fold one",
+    "author": "sametsssx",
+    "votes": 1,
+    "post_date": "2026-12-05 20:13:57.793000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-05 20:13",
+        "body": "Two things cost me time this week while stacking public OOF banks. Neither raises an error, so I am posting them in case they save someone else the same hours. **1. A rank-normalized test file looks like a probability.** An earlier output version of one popular bank stored the OOF column as logits and the `test_*` column as **ranks** in [0, 1] (mean 0.5, std 0.2887), with the logit test file shipped as `foldavg_*` / `refit_*`. That is a perfectly reasonable format choice, and the current version no longer ships those files. The pattern can show up in any bank, though, and a generic loader that runs `logit(clip(p))` on anything inside [0, 1] produces a test column with a mean about 2.2 logits away from its OOF column and a std ratio of about 0.85\u20130.90. The stack still runs, and the CV looks fine because only the test side is wrong. The member simply gets the wrong weight at inference time. Quick check: after conversion, compare `oof.std() / test.std()` and `oof.mean() - test.mean()` for"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-11 00:04",
+        "body": "The rank-scaled test pitfall is a real trap once you start pulling from a large OOF bank. Everything looks completely clean in local CV because the OOFs are still on their original probability or logit scale, and then the test predictions get distorted as soon as you apply a logit transform or combine them with calibrated probabilities in a meta-learner. Running an automated scale check (`min`, `max`, `mean`, quantiles, and whether test looks uniform on `[0, 1]`) on every OOF/test pair before stacking has saved me from silent Public LB drops more than once. Forcing a consistent monotonic transform (like rank-logit computed symmetrically on OOF and test) or dropping mismatched columns outright is way safer than trusting CV alone."
+      }
+    ]
+  },
+  "769820": {
+    "id": 769820,
+    "title": "How did everyone suddenly get 0.84+ scores in short while?",
+    "author": "anshumansingh001",
+    "votes": 0,
+    "post_date": "2026-12-18 19:20:43.325000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-18 19:20",
+        "body": "Really stuck here, as a first-timer in kaggle competition (human, not agent). Urad makes sense being a past winner and all, so does a few in top 20. If others have found something that we could all learn from, please do share. Asking since, top public notebooks are just different blends of each other, not really improving oof predictions measurably if at all."
+      }
+    ]
+  },
+  "767798": {
+    "id": 767798,
+    "title": "Which public OOFs are 10-fold? A test from the OOF file alone (36 found; list and code)",
+    "author": "vedant26s",
+    "votes": 0,
+    "post_date": "2026-12-14 06:29:59.771000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-14 06:29",
+        "body": "I built a test that tells from an OOF file alone whether it was trained on the seed-42 10-fold split rather than the shared seed-42 5-fold split. It compares the per-fold means and spreads against a stratified permutation null. I checked it on columns whose split is known and on XGBoost controls trained on known splits. On the public bank (342 columns from 23 authors): 36 columns are seed-42 10-fold: Sofiya Maslennikova's 30 our10_* and Samet Co\u015fkun's 6 fo10_*/fieldllr_lr. All were already known to be 10-fold, and the test made no false calls among the other 306. I rebuilt goodpjw2008's Part 4 stack from its manifest and got 0.837790 (reported 0.837787). Its 30 10-fold members supply +13.8e-5 of its nested AUC (up on 5 of 5 folds). Without them it scores 0.837653. mathsonchain's survey rebuilt Samet's model on the shared 5 folds. Its gain to their stacks fell from +4.4/+4.8e-5 to +0.06/+0.25e-5, so most of that CV comes from the split. 10-fold CV is fine on its own. The issue is mixing"
+      }
+    ]
+  },
+  "764528": {
+    "id": 764528,
+    "title": "best single model score ",
+    "author": "yesnonet",
+    "votes": 0,
+    "post_date": "2026-12-03 08:16:24.012000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-03 08:16",
+        "body": "What's the best CV score you've achieved with a single model so far? My current best is 0.836938 with XGBoost (5-fold OOF, seed 42). I'm still pretty new to Kaggle. Do you think it's worth trying to improve the single model further, or would you focus on ensembling at this point?"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-17 22:29",
+        "body": "0.837429 single model, tree based."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-16 11:55",
+        "body": "My best single model is a generative transformer: **0.83731** OOF AUC (5 folds, 3 seeds averaged). The seeds score 0.83698, 0.83689 and 0.83695 on their own, so if seed averaging doesn't count, my number is 0.83698. It reads the label first, then predicts the row one token at a time. To score an employee, I run the row with both labels and take `log P(row | Yes) - log P(row | No)`. - **Input:** 39 tokens per row. I split one-decimal columns into an integer and a decimal token, because attrition jumps at whole numbers (burnout 4.9 to 5.0, for example). Income is cut after its third digit. - **Network:** a causal transformer with 4 layers of width 192, trained for 20 epochs. It takes about 16 minutes per fold on an RTX 3060 Ti. - **Column order:** one network learns 4 fixed orders (CSV, reversed, main drivers first, main drivers last), with an embedding that says which one it's reading. I average the score over the 4. One seed on 10 folds gets 0.83711. My best tree model is an XGBoost st"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-14 10:53",
+        "body": "I'm using the fast.ai library with the default settings. By splitting the numeric columns into the digits before and after the decimal point, I encode them as if they were a target. With a single fit of the neural network, I achieve a LB score of 0.83667."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-06 15:49",
+        "body": "0.837040 on a ten fold split, an LGB variant, validated a few times"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-05 14:12",
+        "body": "cv(5 fold) 0.83704 lgbm/xgb with lb 0.83832, honest oof with 50 models stands at 0.83743 cv and 0.83848 lb."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-04 23:53",
+        "body": "0.83674 here (5-fold, seed 42) with one 4-leaf LightGBM on per-value target means (learning rate 0.05, 3000 trees). megayak reports 0.83694 for his GLM-boosted XGBoost, and the best single file in the public OOF banks is 0.83705. On single model vs ensembling, measured on those folds: a nested logistic stack of 252 public single-model files from 22 sources reaches 0.83773, which is +0.00068 over that best file, and 27 files recover 90% of the gain. megayak also reports that his own members add nothing measurable once the public banks are pooled (0.837592 without them, 0.837582 with), and I see the same for his files in my source table. More models of the same kind add little; a model that errs differently is what moves a stack."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-04 05:49",
+        "body": "I\u2019d also be interested to know what the LB score is. There could be data leakage or overfitting in the CV process. my XGB CV score is 0.8367384 LB 0.83829. Update: [XGB](https://www.kaggle.com/code/mikhailnaumov/employee-attrition-single-xgb) CV 0.8367989 LB 0.83845"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-03 19:46",
+        "body": "Single LightGBM CV 0.83660 LB 0.83813 same 5-fold OOF, seed 42 as you, see https://www.kaggle.com/code/najiama/single-lightgbm-cv-0-83660-lb-0-83813 I did not optimize the parameters yet."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-03 16:30",
+        "body": "Some numbers for comparison. I use `StratifiedKFold(5, shuffle=True, random_state=42)`, so if your seed 42 means the same split, they line up with yours. The best public single models I know of are megayak's `glm_boost` at 0.83690, jinusun's generative transformer at about 0.8368 with 20 epochs, and superduperspacezebra's Hier-PVTE LightGBM at 0.83705 (that one uses 10 folds, so it is not strictly comparable). Your 0.83694 is already in that group. A logistic regression over the out-of-fold predictions of 133 public models scores 0.83743 in cross-validation, about 0.0005 above the best single, and 0.83884 on the public board. I haven't found a change to a single model that gives that much. I would ensemble now and keep working on a single model only if it is a different kind of model from the ones already shared. What features does your XGBoost use?"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-03 16:03",
+        "body": "CV 0.837460"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-03 08:21",
+        "body": "Try more Diverse models like catboost lightgbm and add some neural nets if possible explore few tabular foundation models and all and then make an ensemble out of them like that u can cover more models and also explore more feature engineering if possible identify your signals how each feature is contributing to your CV and yea i think thats a better solid ground to build upon All the Best!!"
+      }
+    ]
+  },
+  "764945": {
+    "id": 764945,
+    "title": "Typical workflow in a playground competition episode",
+    "author": "ravi20076",
+    "votes": 25,
+    "post_date": "2026-12-04 16:48:45.050000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 25,
+        "date": "2026-12-04 16:48",
+        "body": "Hello all, I think the picture below summarizes the current state of playground episodes lately- ![](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8273630%2Fa8f1d7e760448603a116d4803384f795%2Fplayground-sequence.png?generation=1796402580849717&alt=media) Tips to avoid the monthly shakeup- - completely ignore your public leaderboard ranks and focus only on CV scores - it is perfectly fine to stop early and exit - forcefully augmenting scores with shady techniques is a trap in itself - focus on **diverse models** over lots of **similar models** - blind blenders do blind blends only for votes and have no intention to promote modelling practices and proper pipeline development techniques - not paying attention to this segment will benefit one over the long run - stay honest with your cv-scheme and avoid target leakage - a lot of agents indulge in target/ feature leaks to augment cv-score if the loop engineering is sub-optimally designed Hope th"
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-09 10:32",
+        "body": "ngl this is basically my exact experience on s3e7 lol (0.8877 \u2192 0.9020 private) early stopping + reusing best iter when refitting on full data was the real goat, like +0.013 from that alone. kfold instead of a single split lowkey saved me too, cv finally stopped lying about lb. cb + lgb avg gave a lil extra param tuning and my own features? straight up nothing, all noise fr. fix your validation first, tune later, no cap"
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-08 23:31",
+        "body": "I'm totally agree ! ! Thank you grandmaster."
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-08 14:45",
+        "body": "The point about diverse models over lots of similar ones really shows up in S6E12. I've found a much cleaner CV lift from pairing genuinely different families like CatBoost and TabM on the exact same 5-fold split, then stacking their OOF predictions in log-odds space, compared to averaging five slightly different GBDTs. Same goes for using the original dataset. Adding it strictly inside the training folds (or extracting out-of-fold target statistics from it without touching validation rows) gives a real signal, whereas mixing it carelessly or blind-blending public CSVs just inflates the public score and sets you up for a drop on the private split."
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-07 18:02",
+        "body": "Totally agree, lately its been a lot disappointing to participate in any competition. Either you have to invest a lot of time, waste all of it at the end.....Or just have large clusters of chunky accelerators and deep pockets to spend for AI agents."
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-07 14:22",
+        "body": "Agree, especially on trusting CV. A data point from this episode: with 5-fold stratified CV on ~700k rows, my fold std is about 0.0005. Every change so far has moved CV and the public LB in the same direction, with LB sitting a steady ~0.0014 above CV. With CV that stable, I don't see a reason to chase public LB decimals. One nuance on \"diverse models\": diversity has to show up in the predictions, not just in the model names. LightGBM, XGBoost and CatBoost all land at 0.8355\u20130.8358 CV, with OOF rank correlations of 0.995\u20130.998, so a weighted blend adds only ~+0.0003. Even a plain logistic regression on binned features (no interactions) scores 0.8339 and still correlates 0.99 with the trees, so the blend optimiser gives it ~5% weight and no gain. That suggests the signal here is mostly additive and we're all close to the ceiling. Checking OOF correlations before adding another model saves a lot of compute. On honest CV: my feature engineering (ratios, frequency encodings, treating numer"
+      },
+      {
+        "author": "",
+        "votes": 2,
+        "date": "2026-12-05 16:40",
+        "body": "Just feels good to be close to the top i guess"
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-07 05:50",
+        "body": "This is a useful reminder, thanks for posting it. My best public score here is 0.83636 and my rank has already slipped since yesterday without any new submission from me, which is exactly why chasing the public board day to day is a bad use of time. I am trying to keep it simple, honest CV first, check whether a change actually helps out of fold, and only then think about a submission. The point about diverse models over lots of similar ones is the part I need to work on most."
+      },
+      {
+        "author": "",
+        "votes": 2,
+        "date": "2026-12-05 12:15",
+        "body": "Hi! That's exactly the approach I'm trying to follow. My ensemble currently consists of four models: three gradient boosting models and one neural network. Yesterday, I reworked two of the existing boosting models using fundamentally different feature engineering approaches to increase their diversity. The ensemble's OOF score improved, but the public LB score barely changed. I'm now exploring other model architectures to capture complementary signals rather than simply adding more similar models."
+      },
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-06 15:13",
+        "body": "The FOMO Part hits hard not gonna lie and then i ruined my submission last time... in ep 11 soo this time lets change that and very very concerned about the clusters even in other competitions too"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-06 15:43",
+        "body": ""
+      }
+    ]
+  },
+  "767071": {
+    "id": 767071,
+    "title": "Per-field LLRs from a fixed-order generative transformer: 0.83721 single model, files public",
+    "author": "sametsssx",
+    "votes": 0,
+    "post_date": "2026-12-11 16:52:26.978000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 1,
+        "date": "2026-12-12 05:50",
+        "body": "Thanks for sharing this so clearly. I am at 0.83636 after two entries, so the jump from 0.83698 for the mean of the four orders to 0.83721 with logistic regression on the 39 terms is a useful reference point for me. The split warning is the part I appreciated most. With gains this small, I find it hard to tell a real improvement from split noise, so seeing the exact fold setup stated up front helps a lot. Did the regression weights stay fairly stable across your ten folds, especially for the decimal digit terms you mention being shrunk the most?"
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-11 16:52",
+        "body": "The generative transformers in this competition score a row with one number: log P(row | left) \u2212 log P(row | stayed). That number is a sum of 39 token terms, and every term gets weight 1. If you keep the 39 terms and let a logistic regression weight them, the same model goes from **0.83698 to 0.83721 OOF**. As far as I can tell, that is the best single public model so far. **The model.** This is jindata's target-first generative transformer, with goodpjw2008's tokenizer and 20-epoch schedule. One change: **one network is trained on 4 fixed field orders**, with a learned order embedding, instead of random orders. Each order is then scored exactly, so there is no Monte Carlo noise from sampling orders. I trained it on 10 folds with d=192, 4 layers and 20 epochs, and kept the last epoch, so nothing is chosen on the held-out fold. It took 2 h 15 min on T4 x2. | | OOF AUC | |---|---| | CSV order | 0.83545 | | ten strongest drivers first | 0.83619 | | one fixed random order | 0.83629 | | rev"
+      }
+    ]
+  },
+  "765084": {
+    "id": 765084,
+    "title": "How much of this leaderboard is noise? A quick measurement",
+    "author": "chenshiyo",
+    "votes": 0,
+    "post_date": "2026-12-05 00:10:08.338000",
+    "op": "{}",
+    "comments": [
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-05 13:10",
+        "body": "Another data point that matches your ~0.0021 SE estimate: I ran two 5-fold LightGBM configs on all 699k training rows. Per-fold AUCs spanned 0.8343-0.8359 (spread ~0.0016); full OOF was 0.83502 (63 leaves) and 0.83535 (31 leaves), with a 50/50 blend at 0.83537. The blend scored 0.83659 on public LB - a +0.0012 gap that sits well inside one SE. So I would treat single-model wins below ~0.002 as noise here and choose on fold consistency rather than the public board."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-05 12:36",
+        "body": "I checked the final boards for the seven completed Season 6 episodes scored by ROC AUC. Of the public top 30, between 1 and 21 teams stayed in the private top 30. It was 1 in S6E11 (credit card fraud), 21 in S6E8 (smartphone addiction), and 16 in S6E3 (customer churn). For testing a change in S6E12, I'd use the paired OOF comparison in your notebook. If anyone wants to check the historical counts, both ranks are in `s6_leaderboards.csv` in [my Playground leaderboard dataset](https://www.kaggle.com/datasets/georgymamarin/playground-series-s6-leaderboards)."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-05 05:50",
+        "body": "Thanks for measuring this instead of just guessing. My best public score here is 0.83636 and a recent one was 0.83601, so that gap is far smaller than the standard error you found. It is a useful reminder for me to trust cross validation more than small leaderboard moves, and to only submit again when the local improvement looks clear."
+      },
+      {
+        "author": "",
+        "votes": 0,
+        "date": "2026-12-05 00:10",
+        "body": "Bootstrapped our OOF predictions at public-LB sample size: the standard error of a score comes out around 0.0021, so the 0.0007 between rank 1 and rank 30 sits well inside one SE. Early ranks here are mostly tied. The notebook also runs a logistic \u2192 depth-2 LightGBM ladder with paired bootstraps and a shuffled-target control, which is handy for judging whether a CV change is real or lucky. https://www.kaggle.com/code/chenshiyo/s6e12-measuring-leaderboard-noise"
+      }
+    ]
+  }
+}

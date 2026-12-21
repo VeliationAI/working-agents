@@ -1,0 +1,362 @@
+{
+  "goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83918": {
+    "files": [
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      },
+      {
+        "name": "submission_part1.csv",
+        "bytes": 894
+      },
+      {
+        "name": "submission_stack.csv",
+        "bytes": 894
+      },
+      {
+        "name": "submission_stack_p4.csv",
+        "bytes": 903
+      }
+    ],
+    "total_bytes": 3567
+  },
+  "mikeyu2026/s6e12-beyond-the-three-way-tie-lb-0-83918": {
+    "files": [
+      {
+        "name": "rank_checks.csv",
+        "bytes": 877
+      },
+      {
+        "name": "sources_and_weights.csv",
+        "bytes": 901
+      },
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      },
+      {
+        "name": "submission_short.csv",
+        "bytes": 894
+      }
+    ],
+    "total_bytes": 3548
+  },
+  "katsudonchan/road-to-20th-0-83918-s6e12-public-lab": {
+    "files": [
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      },
+      {
+        "name": "submission_part1.csv",
+        "bytes": 894
+      },
+      {
+        "name": "submission_stack.csv",
+        "bytes": 894
+      },
+      {
+        "name": "submission_stack_p4.csv",
+        "bytes": 903
+      }
+    ],
+    "total_bytes": 3567
+  },
+  "mzishran/employee-attrition-rounding-robust-rank-blend": {
+    "files": [
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      }
+    ],
+    "total_bytes": 876
+  },
+  "denpugovkin/attrition-one-gentf-update-on-two-rankings": {
+    "files": [
+      {
+        "name": "multi_order.cpython-313.pyc",
+        "bytes": 937
+      },
+      {
+        "name": "order_anchor.cpython-313.pyc",
+        "bytes": 940
+      },
+      {
+        "name": "order_effect.cpython-313.pyc",
+        "bytes": 940
+      },
+      {
+        "name": "orthogonal_pair.cpython-313.pyc",
+        "bytes": 949
+      },
+      {
+        "name": "runtime.cpython-313.pyc",
+        "bytes": 925
+      },
+      {
+        "name": "ablation.csv",
+        "bytes": 868
+      },
+      {
+        "name": "multi_order.py",
+        "bytes": 873
+      },
+      {
+        "name": "oof.parquet",
+        "bytes": 871
+      },
+      {
+        "name": "order_anchor.py",
+        "bytes": 876
+      },
+      {
+        "name": "order_effect.py",
+        "bytes": 876
+      },
+      {
+        "name": "orthogonal_pair.py",
+        "bytes": 885
+      },
+      {
+        "name": "prediction_contract.json",
+        "bytes": 905
+      },
+      {
+        "name": "runtime.py",
+        "bytes": 861
+      },
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      },
+      {
+        "name": "test_predictions.parquet",
+        "bytes": 910
+      },
+      {
+        "name": "v32_plus_multi.csv",
+        "bytes": 888
+      }
+    ],
+    "total_bytes": 14380
+  },
+  "denpugovkin/attrition-can-catboost-confirm-a-glm-shift": {
+    "files": [
+      {
+        "name": "digit_model.cpython-313.pyc",
+        "bytes": 937
+      },
+      {
+        "name": "multi_order.cpython-313.pyc",
+        "bytes": 937
+      },
+      {
+        "name": "order_agreement.cpython-313.pyc",
+        "bytes": 949
+      },
+      {
+        "name": "order_anchor.cpython-313.pyc",
+        "bytes": 940
+      },
+      {
+        "name": "order_effect.cpython-313.pyc",
+        "bytes": 940
+      },
+      {
+        "name": "orthogonal_pair.cpython-313.pyc",
+        "bytes": 949
+      },
+      {
+        "name": "runtime.cpython-313.pyc",
+        "bytes": 925
+      },
+      {
+        "name": "ablation.csv",
+        "bytes": 868
+      },
+      {
+        "name": "digit_model.py",
+        "bytes": 873
+      },
+      {
+        "name": "multi_order.py",
+        "bytes": 873
+      },
+      {
+        "name": "oof.parquet",
+        "bytes": 871
+      },
+      {
+        "name": "order_agreement.py",
+        "bytes": 885
+      },
+      {
+        "name": "order_anchor.py",
+        "bytes": 876
+      },
+      {
+        "name": "order_effect.py",
+        "bytes": 876
+      },
+      {
+        "name": "orthogonal_pair.py",
+        "bytes": 885
+      },
+      {
+        "name": "prediction_contract.json",
+        "bytes": 905
+      },
+      {
+        "name": "runtime.py",
+        "bytes": 861
+      },
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      },
+      {
+        "name": "test_predictions.parquet",
+        "bytes": 910
+      }
+    ],
+    "total_bytes": 17136
+  },
+  "realvisheshbhardawaj/s6e12-0-83914-rank-blend-explained": {
+    "files": [
+      {
+        "name": "reproduction_report.json",
+        "bytes": 905
+      },
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      }
+    ],
+    "total_bytes": 1781
+  },
+  "kalidenaiarys/s6e12-nina-part-4-rank-blend-0-83913": {
+    "files": [
+      {
+        "name": "nina_v5_reference.csv",
+        "bytes": 897
+      },
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      }
+    ],
+    "total_bytes": 1773
+  },
+  "nina2025/ps-s6e12-blend-3": {
+    "files": [
+      {
+        "name": "submission.csv",
+        "bytes": 833
+      }
+    ],
+    "total_bytes": 833
+  },
+  "omralinovtllama/s6e12-in-ranks-we-trust-lb-0-83913": {
+    "files": [
+      {
+        "name": "01_public.png",
+        "bytes": 872
+      },
+      {
+        "name": "02_transfer.png",
+        "bytes": 878
+      },
+      {
+        "name": "03_movement.png",
+        "bytes": 878
+      },
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      }
+    ],
+    "total_bytes": 3504
+  },
+  "superduperspacezebra/s6e12-curvature-same-pipeline-lb-0-83913": {
+    "files": [
+      {
+        "name": "submission.csv",
+        "bytes": 897
+      }
+    ],
+    "total_bytes": 897
+  },
+  "omralinovtllama/s6e12-ranking-curvature": {
+    "files": [
+      {
+        "name": "submission.csv",
+        "bytes": 854
+      }
+    ],
+    "total_bytes": 854
+  },
+  "yummyummy/road-to-28th-0-83911-s6e12-public-lab": {
+    "files": [
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      },
+      {
+        "name": "submission_part1.csv",
+        "bytes": 894
+      },
+      {
+        "name": "submission_stack.csv",
+        "bytes": 894
+      },
+      {
+        "name": "submission_stack_p4.csv",
+        "bytes": 903
+      }
+    ],
+    "total_bytes": 3567
+  },
+  "dennis6886/s6e12-attrition-oof-ensemble-lab": {
+    "files": [
+      {
+        "name": "000-campaign-proof.json",
+        "bytes": 902
+      },
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      }
+    ],
+    "total_bytes": 1778
+  },
+  "cosmorin/how-to-reach-0-83908-in-s6e12-ensemble-lab-x-neon": {
+    "files": [],
+    "total_bytes": 0
+  },
+  "sameershaikh27/employee-attrition-blend-anatomy": {
+    "files": [
+      {
+        "name": "rank-movement.csv",
+        "bytes": 883
+      },
+      {
+        "name": "scored-entry-history.csv",
+        "bytes": 904
+      },
+      {
+        "name": "submission.csv",
+        "bytes": 876
+      }
+    ],
+    "total_bytes": 2663
+  },
+  "superduperspacezebra/s6e12-giraffe-v4-1m-hybgen-lb-0-83907": {
+    "files": [
+      {
+        "name": "submission.csv",
+        "bytes": 897
+      }
+    ],
+    "total_bytes": 897
+  }
+}

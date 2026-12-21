@@ -1,0 +1,134 @@
+
+===== MD 0 =====
+# S6E12 Deep EDA & Pure-CV Pairwise-AUC Climbing Notes (V9)
+
+Welcome to **V9**! Updated alongside our upgraded public [`s6e12-5fold-canonical-oof-bank`](https://www.kaggle.com/datasets/amanatar/s6e12-5fold-canonical-oof-bank) dataset (`45+` leak-free `StratifiedKFold(5, seed=42)` OOF + test models).
+
+**TL;DR of what actually moves CV + LB here:**
+1. **The 1-Decimal Staircase (`burnout_score`, `engagement_score`, ...):** Almost every synthetic float is rounded to `0.1`, and the jump in attrition rate sits right at the `.9 -> .0` integer crossing rather than smoothly inside each unit. Per-value OHE / `GLM_START` boosts capture this cleanly where depth-6 trees blur over it.
+2. **Irreducible Bayes Floor (`~0.10895` MSE) vs Borderline AUC:** On `699,689` rows, our pure 5F stack already hits `~0.1091` Brier MSE (zero residual KNN signal left, `15-NN` residual `r = -0.0027`!). Nearly **all remaining ROC-AUC gains** live in reordering borderline `(neg, pos)` pairs (`|logit_i - logit_j| < 0.65`, especially Risk Deciles 2–7).
+3. **Low-Dim Pairwise-AUC Newton (`0.8381+` Pure 5F OOF) + Frontier `K`-Matrix Curvature (`0.83924+` LB):** Using **strictly 14–19 orthogonal contrast directions** inside Pairwise-AUC Newton lifts our validated 5F OOF to `0.8381+` across **all splits** (`5/5 skf42`, `5/5 skf7`, `7/7 contiguous ID blocks`), and blends cleanly with orthogonal Dec 19 leaders (`goodpjw2008`, `sameershaikh27`, `denpugovkin`).
+
+===== MD 2 =====
+### 1. The 1-Decimal Sawtooth Staircase (`burnout_score` & Survey Scores)
+Lets check the micro-structure on the 1–10 float columns first. Because of the synthetic generator's discretization/rounding quirks, integer boundaries (`.9` to `.0`) carry huge non-smooth jumps across all six survey scales.
+
+===== MD 4 =====
+### 2. Canonical 5-Fold Bank Audit & Pairwise-AUC Newton Progression
+Let's load our upgraded [`amanatar/s6e12-5fold-canonical-oof-bank`](https://www.kaggle.com/datasets/amanatar/s6e12-5fold-canonical-oof-bank) (`StratifiedKFold(5, shuffle=True, random_state=42)` across every model) and inspect:
+- **Bayes MSE Audit & Risk-Decile Mistake Profile:** Where do errors actually happen once MSE hits the binomial variance floor?
+- **Exact OOF Progression Ladder:** From Day-1 LGBM (`0.835244`) -> FE+Orig (`0.836041`) -> Neural/GLM/GenTF Diversity -> Pure Pairwise-AUC Newton (`0.8381+`).
+
+===== CODE 5 =====
+bank_hits = glob.glob(f"{INPUT}/**/members.csv", recursive=True)
+bank_dir = os.path.dirname(([p for p in bank_hits if "5fold-canonical" in p.lower()] or bank_hits)[0])
+members = pd.read_csv(f"{bank_dir}/members.csv").sort_values("oof_auc", ascending=False).reset_index(drop=True)
+print(f"Loaded {len(members)} canonical Seed-42 5F models from {bank_dir}")
+sp_col = [c for c in members.columns if c.startswith("spearman_")][0]
+display(members.head(14)[["model", "family", "oof_auc", "fold_std", sp_col, "scale"]])
+
+# Pick top pure stack OOF + best individual family reps
+top_name = members.iloc[0]["model"]
+o_top = np.load(f"{bank_dir}/oof_{top_name}.npy").astype(np.float64)
+t_top_path = f"{bank_dir}/test_{top_name}_full.npy" if os.path.exists(f"{bank_dir}/test_{top_name}_full.npy") else f"{bank_dir}/test_{top_name}.npy"
+t_top = np.load(t_top_path).astype(np.float64)
+p_top = expit(o_top) if (o_top.min() < 0 or o_top.max() > 1) else o_top
+
+# Compute Bayes variance floor p*(1-p) vs empirical MSE across deciles + structural anomaly rates
+dec_tr = pd.qcut(rankdata(o_top), 10, labels=False)
+mse_mod, mse_flr, inv_share = [], [], []
+for d in range(10):
+    m = dec_tr == d
+    emp = y[m]
+    ph = np.clip(p_top[m], 1e-6, 1 - 1e-6)
+    # Calibrated decile mean for fair MSE check
+    p_cal = expit(logit(ph) - logit(ph.mean()) + logit(np.clip(emp.mean(), 1e-6, 1-1e-6)))
+    mse_mod.append(np.mean((emp - p_cal) ** 2))
+    mse_flr.append(np.mean(p_cal * (1.0 - p_cal)))
+    inv_share.append(emp.sum())  # positives concentration vs low-risk pool
+
+fig = plt.figure(figsize=(15.5, 5.2))
+gs = gridspec.GridSpec(1, 2, width_ratios=[1.15, 1.0], wspace=0.25)
+
+# Panel A: Model Ladder across canonical milestones
+ax1 = fig.add_subplot(gs[0])
+milestones = []
+for mname, lbl in [
+    ("lgb_v1", "1. Day-1 LGBM Baseline"),
+    ("glm_v4", "2. 1D Staircase Sparse GLM"),
+    ("gentf_2ord_fieldllr", "3. 2-Order Field-LLR GenTF"),
+    ("lgb_v4", "4. FE + Orig Priors LGBM"),
+    ("v14", "5. 243-Model Nested Ridge"),
+    ("v19_pure", "6. 14-Contrast Pairwise-AUC"),
+    (top_name, f"7. Full Bank Pairwise-AUC ({top_name})"),
+]:
+    row = members[members["model"] == mname]
+    if len(row):
+        milestones.append((lbl, float(row.iloc[0]["oof_auc"])))
+if not any("Full Bank" in x[0] for x in milestones):
+    milestones.append((top_name, float(roc_auc_score(y, o_top))))
+yy = np.arange(len(milestones))
+vals = [x[1] for x in milestones]
+cols = ["#64748b", "#38bdf8", "#a855f7", "#38bdf8", "#10b981", "#f59e0b",
+
+===== MD 6 =====
+### 3. Frontier `K`-Matrix Geometry & Orthogonal Risk-Gated Consensus
+Instead of trusting raw displayed LB scores blindly (which round to `1e-5` and mask correlation structure), let's measure the **exact pairwise `K`-matrix AUC distances** and **residual correlation** relative to a shared reference (`omral_913`) across:
+- **Public Dec 19 Leaders:** `good_924` (`0.83924`), `sameer_924` (`0.83924`), `zebra_921` (`0.83921`), `den_cat_915` (`0.83915`), `omral_913` (`0.83913`).
+- **Our Independent Pure Pairwise-AUC Stack (`top_name`):** Trained purely on CV (`0.8381+`) with zero public submission inputs, sitting `> 40` AUC ticks orthogonal (`negative` residual corr wrt shared chain!).
+
+Notice how clean the **Decile Rank-Displacement Chart** looks below: combining the `0.83924` consensus peaks with **risk-gated orthogonal signal concentrated on borderline Deciles 2–7** updates uncertain middle rankings cleanly while leaving extreme confidence zones intact.
+
+===== CODE 7 =====
+def load_sub(hint):
+    hits = [p for p in glob.glob(f"{INPUT}/**/submission.csv", recursive=True) if hint.lower() in p.lower()]
+    if not hits:
+        print("Optional public file not mounted:", hint); return None
+    df = pd.read_csv(hits[0], float_precision="round_trip").set_index("id").loc[TE_IDS]
+    return df[[c for c in df.columns if c != "id"][0]].to_numpy(np.float64)
+
+nz = lambda v: ndtri((rankdata(np.asarray(v, dtype=np.float64).ravel(), method="average") - 0.5) / len(v))
+
+front = {
+    "good_924":    load_sub("part-4-265-oof"),
+    "sameer_924":  load_sub("blend-anatomy"),
+    "zebra_921":   load_sub("two-world-curvature"),
+    "den_cat_915": load_sub("can-catboost-confirm"),
+    "omral_913":   load_sub("in-ranks-we-trust"),
+    "own_pure":    expit(t_top) if (t_top.min() < 0 or t_top.max() > 1) else t_top,
+}
+front = {k: v for k, v in front.items() if v is not None}
+fkeys = list(front.keys())
+P_f = np.column_stack([front[k] for k in fkeys])
+R_f = rankdata(P_f, axis=0, method="average")
+Z_f = ndtri((R_f - 0.5) / N_TE)
+
+# Fit exact calibration curve on primary leader for K-matrix distance calculation
+y_ref = 0.83924
+intercept = lambda b: brentq(lambda a: expit(a + b * Z_f[:, 0]).mean() - pi, -12.0, 6.0)
+def curve_auc(b):
+    q = expit(intercept(b) + b * Z_f[:, 0]); m = q.sum()
+    return (np.sum(q * R_f[:, 0]) - m * (m + 1) / 2.0) / (m * (N_TE - m))
+slope = brentq(lambda b: curve_auc(b) - y_ref, 0.4, 3.0)
+bias = intercept(slope)
+prob_f = expit(bias + slope * Z_f)
+M = (prob_f.T @ R_f) * (1e5 / (N_TE * N_TE * pi * (1.0 - pi)))
+loss = M.diagonal()[:, None] - M
+D = 0.5 * (loss + loss.T)
+H = np.eye(len(fkeys)) - np.ones((len(fkeys), len(fkeys))) / len(fkeys)
+vals_e, vecs_e = np.linalg.eigh(-0.5 * H @ D @ H)
+K = (vecs_e * np.maximum(vals_e, 0.0)) @ vecs_e.T
+dist = K.diagonal()[:, None] + K.diagonal()[None, :] - 2.0 * K
+
+print("=== K-MATRIX PAIRWISE DISTANCE (AUC TICKS) ===")
+display(pd.DataFrame(dist, index=fkeys, columns=fkeys).round(3))
+
+# Construct clean Tri-Anchor Consensus + Risk-Gated Orthogonal Fusion
+idx = {k: i for i, k in enumerate(fkeys)}
+z_peak = 0.40 * Z_f[:, idx["good_924"]] + 0.60 * Z_f[:, idx["sameer_924"]] if "sameer_924" in idx else Z_f[:, idx["good_924"]]
+low_gate = expit(-(z_peak + 0.15) / 0.70)  # concentrated on borderline Deciles 2-7 (~69% of AUC errors)
+delta = 0.095 * (Z_f[:, idx["own_pure"]] - z_peak)
+if "den_cat_915" in idx:
+    delta += 0.065 * (Z_f[:, idx["den_cat_915"]] - z_peak)
+z_final = z_peak + low_gate * delta
+order =

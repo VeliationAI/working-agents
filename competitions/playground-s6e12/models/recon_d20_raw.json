@@ -1,0 +1,2701 @@
+{
+  "timestamp_utc": "2026-12-20T14:20:19.066264+00:00",
+  "kernels_scoreDescending": [
+    {
+      "ref": "mzishran/employee-attrition-residual-rank-fusion",
+      "slug": "employee-attrition-residual-rank-fusion",
+      "title": "Employee Attrition | Residual Rank Fusion",
+      "author": "Mirza Ishran",
+      "lastRunTime": "2026-12-20T13:48:56.593000",
+      "totalVotes": 26,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "malyshevdanil/s6e12-risk-conditional-attrition-ensemble",
+      "slug": "s6e12-risk-conditional-attrition-ensemble",
+      "title": "S6E12 | Risk-Conditional Attrition Ensemble",
+      "author": "Malyshev Danil",
+      "lastRunTime": "2026-12-20T13:52:01.437000",
+      "totalVotes": 47,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "kalidenaiarys/s6e12-oof-residual-fusion-0-83934",
+      "slug": "s6e12-oof-residual-fusion-0-83934",
+      "title": "S6E12 | OOF Residual Fusion | 0.83934",
+      "author": "Kaliden Aiarys",
+      "lastRunTime": "2026-12-20T11:38:35.180000",
+      "totalVotes": 24,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-two-world-curvature-fusion-lb-0-83934",
+      "slug": "s6e12-two-world-curvature-fusion-lb-0-83934",
+      "title": "S6E12 | Two-World Curvature Fusion | LB 0.83934",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-20T13:54:41.017000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "fhjzwh/road-to-15th-0-83934-s6e12-public-lab",
+      "slug": "road-to-15th-0-83934-s6e12-public-lab",
+      "title": "Road to 15th: 0.83934 S6E12 Public Lab",
+      "author": "naminorin",
+      "lastRunTime": "2026-12-20T12:50:38.497000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83932",
+      "slug": "s6e12-part-4-265-oof-gentf-bag-lb-0-83932",
+      "title": "S6E12 Part 4 | 265 OOF + GenTF Bag | LB 0.83932",
+      "author": "goodpjw2008",
+      "lastRunTime": "2026-12-20T08:35:21.880000",
+      "totalVotes": 107,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mikeyu2026/s6e12-breaking-0-83932-41-rankings",
+      "slug": "s6e12-breaking-0-83932-41-rankings",
+      "title": "S6E12 | Breaking 0.83932 | 41 Rankings",
+      "author": "Tianyu Yu",
+      "lastRunTime": "2026-12-20T08:14:24.643000",
+      "totalVotes": 10,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "fhjzwh/s6e12-part-4-265-oof-gentf-bag-lb-0-83926",
+      "slug": "s6e12-part-4-265-oof-gentf-bag-lb-0-83926",
+      "title": "S6E12 Part 4 | 265 OOF + GenTF Bag | LB 0.83926",
+      "author": "naminorin",
+      "lastRunTime": "2026-12-20T07:00:38.877000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "dennis6886/s6e12-attrition-oof-ensemble-lab",
+      "slug": "s6e12-attrition-oof-ensemble-lab",
+      "title": "S6E12 Attrition OOF Ensemble Lab",
+      "author": "\u5976\u9f99",
+      "lastRunTime": "2026-12-19T18:20:23.953000",
+      "totalVotes": 37,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "daoviet/s6e12-journey-to-top-20",
+      "slug": "s6e12-journey-to-top-20",
+      "title": "S6E12 | Journey to Top 20",
+      "author": "daoviet",
+      "lastRunTime": "2026-12-19T09:27:31.703000",
+      "totalVotes": 10,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-residual-rank-update",
+      "slug": "s6e12-residual-rank-update",
+      "title": "S6E12 Residual Rank Update",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-17T18:32:34.547000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "denpugovkin/attrition-when-does-a-negative-weight-help",
+      "slug": "attrition-when-does-a-negative-weight-help",
+      "title": "Attrition | When does a negative weight help?",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-12-19T19:59:57.230000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "denpugovkin/attrition-one-gentf-update-on-two-rankings",
+      "slug": "attrition-one-gentf-update-on-two-rankings",
+      "title": "Attrition | One GenTF update on two rankings",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-12-18T07:45:45.733000",
+      "totalVotes": 9,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "realvisheshbhardawaj/s6e12-0-83914-rank-blend-explained",
+      "slug": "s6e12-0-83914-rank-blend-explained",
+      "title": "S6E12 | 0.83914 | Rank Blend Explained",
+      "author": "RealVisheshBhardawaj",
+      "lastRunTime": "2026-12-18T07:03:29.527000",
+      "totalVotes": 6,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "nina2025/ps-s6e12-blend-3",
+      "slug": "ps-s6e12-blend-3",
+      "title": "PS-s6e12 | blend (3)",
+      "author": "F.A.Nina",
+      "lastRunTime": "2026-12-17T17:25:01.227000",
+      "totalVotes": 13,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-in-ranks-we-trust-lb-0-83913",
+      "slug": "s6e12-in-ranks-we-trust-lb-0-83913",
+      "title": "S6E12 | In Ranks We Trust | LB 0.83913 ",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-17T14:12:51.970000",
+      "totalVotes": 11,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-curvature-same-pipeline-lb-0-83913",
+      "slug": "s6e12-curvature-same-pipeline-lb-0-83913",
+      "title": "S6E12 Curvature + Same-Pipeline | LB 0.83913",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-18T03:33:23.417000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "dariushafshar/s6e12-pipeline-test-your-feature",
+      "slug": "s6e12-pipeline-test-your-feature",
+      "title": "S6E12 | Pipeline + Test Your Feature",
+      "author": "Dariush Afshar",
+      "lastRunTime": "2026-12-20T04:31:00.170000",
+      "totalVotes": 17,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-ranking-curvature",
+      "slug": "s6e12-ranking-curvature",
+      "title": "S6E12 Ranking Curvature",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-17T04:59:18.233000",
+      "totalVotes": 4,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "yummyummy/road-to-28th-0-83911-s6e12-public-lab",
+      "slug": "road-to-28th-0-83911-s6e12-public-lab",
+      "title": "Road to 28th: 0.83911 S6E12 Public Lab",
+      "author": "yummyummy",
+      "lastRunTime": "2026-12-17T16:28:18.017000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "zhurunda/s6e12-non-tree-diversity-oof-bank-0-83897",
+      "slug": "s6e12-non-tree-diversity-oof-bank-0-83897",
+      "title": "S6E12 | Non-Tree Diversity + OOF Bank | 0.83897",
+      "author": "ZhuRunda",
+      "lastRunTime": "2026-12-16T12:41:58.833000",
+      "totalVotes": 12,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "zhurunda/s6e12-272-oof-meta-stack-tabresnet-0-83892",
+      "slug": "s6e12-272-oof-meta-stack-tabresnet-0-83892",
+      "title": "S6E12 | 272-OOF Meta Stack + TabResNet | 0.83892+",
+      "author": "ZhuRunda",
+      "lastRunTime": "2026-12-16T12:42:01.067000",
+      "totalVotes": 13,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "jakiduy/s6e12-36-5-quit-on-overtime-5-model-stack",
+      "slug": "s6e12-36-5-quit-on-overtime-5-model-stack",
+      "title": "S6E12 | 36.5% Quit on Overtime: 5-Model Stack",
+      "author": "Jakiduy",
+      "lastRunTime": "2026-12-19T00:05:00.267000",
+      "totalVotes": 7,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "proamari/s6e12-who-carries-the-stack-lb-0-83907",
+      "slug": "s6e12-who-carries-the-stack-lb-0-83907",
+      "title": "S6E12 \u00b7 Who Carries the Stack? | LB 0.83907",
+      "author": "Marina Afanaseva",
+      "lastRunTime": "2026-12-16T23:47:29.473000",
+      "totalVotes": 18,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-giraffe-v4-1m-hybgen-lb-0-83907",
+      "slug": "s6e12-giraffe-v4-1m-hybgen-lb-0-83907",
+      "title": "S6E12 | GIRAFFE v4 (1M HybGen) | LB 0.83907",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-18T12:30:50.247000",
+      "totalVotes": 3,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-same-pipeline-contrasts-lb-0-83907",
+      "slug": "s6e12-same-pipeline-contrasts-lb-0-83907",
+      "title": "S6E12 Same-Pipeline Contrasts | LB 0.83907",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-17T03:49:51.600000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-independent-rank-moves",
+      "slug": "s6e12-independent-rank-moves",
+      "title": "S6E12 Independent Rank Moves",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-17T04:56:44.867000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "jinusun/s6e12-generative-tf-oof-stack-lb-0-83883",
+      "slug": "s6e12-generative-tf-oof-stack-lb-0-83883",
+      "title": "S6E12 | Generative TF + OOF Stack | LB 0.83883",
+      "author": "jindata",
+      "lastRunTime": "2026-12-20T14:01:51.663000",
+      "totalVotes": 33,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-giraffe-v3-0-83726-field-llr-halnet",
+      "slug": "s6e12-giraffe-v3-0-83726-field-llr-halnet",
+      "title": "S6E12 | GIRAFFE v3 (0.83726) + Field-LLR + HALNet",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-14T14:32:07.997000",
+      "totalVotes": 22,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-rank-weight-sensitivity",
+      "slug": "s6e12-rank-weight-sensitivity",
+      "title": "S6E12 Rank Weight Sensitivity",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-14T12:47:02.660000",
+      "totalVotes": 3,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-two-steps-in-rank",
+      "slug": "s6e12-two-steps-in-rank",
+      "title": "S6E12 | Two Steps in Rank",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-15T16:45:57.860000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "vedant26s/which-s6e12-oofs-are-10-fold-part-4-lb-0-83905",
+      "slug": "which-s6e12-oofs-are-10-fold-part-4-lb-0-83905",
+      "title": "Which S6E12 OOFs Are 10-Fold? | Part 4, LB 0.83905",
+      "author": "Vedant Singhal",
+      "lastRunTime": "2026-12-14T06:05:10.777000",
+      "totalVotes": 8,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "realvisheshbhardawaj/s6e12-adaptive-2-samet-gentf-0-83905",
+      "slug": "s6e12-adaptive-2-samet-gentf-0-83905",
+      "title": "S6E12 Adaptive + 2% Samet GenTF | 0.83905",
+      "author": "RealVisheshBhardawaj",
+      "lastRunTime": "2026-12-14T09:13:40.367000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "areebbb/s6e12-fixed-order-better-ranks-lb-0-83903",
+      "slug": "s6e12-fixed-order-better-ranks-lb-0-83903",
+      "title": "S6E12 | Fixed Order, Better Ranks | LB 0.83903",
+      "author": "Areeb Ali",
+      "lastRunTime": "2026-12-13T20:17:02.380000",
+      "totalVotes": 55,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "chenshiyo/s6e12-265-oof-gentf-83901-fork",
+      "slug": "s6e12-265-oof-gentf-83901-fork",
+      "title": "s6e12 265 oof gentf 83901 fork",
+      "author": "chenshiyo",
+      "lastRunTime": "2026-12-13T01:31:19.040000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-narwhal-public-rank-blend",
+      "slug": "s6e12-narwhal-public-rank-blend",
+      "title": "S6E12 NARWHAL Public Rank Blend",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-13T06:24:27.297000",
+      "totalVotes": 11,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-four-small-shifts-in-rank",
+      "slug": "s6e12-four-small-shifts-in-rank",
+      "title": "S6E12 | Four Small Shifts in Rank",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-14T12:51:34.677000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-410-model-superstack-0-8399",
+      "slug": "s6e12-410-model-superstack-0-8399",
+      "title": "S6E12 | 410-Model SuperStack (0.8399+)",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-11T10:53:16.747000",
+      "totalVotes": 12,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "qiuqiuh/s6e12-risk-conditional-logit-stacking",
+      "slug": "s6e12-risk-conditional-logit-stacking",
+      "title": "S6E12 Risk-Conditional Logit Stacking",
+      "author": "LZhiqi",
+      "lastRunTime": "2026-12-10T14:44:07.910000",
+      "totalVotes": 4,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "proamari/s6e12-audit-of-the-top-stack-lb-0-83899",
+      "slug": "s6e12-audit-of-the-top-stack-lb-0-83899",
+      "title": "S6E12 \u00b7 Audit of the Top Stack | LB 0.83899",
+      "author": "Marina Afanaseva",
+      "lastRunTime": "2026-12-10T17:11:52.627000",
+      "totalVotes": 8,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    }
+  ],
+  "kernels_scoreDescending_p2": [
+    {
+      "ref": "omralinovtllama/s6e12-two-steps-in-rank",
+      "slug": "s6e12-two-steps-in-rank",
+      "title": "S6E12 | Two Steps in Rank",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-15T16:45:57.860000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "vedant26s/which-s6e12-oofs-are-10-fold-part-4-lb-0-83905",
+      "slug": "which-s6e12-oofs-are-10-fold-part-4-lb-0-83905",
+      "title": "Which S6E12 OOFs Are 10-Fold? | Part 4, LB 0.83905",
+      "author": "Vedant Singhal",
+      "lastRunTime": "2026-12-14T06:05:10.777000",
+      "totalVotes": 8,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "realvisheshbhardawaj/s6e12-adaptive-2-samet-gentf-0-83905",
+      "slug": "s6e12-adaptive-2-samet-gentf-0-83905",
+      "title": "S6E12 Adaptive + 2% Samet GenTF | 0.83905",
+      "author": "RealVisheshBhardawaj",
+      "lastRunTime": "2026-12-14T09:13:40.367000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "areebbb/s6e12-fixed-order-better-ranks-lb-0-83903",
+      "slug": "s6e12-fixed-order-better-ranks-lb-0-83903",
+      "title": "S6E12 | Fixed Order, Better Ranks | LB 0.83903",
+      "author": "Areeb Ali",
+      "lastRunTime": "2026-12-13T20:17:02.380000",
+      "totalVotes": 55,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "chenshiyo/s6e12-265-oof-gentf-83901-fork",
+      "slug": "s6e12-265-oof-gentf-83901-fork",
+      "title": "s6e12 265 oof gentf 83901 fork",
+      "author": "chenshiyo",
+      "lastRunTime": "2026-12-13T01:31:19.040000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-narwhal-public-rank-blend",
+      "slug": "s6e12-narwhal-public-rank-blend",
+      "title": "S6E12 NARWHAL Public Rank Blend",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-13T06:24:27.297000",
+      "totalVotes": 11,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "omralinovtllama/s6e12-four-small-shifts-in-rank",
+      "slug": "s6e12-four-small-shifts-in-rank",
+      "title": "S6E12 | Four Small Shifts in Rank",
+      "author": "Omralinov Tamerlan",
+      "lastRunTime": "2026-12-14T12:51:34.677000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-410-model-superstack-0-8399",
+      "slug": "s6e12-410-model-superstack-0-8399",
+      "title": "S6E12 | 410-Model SuperStack (0.8399+)",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-11T10:53:16.747000",
+      "totalVotes": 12,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "qiuqiuh/s6e12-risk-conditional-logit-stacking",
+      "slug": "s6e12-risk-conditional-logit-stacking",
+      "title": "S6E12 Risk-Conditional Logit Stacking",
+      "author": "LZhiqi",
+      "lastRunTime": "2026-12-10T14:44:07.910000",
+      "totalVotes": 4,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "proamari/s6e12-audit-of-the-top-stack-lb-0-83899",
+      "slug": "s6e12-audit-of-the-top-stack-lb-0-83899",
+      "title": "S6E12 \u00b7 Audit of the Top Stack | LB 0.83899",
+      "author": "Marina Afanaseva",
+      "lastRunTime": "2026-12-10T17:11:52.627000",
+      "totalVotes": 8,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-k34-0-83898-clean-matched-rank-upgrade",
+      "slug": "s6e12-k34-0-83898-clean-matched-rank-upgrade",
+      "title": "S6E12 | k34 (0.83898) Clean Matched Rank Upgrade",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-09T04:55:15.200000",
+      "totalVotes": 12,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "avazaku/employee-attrition-fold-aligned-ensembles",
+      "slug": "employee-attrition-fold-aligned-ensembles",
+      "title": "Employee Attrition | Fold-Aligned Ensembles",
+      "author": "Sargis Khachatryan",
+      "lastRunTime": "2026-12-15T12:32:22.077000",
+      "totalVotes": 10,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "godofthunder2407/s6e12-gentf-lightgbm",
+      "slug": "s6e12-gentf-lightgbm",
+      "title": "S6E12- GenTF + LightGBM",
+      "author": "R L Yuwin",
+      "lastRunTime": "2026-12-10T10:46:21.023000",
+      "totalVotes": 3,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "jakiduy/s6e12-diverse-oof-fixed-rank-blend-top-30",
+      "slug": "s6e12-diverse-oof-fixed-rank-blend-top-30",
+      "title": "S6E12 | Diverse OOF + Fixed Rank Blend | Top-30",
+      "author": "Jakiduy",
+      "lastRunTime": "2026-12-09T13:59:35.737000",
+      "totalVotes": 4,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "denpugovkin/attrition-reuse-a-strong-public-ensemble",
+      "slug": "attrition-reuse-a-strong-public-ensemble",
+      "title": "Attrition | Reuse a Strong Public Ensemble",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-12-09T21:47:56.293000",
+      "totalVotes": 4,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "thirtysevenhhhh/s6e12-jinusun-v12-repro-083898",
+      "slug": "s6e12-jinusun-v12-repro-083898",
+      "title": "S6E12 Jinusun V12 Repro 083898",
+      "author": "thirtysevenhhhh",
+      "lastRunTime": "2026-12-10T06:30:23.947000",
+      "totalVotes": 5,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "denpugovkin/attrition-a-small-410-stack-correction",
+      "slug": "attrition-a-small-410-stack-correction",
+      "title": "Attrition | A Small 410-Stack Correction",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-12-10T07:21:11.927000",
+      "totalVotes": 5,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mobeenfatimah/s6e12-part-4-265-oof-gentf-lb-0-83898",
+      "slug": "s6e12-part-4-265-oof-gentf-lb-0-83898",
+      "title": "S6e12 part-4 | 265 | OOF | GenTF-LB-0.83898",
+      "author": "Mobeen Fatima",
+      "lastRunTime": "2026-12-10T09:39:08.653000",
+      "totalVotes": 6,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "denpugovkin/attrition-risk-gated-stack-deltas",
+      "slug": "attrition-risk-gated-stack-deltas",
+      "title": "Attrition | Risk-Gated Stack Deltas",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-12-11T21:19:54.210000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "kozykappa/s6e12-v34-rank-blend-oof-audit-lb-0-83897",
+      "slug": "s6e12-v34-rank-blend-oof-audit-lb-0-83897",
+      "title": "S6E12 | V34 Rank Blend + OOF Audit | LB 0.83897 ",
+      "author": "Kydyrbek Kozykorpesh",
+      "lastRunTime": "2026-12-07T04:09:51.643000",
+      "totalVotes": 16,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "masumhuq/s6e12-v34-fork-1207",
+      "slug": "s6e12-v34-fork-1207",
+      "title": "S6e12 V34 Fork 1207",
+      "author": "Masum Huq",
+      "lastRunTime": "2026-12-08T19:45:12.267000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "denpugovkin/attrition-refresh-the-public-stack-signal",
+      "slug": "attrition-refresh-the-public-stack-signal",
+      "title": "Attrition | Refresh the Public Stack Signal",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-12-09T21:59:16.143000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "denpugovkin/attrition-audit-new-gru-and-lstm-signals",
+      "slug": "attrition-audit-new-gru-and-lstm-signals",
+      "title": "Attrition | Audit New GRU and LSTM Signals",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-12-10T07:53:04.750000",
+      "totalVotes": 5,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "davutkursun/s6e12-ensembling-shoot-out-8-methods-nested-cv",
+      "slug": "s6e12-ensembling-shoot-out-8-methods-nested-cv",
+      "title": "S6E12 | Ensembling Shoot-Out: 8 Methods, Nested CV",
+      "author": "DavutKursun",
+      "lastRunTime": "2026-12-08T10:46:01.147000",
+      "totalVotes": 10,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "najiama/high-scoring-oof-test-preds-zero-blind-blend",
+      "slug": "high-scoring-oof-test-preds-zero-blind-blend",
+      "title": "High-Scoring OOF & Test Preds: Zero Blind Blend \ud83d\ude80",
+      "author": "Naji",
+      "lastRunTime": "2026-12-06T20:46:38.160000",
+      "totalVotes": 21,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "monya1/s6e12-mega-community-stack-part-3-blend",
+      "slug": "s6e12-mega-community-stack-part-3-blend",
+      "title": "S6E12 | Mega Community Stack + Part 3 Blend",
+      "author": "Alen Sheriyazdanov",
+      "lastRunTime": "2026-12-05T21:10:06.327000",
+      "totalVotes": 13,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "lucifer19/s6e12-the-generator-sharpened-every-driver",
+      "slug": "s6e12-the-generator-sharpened-every-driver",
+      "title": "\ud83d\udc08\u200d\u2b1b S6E12 | The Generator Sharpened Every Driver",
+      "author": "Krizs\u00f3 Gergely",
+      "lastRunTime": "2026-12-20T09:42:14.827000",
+      "totalVotes": 24,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "queyrusi/s6e12-community-stack-lb-0-83890",
+      "slug": "s6e12-community-stack-lb-0-83890",
+      "title": "S6E12 Community Stack | LB=0.83890",
+      "author": "queyrusi",
+      "lastRunTime": "2026-12-05T17:57:44.090000",
+      "totalVotes": 5,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "irfanahmad1/s6e12-attrition-communityblend-pack",
+      "slug": "s6e12-attrition-communityblend-pack",
+      "title": "S6E12_Attrition_CommunityBlend_Pack",
+      "author": "Irfan Ahmad",
+      "lastRunTime": "2026-12-09T01:10:19.813000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "najiama/leak-free-logit-space-auc-ensembling-s6e12",
+      "slug": "leak-free-logit-space-auc-ensembling-s6e12",
+      "title": "Leak-Free Logit-Space AUC Ensembling_S6E12",
+      "author": "Naji",
+      "lastRunTime": "2026-12-14T03:23:37.123000",
+      "totalVotes": 4,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    }
+  ],
+  "kernels_dateRun": [
+    {
+      "ref": "cosmorin/how-to-hit-0-83926-engine-public-exact-lab-x-fable",
+      "slug": "how-to-hit-0-83926-engine-public-exact-lab-x-fable",
+      "title": "How to Hit 0.83926 Engine Public Exact Lab x Fable",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T14:02:04.933000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "jinusun/s6e12-generative-tf-oof-stack-lb-0-83883",
+      "slug": "s6e12-generative-tf-oof-stack-lb-0-83883",
+      "title": "S6E12 | Generative TF + OOF Stack | LB 0.83883",
+      "author": "jindata",
+      "lastRunTime": "2026-12-20T14:01:51.663000",
+      "totalVotes": 33,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-mirror-public-exact-lab-x-glm-5-4",
+      "slug": "0-83926-mirror-public-exact-lab-x-glm-5-4",
+      "title": "0.83926 Mirror Public Exact Lab x GLM 5.4",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T14:01:36.170000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/how-to-hit-0-83926-route-public-exact-lab-x-carbon",
+      "slug": "how-to-hit-0-83926-route-public-exact-lab-x-carbon",
+      "title": "How to Hit 0.83926 Route Public Exact Lab x Carbon",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T14:01:05.897000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/how-to-copy-0-83926-notes-public-exact-list-x-neon",
+      "slug": "how-to-copy-0-83926-notes-public-exact-list-x-neon",
+      "title": "How to Copy 0.83926 Notes Public Exact List x Neon",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T14:00:36.397000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-method-public-exact-lab-x-neon",
+      "slug": "0-83926-method-public-exact-lab-x-neon",
+      "title": "0.83926 Method Public Exact Lab x Neon",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T14:00:04.257000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/how-to-hit-0-83926-atlas-public-exact-lab-x-astra",
+      "slug": "how-to-hit-0-83926-atlas-public-exact-lab-x-astra",
+      "title": "How to Hit 0.83926 Atlas Public Exact Lab x Astra",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:59:31.400000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-guide-public-exact-lab-x-fable",
+      "slug": "0-83926-guide-public-exact-lab-x-fable",
+      "title": "0.83926 Guide Public Exact Lab x Fable",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:58:55.757000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/how-to-hit-0-83926-flow-public-exact-lab-x-glm-5-4",
+      "slug": "how-to-hit-0-83926-flow-public-exact-lab-x-glm-5-4",
+      "title": "How to Hit 0.83926 Flow Public Exact Lab x GLM 5.4",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:58:18.553000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-peak-public-exact-lab-x-carbon",
+      "slug": "0-83926-peak-public-exact-lab-x-carbon",
+      "title": "0.83926 Peak Public Exact Lab x Carbon",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:57:48.220000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/how-to-hit-0-83926-core-public-exact-lab-x-neon",
+      "slug": "how-to-hit-0-83926-core-public-exact-lab-x-neon",
+      "title": "How to Hit 0.83926 Core Public Exact Lab x Neon",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:57:22.257000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-fast-public-exact-lab-x-astra",
+      "slug": "0-83926-fast-public-exact-lab-x-astra",
+      "title": "0.83926 Fast Public Exact Lab x Astra",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:56:57.977000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-vector-public-exact-lab-x-glm-5-4",
+      "slug": "0-83926-vector-public-exact-lab-x-glm-5-4",
+      "title": "0.83926 Vector Public Exact Lab x GLM 5.4",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:56:30.927000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-orbit-public-exact-lab-x-neon",
+      "slug": "0-83926-orbit-public-exact-lab-x-neon",
+      "title": "0.83926 Orbit Public Exact Lab x Neon",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:56:03.287000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/how-to-hit-0-83926-matrix-public-exact-lab-x-astra",
+      "slug": "how-to-hit-0-83926-matrix-public-exact-lab-x-astra",
+      "title": "How to Hit 0.83926 Matrix Public Exact Lab x Astra",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:55:33.317000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-two-world-curvature-fusion-lb-0-83934",
+      "slug": "s6e12-two-world-curvature-fusion-lb-0-83934",
+      "title": "S6E12 | Two-World Curvature Fusion | LB 0.83934",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-20T13:54:41.017000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "liamob96/s6e12-logistic-regression",
+      "slug": "s6e12-logistic-regression",
+      "title": "S6E12 | Logistic Regression",
+      "author": "Liam O\u2019Brien",
+      "lastRunTime": "2026-12-20T13:52:41.037000",
+      "totalVotes": 11,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-engine-public-exact-lab-x-fable",
+      "slug": "0-83926-engine-public-exact-lab-x-fable",
+      "title": "0.83926 Engine Public Exact Lab x Fable",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:52:04.690000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "malyshevdanil/s6e12-risk-conditional-attrition-ensemble",
+      "slug": "s6e12-risk-conditional-attrition-ensemble",
+      "title": "S6E12 | Risk-Conditional Attrition Ensemble",
+      "author": "Malyshev Danil",
+      "lastRunTime": "2026-12-20T13:52:01.437000",
+      "totalVotes": 47,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-754-lightning-public-verified-list-x-carbon",
+      "slug": "0-754-lightning-public-verified-list-x-carbon",
+      "title": "0.754 Lightning Public Verified List x Carbon",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T13:51:32.907000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mzishran/employee-attrition-residual-rank-fusion",
+      "slug": "employee-attrition-residual-rank-fusion",
+      "title": "Employee Attrition | Residual Rank Fusion",
+      "author": "Mirza Ishran",
+      "lastRunTime": "2026-12-20T13:48:56.593000",
+      "totalVotes": 26,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "payelu/s6e12-attrition-eda-validation-and-blend",
+      "slug": "s6e12-attrition-eda-validation-and-blend",
+      "title": "S6E12 Attrition - EDA, Validation and Blend",
+      "author": "payelu",
+      "lastRunTime": "2026-12-20T13:36:51.807000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "fhjzwh/road-to-15th-0-83934-s6e12-public-lab",
+      "slug": "road-to-15th-0-83934-s6e12-public-lab",
+      "title": "Road to 15th: 0.83934 S6E12 Public Lab",
+      "author": "naminorin",
+      "lastRunTime": "2026-12-20T12:50:38.497000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "katsudonchan/road-to-15th-0-83934-s6e12-public-lab",
+      "slug": "road-to-15th-0-83934-s6e12-public-lab",
+      "title": "Road to 15th: 0.83934 S6E12 Public Lab",
+      "author": "udon",
+      "lastRunTime": "2026-12-20T11:49:21.893000",
+      "totalVotes": 16,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "kalidenaiarys/s6e12-oof-residual-fusion-0-83934",
+      "slug": "s6e12-oof-residual-fusion-0-83934",
+      "title": "S6E12 | OOF Residual Fusion | 0.83934",
+      "author": "Kaliden Aiarys",
+      "lastRunTime": "2026-12-20T11:38:35.180000",
+      "totalVotes": 24,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "sameershaikh27/employee-attrition-blend-anatomy",
+      "slug": "employee-attrition-blend-anatomy",
+      "title": "Employee Attrition Blend Anatomy",
+      "author": "Sameer Shaikh",
+      "lastRunTime": "2026-12-20T11:26:07.903000",
+      "totalVotes": 7,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "sameershaikh27/employee-attrition-where-blending-helps",
+      "slug": "employee-attrition-where-blending-helps",
+      "title": "Employee Attrition: Where Blending Helps",
+      "author": "Sameer Shaikh",
+      "lastRunTime": "2026-12-20T11:15:43.037000",
+      "totalVotes": 13,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "sarveshchhetri/lightgbm-feature-engineering",
+      "slug": "lightgbm-feature-engineering",
+      "title": "LightGBM + Feature Engineering",
+      "author": "Sarvesh Chhetri",
+      "lastRunTime": "2026-12-20T10:31:22.257000",
+      "totalVotes": 6,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "next2060/s6e12-adding-public-oofs-which-gains-are-real",
+      "slug": "s6e12-adding-public-oofs-which-gains-are-real",
+      "title": "S6E12 | Adding Public OOFs: Which Gains Are Real?",
+      "author": "Takehiro Yasuda",
+      "lastRunTime": "2026-12-20T09:59:28.237000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "lucifer19/s6e12-the-generator-sharpened-every-driver",
+      "slug": "s6e12-the-generator-sharpened-every-driver",
+      "title": "\ud83d\udc08\u200d\u2b1b S6E12 | The Generator Sharpened Every Driver",
+      "author": "Krizs\u00f3 Gergely",
+      "lastRunTime": "2026-12-20T09:42:14.827000",
+      "totalVotes": 24,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83932",
+      "slug": "s6e12-part-4-265-oof-gentf-bag-lb-0-83932",
+      "title": "S6E12 Part 4 | 265 OOF + GenTF Bag | LB 0.83932",
+      "author": "goodpjw2008",
+      "lastRunTime": "2026-12-20T08:35:21.880000",
+      "totalVotes": 107,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mikeyu2026/s6e12-breaking-0-83932-41-rankings",
+      "slug": "s6e12-breaking-0-83932-41-rankings",
+      "title": "S6E12 | Breaking 0.83932 | 41 Rankings",
+      "author": "Tianyu Yu",
+      "lastRunTime": "2026-12-20T08:14:24.643000",
+      "totalVotes": 10,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "asifur000/s6e12-notebook-5",
+      "slug": "s6e12-notebook-5",
+      "title": "S6E12 notebook 5",
+      "author": "Asifur Rahman",
+      "lastRunTime": "2026-12-20T08:04:48.100000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "fhjzwh/s6e12-part-4-265-oof-gentf-bag-lb-0-83926",
+      "slug": "s6e12-part-4-265-oof-gentf-bag-lb-0-83926",
+      "title": "S6E12 Part 4 | 265 OOF + GenTF Bag | LB 0.83926",
+      "author": "naminorin",
+      "lastRunTime": "2026-12-20T07:00:38.877000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "cosmorin/0-83926-s6e12-public-exact-lab-x-fable",
+      "slug": "0-83926-s6e12-public-exact-lab-x-fable",
+      "title": "0.83926 S6E12: Public Exact Lab x Fable",
+      "author": "cosmorin",
+      "lastRunTime": "2026-12-20T06:37:39.807000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    }
+  ],
+  "kernels_dateCreated": [
+    {
+      "ref": "payelu/s6e12-attrition-eda-validation-and-blend",
+      "slug": "s6e12-attrition-eda-validation-and-blend",
+      "title": "S6E12 Attrition - EDA, Validation and Blend",
+      "author": "payelu",
+      "lastRunTime": "2026-12-20T13:36:51.807000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "fhjzwh/road-to-15th-0-83934-s6e12-public-lab",
+      "slug": "road-to-15th-0-83934-s6e12-public-lab",
+      "title": "Road to 15th: 0.83934 S6E12 Public Lab",
+      "author": "naminorin",
+      "lastRunTime": "2026-12-20T12:50:38.497000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "next2060/s6e12-adding-public-oofs-which-gains-are-real",
+      "slug": "s6e12-adding-public-oofs-which-gains-are-real",
+      "title": "S6E12 | Adding Public OOFs: Which Gains Are Real?",
+      "author": "Takehiro Yasuda",
+      "lastRunTime": "2026-12-20T09:59:28.237000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "fhjzwh/s6e12-part-4-265-oof-gentf-bag-lb-0-83926",
+      "slug": "s6e12-part-4-265-oof-gentf-bag-lb-0-83926",
+      "title": "S6E12 Part 4 | 265 OOF + GenTF Bag | LB 0.83926",
+      "author": "naminorin",
+      "lastRunTime": "2026-12-20T07:00:38.877000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "asifur000/s6e12-notebook-5",
+      "slug": "s6e12-notebook-5",
+      "title": "S6E12 notebook 5",
+      "author": "Asifur Rahman",
+      "lastRunTime": "2026-12-20T08:04:48.100000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "akhilchintu987/s6e12-part4-gentf-bag-083925",
+      "slug": "s6e12-part4-gentf-bag-083925",
+      "title": "s6e12-part4-gentf-bag-083925",
+      "author": "Akhil Vydyula",
+      "lastRunTime": "2026-12-20T02:44:52.617000",
+      "totalVotes": 3,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "christoforum/e2e-4-models-eda-fe-tuning-blend-stack",
+      "slug": "e2e-4-models-eda-fe-tuning-blend-stack",
+      "title": "E2E | 4 models | EDA | FE | Tuning | Blend & Stack",
+      "author": "christoforum",
+      "lastRunTime": "2026-12-19T19:58:31.293000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "foodwood/s6e12-verified-reproduction-ledger-0-83908",
+      "slug": "s6e12-verified-reproduction-ledger-0-83908",
+      "title": "S6E12 Verified Reproduction Ledger 0.83908",
+      "author": "foodwood",
+      "lastRunTime": "2026-12-19T16:44:55.843000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "maximtepin/notebook2a03a8ec82",
+      "slug": "notebook2a03a8ec82",
+      "title": "notebook2a03a8ec82",
+      "author": "Maxim Tepin",
+      "lastRunTime": "2026-12-19T13:36:50.347000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "pushkarkhandelwal17/attrition-solution-explained",
+      "slug": "attrition-solution-explained",
+      "title": "attrition_solution_explained",
+      "author": "Pushkar Khandelwal",
+      "lastRunTime": "2026-12-19T14:12:58.350000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "skull237/task-2",
+      "slug": "task-2",
+      "title": "task 2",
+      "author": "skull 237",
+      "lastRunTime": "2026-12-19T13:45:03.937000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-two-world-curvature-fusion-lb-0-83934",
+      "slug": "s6e12-two-world-curvature-fusion-lb-0-83934",
+      "title": "S6E12 | Two-World Curvature Fusion | LB 0.83934",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-20T13:54:41.017000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "egr1k123/5-fold-oof-blend",
+      "slug": "5-fold-oof-blend",
+      "title": "5-Fold OOF BLEND",
+      "author": "egr1k",
+      "lastRunTime": "2026-12-18T22:52:32.890000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "sevginuroksuz/notebooke37ca1299c",
+      "slug": "notebooke37ca1299c",
+      "title": "notebooke37ca1299c",
+      "author": "sevginuroksuz",
+      "lastRunTime": "2026-12-18T22:02:18.950000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "sevginuroksuz/01-data-understanding",
+      "slug": "01-data-understanding",
+      "title": "01_data_understanding",
+      "author": "sevginuroksuz",
+      "lastRunTime": "2026-12-18T21:31:57.833000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mohsenghahremani/kaggle-employee-attrition",
+      "slug": "kaggle-employee-attrition",
+      "title": "kaggle_employee_attrition",
+      "author": "Mason Ghahremani",
+      "lastRunTime": "2026-12-19T18:05:00.760000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "ahmedali233/notebooke20f563892",
+      "slug": "notebooke20f563892",
+      "title": "notebooke20f563892",
+      "author": "Ahmed Ali233",
+      "lastRunTime": "2026-12-18T20:10:39.960000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mikeyu2026/s6e12-breaking-0-83932-41-rankings",
+      "slug": "s6e12-breaking-0-83932-41-rankings",
+      "title": "S6E12 | Breaking 0.83932 | 41 Rankings",
+      "author": "Tianyu Yu",
+      "lastRunTime": "2026-12-20T08:14:24.643000",
+      "totalVotes": 10,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "denpugovkin/attrition-when-does-a-negative-weight-help",
+      "slug": "attrition-when-does-a-negative-weight-help",
+      "title": "Attrition | When does a negative weight help?",
+      "author": "Den Pugovkin",
+      "lastRunTime": "2026-12-19T19:59:57.230000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mikeyu2026/s6e12-393-models-source-bagging-lb-0-83878",
+      "slug": "s6e12-393-models-source-bagging-lb-0-83878",
+      "title": "S6E12 | 393 Models + Source Bagging | LB 0.83878",
+      "author": "Tianyu Yu",
+      "lastRunTime": "2026-12-18T14:31:31.567000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "deeeja/s6e12-entity-embeddings-residual-dense-mlp",
+      "slug": "s6e12-entity-embeddings-residual-dense-mlp",
+      "title": "S6E12 Entity Embeddings + Residual/Dense MLP",
+      "author": "Khadija Ismail",
+      "lastRunTime": "2026-12-18T14:06:17.043000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "irinaromanovna/do-interactions-help-catboost-predict-attrition",
+      "slug": "do-interactions-help-catboost-predict-attrition",
+      "title": "Do interactions help CatBoost predict attrition",
+      "author": "Irina Romanovna",
+      "lastRunTime": "2026-12-18T10:26:08.093000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "realvisheshbhardawaj/s6e12-0-83914-rank-blend-explained",
+      "slug": "s6e12-0-83914-rank-blend-explained",
+      "title": "S6E12 | 0.83914 | Rank Blend Explained",
+      "author": "RealVisheshBhardawaj",
+      "lastRunTime": "2026-12-18T07:03:29.527000",
+      "totalVotes": 6,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-curvature-same-pipeline-lb-0-83913",
+      "slug": "s6e12-curvature-same-pipeline-lb-0-83913",
+      "title": "S6E12 Curvature + Same-Pipeline | LB 0.83913",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-18T03:33:23.417000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "ajuarez93/ps-s6e12-target-encoding-glm-start-lightgbm-xg",
+      "slug": "ps-s6e12-target-encoding-glm-start-lightgbm-xg",
+      "title": "PS S6E12 target encoding + GLM-start LightGBM + XG",
+      "author": "Jos\u00e9 Alfonso Guerrero Ju\u00e1rez",
+      "lastRunTime": "2026-12-18T03:25:43.140000",
+      "totalVotes": 0,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "simarbirsinghsandhu/s6e12-realmlp-on-target-encoded-inputs",
+      "slug": "s6e12-realmlp-on-target-encoded-inputs",
+      "title": "S6E12: RealMLP on Target-Encoded Inputs",
+      "author": "Simarbir Singh Sandhu",
+      "lastRunTime": "2026-12-18T08:09:44.073000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "simarbirsinghsandhu/s6e12-lightgbm-extra-trees-glm-start",
+      "slug": "s6e12-lightgbm-extra-trees-glm-start",
+      "title": "S6E12: LightGBM, Extra Trees + GLM Start",
+      "author": "Simarbir Singh Sandhu",
+      "lastRunTime": "2026-12-18T07:01:21.397000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "rdaccel/s6e12-0-83908-reproduction-cosmorin",
+      "slug": "s6e12-0-83908-reproduction-cosmorin",
+      "title": "S6E12 0.83908 reproduction (cosmorin)",
+      "author": "RD_Accel",
+      "lastRunTime": "2026-12-17T23:12:20.647000",
+      "totalVotes": 2,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "gauravduttaiiitb/org-s6e12-flaml-ap-xgboost",
+      "slug": "org-s6e12-flaml-ap-xgboost",
+      "title": "Org+S6E12 : FLAML : ap : xgboost",
+      "author": "Gaurav Dutta",
+      "lastRunTime": "2026-12-17T19:14:32.507000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "salihberkeeraslan/employee-attrition",
+      "slug": "employee-attrition",
+      "title": "Employee Attrition",
+      "author": "Salih Berke Eraslan",
+      "lastRunTime": "2026-12-17T19:22:48.147000",
+      "totalVotes": 1,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    }
+  ],
+  "kernels_voteCount": [
+    {
+      "ref": "goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83932",
+      "slug": "s6e12-part-4-265-oof-gentf-bag-lb-0-83932",
+      "title": "S6E12 Part 4 | 265 OOF + GenTF Bag | LB 0.83932",
+      "author": "goodpjw2008",
+      "lastRunTime": "2026-12-20T08:35:21.880000",
+      "totalVotes": 107,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "evgendvorkin/s6e12-eda-synthetic-data-5m-oof-0-837310",
+      "slug": "s6e12-eda-synthetic-data-5m-oof-0-837310",
+      "title": "S6E12 | EDA & Synthetic Data | 5M OOF 0.837310",
+      "author": "\u0414\u0432\u043e\u0440\u043a\u0438\u043d \u0415\u0432\u0433\u0435\u043d\u0438\u0439 \u0412\u043b\u0430\u0434\u0438\u043c\u0438\u0440\u043e\u0432\u0438\u0447",
+      "lastRunTime": "2026-12-17T21:56:43.863000",
+      "totalVotes": 69,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "asteriospanoras/s6e12-eda-oof-bank-best-public-score-explained",
+      "slug": "s6e12-eda-oof-bank-best-public-score-explained",
+      "title": "S6E12 | EDA, OOF Bank, Best Public Score Explained",
+      "author": "Asterios Panoras",
+      "lastRunTime": "2026-12-04T12:33:06.133000",
+      "totalVotes": 63,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "georgymamarin/s6e12-lowest-solo-auc-largest-loss-when-dropped",
+      "slug": "s6e12-lowest-solo-auc-largest-loss-when-dropped",
+      "title": "S6E12 | Lowest solo AUC, largest loss when dropped",
+      "author": "Georgy Mamarin",
+      "lastRunTime": "2026-12-18T12:38:06.987000",
+      "totalVotes": 57,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "areebbb/s6e12-fixed-order-better-ranks-lb-0-83903",
+      "slug": "s6e12-fixed-order-better-ranks-lb-0-83903",
+      "title": "S6E12 | Fixed Order, Better Ranks | LB 0.83903",
+      "author": "Areeb Ali",
+      "lastRunTime": "2026-12-13T20:17:02.380000",
+      "totalVotes": 55,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "malyshevdanil/s6e12-risk-conditional-attrition-ensemble",
+      "slug": "s6e12-risk-conditional-attrition-ensemble",
+      "title": "S6E12 | Risk-Conditional Attrition Ensemble",
+      "author": "Malyshev Danil",
+      "lastRunTime": "2026-12-20T13:52:01.437000",
+      "totalVotes": 47,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "saqibishtiaq699/ensemble-xgboost-halnet-and-feature-engineering",
+      "slug": "ensemble-xgboost-halnet-and-feature-engineering",
+      "title": "Ensemble XGBoost+HALNet and Feature Engineering",
+      "author": "Saqib Ishtiaq",
+      "lastRunTime": "2026-12-14T12:01:39.560000",
+      "totalVotes": 46,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mpwolke/attrition-is-not-an-hr-issue",
+      "slug": "attrition-is-not-an-hr-issue",
+      "title": "Attrition is Not an HR Issue",
+      "author": "Mar\u00edlia Prata",
+      "lastRunTime": "2026-12-01T03:24:17.243000",
+      "totalVotes": 41,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "dennis6886/s6e12-attrition-oof-ensemble-lab",
+      "slug": "s6e12-attrition-oof-ensemble-lab",
+      "title": "S6E12 Attrition OOF Ensemble Lab",
+      "author": "\u5976\u9f99",
+      "lastRunTime": "2026-12-19T18:20:23.953000",
+      "totalVotes": 37,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "yekenot/ps-s6-e12-realmlp-pytabkit",
+      "slug": "ps-s6-e12-realmlp-pytabkit",
+      "title": "PS|S6|E12: RealMLP \u00b7 PyTabKit",
+      "author": "Vladimir Demidov",
+      "lastRunTime": "2026-12-16T00:20:59.363000",
+      "totalVotes": 36,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "leoprovorov/s6e12-the-0-00001-race-measured-lb-0-83907",
+      "slug": "s6e12-the-0-00001-race-measured-lb-0-83907",
+      "title": "S6E12 | The 0.00001 Race, Measured | LB 0.83907",
+      "author": "AlekseiProvorov",
+      "lastRunTime": "2026-12-16T23:47:25.060000",
+      "totalVotes": 34,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "jinusun/s6e12-generative-tf-oof-stack-lb-0-83883",
+      "slug": "s6e12-generative-tf-oof-stack-lb-0-83883",
+      "title": "S6E12 | Generative TF + OOF Stack | LB 0.83883",
+      "author": "jindata",
+      "lastRunTime": "2026-12-20T14:01:51.663000",
+      "totalVotes": 33,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "mzishran/employee-attrition-residual-rank-fusion",
+      "slug": "employee-attrition-residual-rank-fusion",
+      "title": "Employee Attrition | Residual Rank Fusion",
+      "author": "Mirza Ishran",
+      "lastRunTime": "2026-12-20T13:48:56.593000",
+      "totalVotes": 26,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "avikdas567/logit-space-gbdt-transformer-attrition-modeling",
+      "slug": "logit-space-gbdt-transformer-attrition-modeling",
+      "title": "Logit-Space GBDT & Transformer Attrition Modeling",
+      "author": "Avik Das",
+      "lastRunTime": "2026-12-01T06:52:41.260000",
+      "totalVotes": 25,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "kalidenaiarys/s6e12-oof-residual-fusion-0-83934",
+      "slug": "s6e12-oof-residual-fusion-0-83934",
+      "title": "S6E12 | OOF Residual Fusion | 0.83934",
+      "author": "Kaliden Aiarys",
+      "lastRunTime": "2026-12-20T11:38:35.180000",
+      "totalVotes": 24,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "lucifer19/s6e12-the-generator-sharpened-every-driver",
+      "slug": "s6e12-the-generator-sharpened-every-driver",
+      "title": "\ud83d\udc08\u200d\u2b1b S6E12 | The Generator Sharpened Every Driver",
+      "author": "Krizs\u00f3 Gergely",
+      "lastRunTime": "2026-12-20T09:42:14.827000",
+      "totalVotes": 24,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "megayak/s6e12-per-value-te-glm-boosted-shallow-trees",
+      "slug": "s6e12-per-value-te-glm-boosted-shallow-trees",
+      "title": "S6E12 | Per-Value TE + GLM-Boosted Shallow Trees",
+      "author": "\uc778\uacf5\uc800\ub2a5\uc5f0\uad6c\uc18c( Artificial Idiocy Lab )",
+      "lastRunTime": "2026-12-05T02:34:51.867000",
+      "totalVotes": 23,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "chovyxu/two-view-graphsage-for-employee-attrition",
+      "slug": "two-view-graphsage-for-employee-attrition",
+      "title": "Two-View GraphSAGE for Employee Attrition",
+      "author": "Shovy",
+      "lastRunTime": "2026-12-01T01:19:11.740000",
+      "totalVotes": 23,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-giraffe-v3-0-83726-field-llr-halnet",
+      "slug": "s6e12-giraffe-v3-0-83726-field-llr-halnet",
+      "title": "S6E12 | GIRAFFE v3 (0.83726) + Field-LLR + HALNet",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-14T14:32:07.997000",
+      "totalVotes": 22,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "najiama/high-scoring-oof-test-preds-zero-blind-blend",
+      "slug": "high-scoring-oof-test-preds-zero-blind-blend",
+      "title": "High-Scoring OOF & Test Preds: Zero Blind Blend \ud83d\ude80",
+      "author": "Naji",
+      "lastRunTime": "2026-12-06T20:46:38.160000",
+      "totalVotes": 21,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-attrition-224-model-mega-stack-0-83885",
+      "slug": "s6e12-attrition-224-model-mega-stack-0-83885",
+      "title": "S6E12 | Attrition: 224-Model Mega Stack [0.83885]",
+      "author": "Sofiya Maslennikova",
+      "lastRunTime": "2026-12-03T08:25:56.830000",
+      "totalVotes": 20,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "najiama/pure-lightgbm-cv-0-83660-lb-0-83813",
+      "slug": "pure-lightgbm-cv-0-83660-lb-0-83813",
+      "title": "Pure LightGBM CV 0.83660 LB 0.83813",
+      "author": "Naji",
+      "lastRunTime": "2026-12-16T16:29:45.923000",
+      "totalVotes": 19,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "oguzuzan/why-do-employees-leave-eda-lightgbm-s6e12",
+      "slug": "why-do-employees-leave-eda-lightgbm-s6e12",
+      "title": "Why Do Employees Leave? EDA + LightGBM [S6E12]",
+      "author": "Oguz Enver Uzan",
+      "lastRunTime": "2026-12-01T10:28:59.727000",
+      "totalVotes": 19,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "proamari/s6e12-who-carries-the-stack-lb-0-83907",
+      "slug": "s6e12-who-carries-the-stack-lb-0-83907",
+      "title": "S6E12 \u00b7 Who Carries the Stack? | LB 0.83907",
+      "author": "Marina Afanaseva",
+      "lastRunTime": "2026-12-16T23:47:29.473000",
+      "totalVotes": 18,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    },
+    {
+      "ref": "dariushafshar/s6e12-pipeline-test-your-feature",
+      "slug": "s6e12-pipeline-test-your-feature",
+      "title": "S6E12 | Pipeline + Test Your Feature",
+      "author": "Dariush Afshar",
+      "lastRunTime": "2026-12-20T04:31:00.170000",
+      "totalVotes": 17,
+      "bestPublicScore": "",
+      "language": "",
+      "kernelType": ""
+    }
+  ],
+  "datasets_s6e12": [
+    {
+      "ref": "next2060/s6e12-oof-judge",
+      "title": "S6E12 OOF + test: GenTF, GPT-2, GLMBoost, RealMLP",
+      "creatorName": "Takehiro Yasuda",
+      "lastUpdated": "2026-12-20T09:58:54.870000",
+      "voteCount": 0,
+      "downloadCount": 52,
+      "totalBytes": 0
+    },
+    {
+      "ref": "lucifer19/golden-signal-s6e12-members",
+      "title": "Golden Signal S6E12 members",
+      "creatorName": "Krizs\u00f3 Gergely",
+      "lastUpdated": "2026-12-20T09:35:29.847000",
+      "voteCount": 0,
+      "downloadCount": 680,
+      "totalBytes": 11312358
+    },
+    {
+      "ref": "goodpjw2008/s6e12-attrition-series-artifacts",
+      "title": "S6E12 attrition series artifacts",
+      "creatorName": "goodpjw2008",
+      "lastUpdated": "2026-12-20T07:04:57.540000",
+      "voteCount": 5,
+      "downloadCount": 3270,
+      "totalBytes": 165363625
+    },
+    {
+      "ref": "akhilchintu987/s6e12-part4-mike-v1-pin",
+      "title": "S6E12 Part4 pinned mikeyu V1 submission",
+      "creatorName": "Akhil Vydyula",
+      "lastUpdated": "2026-12-20T02:44:10.510000",
+      "voteCount": 0,
+      "downloadCount": 5,
+      "totalBytes": 3195719
+    },
+    {
+      "ref": "amanatar/s6e12-5fold-canonical-oof-bank",
+      "title": "S6E12 5-Fold Canonical OOF & Test Bank (Seed 42)",
+      "creatorName": "Aman Atar",
+      "lastUpdated": "2026-12-19T10:16:28.483000",
+      "voteCount": 0,
+      "downloadCount": 642,
+      "totalBytes": 179120755
+    },
+    {
+      "ref": "noir1112/s6e12-attrition-oof-and-test-prediction-bank",
+      "title": "S6E12 Attrition: OOF & Test Prediction Bank",
+      "creatorName": "Subashanan Nair",
+      "lastUpdated": "2026-12-19T03:12:26.647000",
+      "voteCount": 5,
+      "downloadCount": 588,
+      "totalBytes": 111574071
+    },
+    {
+      "ref": "realvisheshbhardawaj/s6e12-0-83914-rank-blend-reproduction-assets",
+      "title": "S6E12 0.83914 Rank Blend Reproduction Assets",
+      "creatorName": "RealVisheshBhardawaj",
+      "lastUpdated": "2026-12-18T06:57:05.557000",
+      "voteCount": 0,
+      "downloadCount": 33,
+      "totalBytes": 10212239
+    },
+    {
+      "ref": "asteriospanoras/kaggle-notebook-style-kit",
+      "title": "Kaggle Notebook Style Kit: Themes and Templates",
+      "creatorName": "Asterios Panoras",
+      "lastUpdated": "2026-12-17T20:15:41.533000",
+      "voteCount": 13,
+      "downloadCount": 4533,
+      "totalBytes": 12280037
+    },
+    {
+      "ref": "dariushafshar/s6e12-oof-super-bank",
+      "title": "S6E12 OOF Super-Bank: 393 models, one split",
+      "creatorName": "Dariush Afshar",
+      "lastUpdated": "2026-12-17T16:36:34.537000",
+      "voteCount": 4,
+      "downloadCount": 6087,
+      "totalBytes": 1694486899
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-giraffe-pure-oof-bank",
+      "title": "S6E12 GIRAFFE-Pure 10F & 5F OOF Bank (0.836980)",
+      "creatorName": "Sofiya Maslennikova",
+      "lastUpdated": "2026-12-17T13:53:30.563000",
+      "voteCount": 4,
+      "downloadCount": 1430,
+      "totalBytes": 102749156
+    },
+    {
+      "ref": "cosmorin/s6e12-part4-v24-pinned-output",
+      "title": "S6E12 Part4 V24 Pinned Output",
+      "creatorName": "cosmorin",
+      "lastUpdated": "2026-12-17T13:40:16.983000",
+      "voteCount": 0,
+      "downloadCount": 20,
+      "totalBytes": 3358262
+    },
+    {
+      "ref": "subodhdahal/s6e12-oof-18-models",
+      "title": "S6E12 OOF and Test Predictions of 18 Models",
+      "creatorName": "Subodh Dahal",
+      "lastUpdated": "2026-12-16T09:57:47.163000",
+      "voteCount": 0,
+      "downloadCount": 200,
+      "totalBytes": 85692364
+    },
+    {
+      "ref": "georgymamarin/s6e12-oof-test-predictions-16-models-one-split",
+      "title": "S6E12 OOF + Test Predictions: 55 Models, One Split",
+      "creatorName": "Georgy Mamarin",
+      "lastUpdated": "2026-12-16T05:37:41.867000",
+      "voteCount": 18,
+      "downloadCount": 1179,
+      "totalBytes": 344802145
+    },
+    {
+      "ref": "dimitriostsiakoulias/s6e12-attrition-oof-test-predictions",
+      "title": "S6E12 Attrition 23-Model OOF & Test Predictions",
+      "creatorName": "dimitrios tsiakoulias",
+      "lastUpdated": "2026-12-15T21:06:50.303000",
+      "voteCount": 1,
+      "downloadCount": 943,
+      "totalBytes": 126849632
+    },
+    {
+      "ref": "adrianmcmahon/s6e12-lightgbm-baseline-oof-test-predictions",
+      "title": "S6E12 LightGBM Baseline: OOF + Test Predictions",
+      "creatorName": "Adrian McMahon",
+      "lastUpdated": "2026-12-15T12:04:12.830000",
+      "voteCount": 1,
+      "downloadCount": 41,
+      "totalBytes": 15305655
+    },
+    {
+      "ref": "jinusun/s6e12-credited-partner-files",
+      "title": "S6E12 credited partner prediction files",
+      "creatorName": "jindata",
+      "lastUpdated": "2026-12-15T00:37:41.517000",
+      "voteCount": 0,
+      "downloadCount": 160,
+      "totalBytes": 13545794
+    },
+    {
+      "ref": "dhananjayk2609/s6e12-attrition-own-members",
+      "title": "S6E12 Attrition: Own Members + Pool Manifest",
+      "creatorName": "Dhananjay Kothawale",
+      "lastUpdated": "2026-12-13T15:35:34.703000",
+      "voteCount": 3,
+      "downloadCount": 465,
+      "totalBytes": 18287911
+    },
+    {
+      "ref": "zhurunda/s6e12-attrition-oof-bank",
+      "title": "S6E12 Employee Attrition OOF Bank",
+      "creatorName": "ZhuRunda",
+      "lastUpdated": "2026-12-13T05:57:11.327000",
+      "voteCount": 4,
+      "downloadCount": 448,
+      "totalBytes": 34089972
+    },
+    {
+      "ref": "sametsssx/s6e12-oof-bank-glmboost-token-te",
+      "title": "S6E12 OOF Bank: Field-LLR GenTF + GLM-Boost",
+      "creatorName": "Samet Co\u015fkun",
+      "lastUpdated": "2026-12-11T16:50:09.687000",
+      "voteCount": 2,
+      "downloadCount": 1174,
+      "totalBytes": 127370672
+    },
+    {
+      "ref": "next2060/s6e12-next2060-oof",
+      "title": "S6E12 OOF + test: GLM-boost, RealMLP, TabM",
+      "creatorName": "Takehiro Yasuda",
+      "lastUpdated": "2026-12-10T15:20:37.760000",
+      "voteCount": 1,
+      "downloadCount": 295,
+      "totalBytes": 94579278
+    }
+  ],
+  "datasets_comp": [
+    {
+      "ref": "next2060/s6e12-oof-judge",
+      "title": "S6E12 OOF + test: GenTF, GPT-2, GLMBoost, RealMLP",
+      "creatorName": "Takehiro Yasuda",
+      "lastUpdated": "2026-12-20T09:58:54.870000",
+      "voteCount": 0,
+      "downloadCount": 52,
+      "totalBytes": 0
+    },
+    {
+      "ref": "noir1112/s6e12-attrition-oof-and-test-prediction-bank",
+      "title": "S6E12 Attrition: OOF & Test Prediction Bank",
+      "creatorName": "Subashanan Nair",
+      "lastUpdated": "2026-12-19T03:12:26.647000",
+      "voteCount": 5,
+      "downloadCount": 588,
+      "totalBytes": 111574071
+    },
+    {
+      "ref": "asteriospanoras/kaggle-notebook-style-kit",
+      "title": "Kaggle Notebook Style Kit: Themes and Templates",
+      "creatorName": "Asterios Panoras",
+      "lastUpdated": "2026-12-17T20:15:41.533000",
+      "voteCount": 13,
+      "downloadCount": 4533,
+      "totalBytes": 12280037
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-giraffe-pure-oof-bank",
+      "title": "S6E12 GIRAFFE-Pure 10F & 5F OOF Bank (0.836980)",
+      "creatorName": "Sofiya Maslennikova",
+      "lastUpdated": "2026-12-17T13:53:30.563000",
+      "voteCount": 4,
+      "downloadCount": 1430,
+      "totalBytes": 102749156
+    },
+    {
+      "ref": "georgymamarin/s6e12-oof-test-predictions-16-models-one-split",
+      "title": "S6E12 OOF + Test Predictions: 55 Models, One Split",
+      "creatorName": "Georgy Mamarin",
+      "lastUpdated": "2026-12-16T05:37:41.867000",
+      "voteCount": 18,
+      "downloadCount": 1179,
+      "totalBytes": 344802145
+    },
+    {
+      "ref": "dimitriostsiakoulias/s6e12-attrition-oof-test-predictions",
+      "title": "S6E12 Attrition 23-Model OOF & Test Predictions",
+      "creatorName": "dimitrios tsiakoulias",
+      "lastUpdated": "2026-12-15T21:06:50.303000",
+      "voteCount": 1,
+      "downloadCount": 943,
+      "totalBytes": 126849632
+    },
+    {
+      "ref": "adrianmcmahon/s6e12-lightgbm-baseline-oof-test-predictions",
+      "title": "S6E12 LightGBM Baseline: OOF + Test Predictions",
+      "creatorName": "Adrian McMahon",
+      "lastUpdated": "2026-12-15T12:04:12.830000",
+      "voteCount": 1,
+      "downloadCount": 41,
+      "totalBytes": 15305655
+    },
+    {
+      "ref": "zhurunda/s6e12-attrition-oof-bank",
+      "title": "S6E12 Employee Attrition OOF Bank",
+      "creatorName": "ZhuRunda",
+      "lastUpdated": "2026-12-13T05:57:11.327000",
+      "voteCount": 4,
+      "downloadCount": 448,
+      "totalBytes": 34089972
+    },
+    {
+      "ref": "next2060/s6e12-next2060-oof",
+      "title": "S6E12 OOF + test: GLM-boost, RealMLP, TabM",
+      "creatorName": "Takehiro Yasuda",
+      "lastUpdated": "2026-12-10T15:20:37.760000",
+      "voteCount": 1,
+      "downloadCount": 295,
+      "totalBytes": 94579278
+    },
+    {
+      "ref": "asteriospanoras/s6e12-starter-assets",
+      "title": "S6E12 Starter Assets",
+      "creatorName": "Asterios Panoras",
+      "lastUpdated": "2026-12-07T14:13:26.700000",
+      "voteCount": 17,
+      "downloadCount": 3224,
+      "totalBytes": 434481229
+    },
+    {
+      "ref": "najiama/s6e12-oof-and-test-predictions",
+      "title": "S6E12 OOF & Test Predictions",
+      "creatorName": "Naji",
+      "lastUpdated": "2026-12-06T20:45:10.217000",
+      "voteCount": 1,
+      "downloadCount": 595,
+      "totalBytes": 114607607
+    },
+    {
+      "ref": "sanikamal/s6e12-employee-attrition-oof-and-test-logits",
+      "title": "S6E12 Employee Attrition OOF & Test Logits",
+      "creatorName": "Sani Kamal",
+      "lastUpdated": "2026-12-06T13:17:12.957000",
+      "voteCount": 1,
+      "downloadCount": 154,
+      "totalBytes": 75513485
+    },
+    {
+      "ref": "santiagozazo/s6e12-additive-glm-boost-toolkit",
+      "title": "S6E12 Additive GLM-Boost & Log-Odds Blend Toolkit",
+      "creatorName": "Santiago Zazo",
+      "lastUpdated": "2026-12-06T03:18:53.807000",
+      "voteCount": 0,
+      "downloadCount": 36,
+      "totalBytes": 2389
+    },
+    {
+      "ref": "sirrajnish/s6e12-lightgbm-oof-and-test-predictions",
+      "title": "S6E12 LightGBM OOF and Test Predictions",
+      "creatorName": "Call Me Cipher",
+      "lastUpdated": "2026-12-05T14:03:59.070000",
+      "voteCount": 3,
+      "downloadCount": 128,
+      "totalBytes": 30288656
+    },
+    {
+      "ref": "sirrajnish/s6e12-lightgbm-baseline-artifacts",
+      "title": "S6E12 LightGBM Baseline Artifacts",
+      "creatorName": "Call Me Cipher",
+      "lastUpdated": "2026-12-05T13:56:34.443000",
+      "voteCount": 2,
+      "downloadCount": 39,
+      "totalBytes": 3486557
+    },
+    {
+      "ref": "qiuqiuh/s6e12-gentf-surprise-oof-audit-bank",
+      "title": "S6E12 GenTF + Pure-Bayes OOF Bank & 351-Pair EDA",
+      "creatorName": "LZhiqi",
+      "lastUpdated": "2026-12-05T13:30:23.267000",
+      "voteCount": 1,
+      "downloadCount": 543,
+      "totalBytes": 388703107
+    },
+    {
+      "ref": "ramprasadatluri/s6e12-catboost-xgb-lgbm-oof-bank",
+      "title": "S6E12: CatBoost, XGB & LightGBM 5-Fold OOF Bank",
+      "creatorName": "Ramprasad Atluri",
+      "lastUpdated": "2026-12-03T06:48:15.680000",
+      "voteCount": 1,
+      "downloadCount": 78,
+      "totalBytes": 29187040
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-hier-pvte-bpe-pmi-tabm-oof",
+      "title": "S6E12 Hier-PVTE + BPE-PMI + TabM-16 OOF Bank",
+      "creatorName": "Sofiya Maslennikova",
+      "lastUpdated": "2026-12-02T13:35:42.993000",
+      "voteCount": 3,
+      "downloadCount": 2625,
+      "totalBytes": 166181468
+    },
+    {
+      "ref": "sefacicek46/s6e12-351-pair-interaction-staircase-gam-audit",
+      "title": "S6E12: 351-Pair & 1D Staircase GAM Audit",
+      "creatorName": "Sefa \u00c7i\u00e7ek",
+      "lastUpdated": "2026-12-01T22:13:14.307000",
+      "voteCount": 8,
+      "downloadCount": 69,
+      "totalBytes": 66184
+    }
+  ],
+  "datasets_attrition_2026": [
+    {
+      "ref": "shinichimonden/s6e12-original",
+      "title": "S6E12_Original",
+      "creatorName": "Shinichi Monden",
+      "lastUpdated": "2026-12-01T05:18:16.413000",
+      "voteCount": 0,
+      "downloadCount": 33,
+      "totalBytes": 186106
+    },
+    {
+      "ref": "uditjain13/employee-attrition-and-hr-analytics-2026",
+      "title": "Employee Attrition & HR Analytics 2026",
+      "creatorName": "Udit Jain",
+      "lastUpdated": "2026-07-16T19:00:41.970000",
+      "voteCount": 50,
+      "downloadCount": 2860,
+      "totalBytes": 186106
+    }
+  ],
+  "datasets_s6e12_oof": [
+    {
+      "ref": "next2060/s6e12-oof-judge",
+      "title": "S6E12 OOF + test: GenTF, GPT-2, GLMBoost, RealMLP",
+      "creatorName": "Takehiro Yasuda",
+      "lastUpdated": "2026-12-20T09:58:54.870000",
+      "voteCount": 0,
+      "downloadCount": 52,
+      "totalBytes": 0
+    },
+    {
+      "ref": "lucifer19/golden-signal-s6e12-members",
+      "title": "Golden Signal S6E12 members",
+      "creatorName": "Krizs\u00f3 Gergely",
+      "lastUpdated": "2026-12-20T09:35:29.847000",
+      "voteCount": 0,
+      "downloadCount": 680,
+      "totalBytes": 11312358
+    },
+    {
+      "ref": "goodpjw2008/s6e12-attrition-series-artifacts",
+      "title": "S6E12 attrition series artifacts",
+      "creatorName": "goodpjw2008",
+      "lastUpdated": "2026-12-20T07:04:57.540000",
+      "voteCount": 5,
+      "downloadCount": 3270,
+      "totalBytes": 165363625
+    },
+    {
+      "ref": "amanatar/s6e12-5fold-canonical-oof-bank",
+      "title": "S6E12 5-Fold Canonical OOF & Test Bank (Seed 42)",
+      "creatorName": "Aman Atar",
+      "lastUpdated": "2026-12-19T10:16:28.483000",
+      "voteCount": 0,
+      "downloadCount": 642,
+      "totalBytes": 179120755
+    },
+    {
+      "ref": "noir1112/s6e12-attrition-oof-and-test-prediction-bank",
+      "title": "S6E12 Attrition: OOF & Test Prediction Bank",
+      "creatorName": "Subashanan Nair",
+      "lastUpdated": "2026-12-19T03:12:26.647000",
+      "voteCount": 5,
+      "downloadCount": 588,
+      "totalBytes": 111574071
+    },
+    {
+      "ref": "realvisheshbhardawaj/s6e12-0-83914-rank-blend-reproduction-assets",
+      "title": "S6E12 0.83914 Rank Blend Reproduction Assets",
+      "creatorName": "RealVisheshBhardawaj",
+      "lastUpdated": "2026-12-18T06:57:05.557000",
+      "voteCount": 0,
+      "downloadCount": 33,
+      "totalBytes": 10212239
+    },
+    {
+      "ref": "asteriospanoras/kaggle-notebook-style-kit",
+      "title": "Kaggle Notebook Style Kit: Themes and Templates",
+      "creatorName": "Asterios Panoras",
+      "lastUpdated": "2026-12-17T20:15:41.533000",
+      "voteCount": 13,
+      "downloadCount": 4533,
+      "totalBytes": 12280037
+    },
+    {
+      "ref": "dariushafshar/s6e12-oof-super-bank",
+      "title": "S6E12 OOF Super-Bank: 393 models, one split",
+      "creatorName": "Dariush Afshar",
+      "lastUpdated": "2026-12-17T16:36:34.537000",
+      "voteCount": 4,
+      "downloadCount": 6087,
+      "totalBytes": 1694486899
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-giraffe-pure-oof-bank",
+      "title": "S6E12 GIRAFFE-Pure 10F & 5F OOF Bank (0.836980)",
+      "creatorName": "Sofiya Maslennikova",
+      "lastUpdated": "2026-12-17T13:53:30.563000",
+      "voteCount": 4,
+      "downloadCount": 1430,
+      "totalBytes": 102749156
+    },
+    {
+      "ref": "cosmorin/s6e12-part4-v24-pinned-output",
+      "title": "S6E12 Part4 V24 Pinned Output",
+      "creatorName": "cosmorin",
+      "lastUpdated": "2026-12-17T13:40:16.983000",
+      "voteCount": 0,
+      "downloadCount": 20,
+      "totalBytes": 3358262
+    },
+    {
+      "ref": "subodhdahal/s6e12-oof-18-models",
+      "title": "S6E12 OOF and Test Predictions of 18 Models",
+      "creatorName": "Subodh Dahal",
+      "lastUpdated": "2026-12-16T09:57:47.163000",
+      "voteCount": 0,
+      "downloadCount": 200,
+      "totalBytes": 85692364
+    },
+    {
+      "ref": "georgymamarin/s6e12-oof-test-predictions-16-models-one-split",
+      "title": "S6E12 OOF + Test Predictions: 55 Models, One Split",
+      "creatorName": "Georgy Mamarin",
+      "lastUpdated": "2026-12-16T05:37:41.867000",
+      "voteCount": 18,
+      "downloadCount": 1179,
+      "totalBytes": 344802145
+    },
+    {
+      "ref": "dimitriostsiakoulias/s6e12-attrition-oof-test-predictions",
+      "title": "S6E12 Attrition 23-Model OOF & Test Predictions",
+      "creatorName": "dimitrios tsiakoulias",
+      "lastUpdated": "2026-12-15T21:06:50.303000",
+      "voteCount": 1,
+      "downloadCount": 943,
+      "totalBytes": 126849632
+    },
+    {
+      "ref": "adrianmcmahon/s6e12-lightgbm-baseline-oof-test-predictions",
+      "title": "S6E12 LightGBM Baseline: OOF + Test Predictions",
+      "creatorName": "Adrian McMahon",
+      "lastUpdated": "2026-12-15T12:04:12.830000",
+      "voteCount": 1,
+      "downloadCount": 41,
+      "totalBytes": 15305655
+    },
+    {
+      "ref": "dhananjayk2609/s6e12-attrition-own-members",
+      "title": "S6E12 Attrition: Own Members + Pool Manifest",
+      "creatorName": "Dhananjay Kothawale",
+      "lastUpdated": "2026-12-13T15:35:34.703000",
+      "voteCount": 3,
+      "downloadCount": 465,
+      "totalBytes": 18287911
+    },
+    {
+      "ref": "zhurunda/s6e12-attrition-oof-bank",
+      "title": "S6E12 Employee Attrition OOF Bank",
+      "creatorName": "ZhuRunda",
+      "lastUpdated": "2026-12-13T05:57:11.327000",
+      "voteCount": 4,
+      "downloadCount": 448,
+      "totalBytes": 34089972
+    },
+    {
+      "ref": "sametsssx/s6e12-oof-bank-glmboost-token-te",
+      "title": "S6E12 OOF Bank: Field-LLR GenTF + GLM-Boost",
+      "creatorName": "Samet Co\u015fkun",
+      "lastUpdated": "2026-12-11T16:50:09.687000",
+      "voteCount": 2,
+      "downloadCount": 1174,
+      "totalBytes": 127370672
+    },
+    {
+      "ref": "next2060/s6e12-next2060-oof",
+      "title": "S6E12 OOF + test: GLM-boost, RealMLP, TabM",
+      "creatorName": "Takehiro Yasuda",
+      "lastUpdated": "2026-12-10T15:20:37.760000",
+      "voteCount": 1,
+      "downloadCount": 295,
+      "totalBytes": 94579278
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-k50-k52-parzen-knn-bpe-nll-oof",
+      "title": "S6E12 k50 BPE-NLL & k52 Orig-Parzen-kNN 10F OOF",
+      "creatorName": "Sofiya Maslennikova",
+      "lastUpdated": "2026-12-08T10:08:39.297000",
+      "voteCount": 1,
+      "downloadCount": 330,
+      "totalBytes": 18079324
+    },
+    {
+      "ref": "superduperspacezebra/s6e12-k40-k42-exact-gentf-cat-oof",
+      "title": "S6E12 k40 Exact-Value GenTF & k42 10F CatBoost OOF",
+      "creatorName": "Sofiya Maslennikova",
+      "lastUpdated": "2026-12-08T03:55:40.283000",
+      "voteCount": 1,
+      "downloadCount": 265,
+      "totalBytes": 36065914
+    }
+  ],
+  "datasets_084": [],
+  "submissions": [
+    {
+      "ref": "60139138",
+      "fileName": "submission_part4_083925_prepared.csv",
+      "date": "2026-12-20T00:38:10.253000",
+      "description": "part4 public 0.83925 fork from akhilchintu987/s6e12-part4-gentf-bag-083925",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83925",
+      "privateScore": ""
+    },
+    {
+      "ref": "60075828",
+      "fileName": "submission_adaptive_p4f72_ad20_v4908.csv",
+      "date": "2026-12-18T19:13:36.867000",
+      "description": "v14 adaptive rank blend: 0.72 p4_family + 0.20 adaptive2 + 0.08 fo_v49",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83907",
+      "privateScore": ""
+    },
+    {
+      "ref": "60075778",
+      "fileName": "submission_foalt_v49_refinement.csv",
+      "date": "2026-12-18T19:11:43.327000",
+      "description": "v13 FO alt v49_refinement pure (playbook #5 probe, corr_p4=0.99985)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83897",
+      "privateScore": ""
+    },
+    {
+      "ref": "60075758",
+      "fileName": "submission_part4_family_adapt.csv",
+      "date": "2026-12-18T19:10:56.203000",
+      "description": "v12 part4-family 0.80 + adaptive2 (0.83905) 0.20 rank blend",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83907",
+      "privateScore": ""
+    },
+    {
+      "ref": "60075713",
+      "fileName": "submission_p4_fo_r95.csv",
+      "date": "2026-12-18T19:09:20.207000",
+      "description": "v11 part4 0.95 + FO 0.05 rank blend (playbook #2)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83905",
+      "privateScore": ""
+    },
+    {
+      "ref": "60075673",
+      "fileName": "submission_part4_pure.csv",
+      "date": "2026-12-18T19:07:46.177000",
+      "description": "v10 part4 pure (265-OOF GenTF bag, ~0.83907 family)",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83907",
+      "privateScore": ""
+    },
+    {
+      "ref": "59993937",
+      "fileName": "submission_fo_super_r90.csv",
+      "date": "2026-12-17T05:05:16.483000",
+      "description": "v9 FO 0.90 + Super 0.10 rank",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83835",
+      "privateScore": ""
+    },
+    {
+      "ref": "59993933",
+      "fileName": "submission_super_only.csv",
+      "date": "2026-12-17T05:05:09.077000",
+      "description": "v8 Super-Bank 352 nested stack",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83882",
+      "privateScore": ""
+    },
+    {
+      "ref": "59993927",
+      "fileName": "submission_p4_fo_r60.csv",
+      "date": "2026-12-17T05:05:00.780000",
+      "description": "v7 part4 0.60 + FO 0.40 rank",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83889",
+      "privateScore": ""
+    },
+    {
+      "ref": "59993923",
+      "fileName": "submission_cons_top5.csv",
+      "date": "2026-12-17T05:04:52.460000",
+      "description": "v6 consensus top5 part4+giraffe_v4+who+fo",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83900",
+      "privateScore": ""
+    },
+    {
+      "ref": "59993920",
+      "fileName": "submission_fo_pure.csv",
+      "date": "2026-12-17T05:04:44.807000",
+      "description": "v5 FO pure ~0.83903 family",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83824",
+      "privateScore": ""
+    },
+    {
+      "ref": "59841134",
+      "fileName": "submission_fo_ledger.csv",
+      "date": "2026-12-14T02:30:47.937000",
+      "description": "v4 FO+super+s133 ledger rank blend",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83873",
+      "privateScore": ""
+    },
+    {
+      "ref": "59840229",
+      "fileName": "submission_v3.csv",
+      "date": "2026-12-14T02:04:48.333000",
+      "description": "v3 lab+bank16+own_lgb+s133 blend",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83879",
+      "privateScore": ""
+    },
+    {
+      "ref": "59840174",
+      "fileName": "submission_blend_top.csv",
+      "date": "2026-12-14T02:03:03.143000",
+      "description": "v2 stack18 + stack133 rank/prob blend",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83878",
+      "privateScore": ""
+    },
+    {
+      "ref": "59839714",
+      "fileName": "submission_blend_top.csv",
+      "date": "2026-12-14T01:49:32.587000",
+      "description": "v2 stack18 + stack133 rank/prob blend",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83878",
+      "privateScore": ""
+    },
+    {
+      "ref": "59839410",
+      "fileName": "submission_stack133.csv",
+      "date": "2026-12-14T01:40:57.610000",
+      "description": "v1 public stack133 OOF bank",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.83884",
+      "privateScore": ""
+    }
+  ],
+  "leaderboard": {
+    "error": "KeyError(\"['SubmissionDate'] not in index\")"
+  },
+  "discussions": {
+    "n_topics": 20,
+    "topics": [
+      {
+        "id": 764945,
+        "title": "Typical workflow in a playground competition episode",
+        "votes": 26,
+        "comments": 11,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 765532,
+        "title": "Looking for a full team \u2013 Learning, sharing ideas, and future collaborations",
+        "votes": 7,
+        "comments": 13,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 767411,
+        "title": "Please Give Credit to the Original Authors of Custom Architectures",
+        "votes": 6,
+        "comments": 1,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 765216,
+        "title": "LightGBM + CatBoost OOF/test predictions for blending (shared folds)",
+        "votes": 5,
+        "comments": 6,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 769179,
+        "title": "GIRAFFE v4: Open 1M-Row Unlabeled Pretrained Tabular Model (0.83709 solo / 0.83737 from scratch)",
+        "votes": 3,
+        "comments": 11,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 766936,
+        "title": "[0.83853 LB] Meet Margin Mates \ud83e\udd1d \u2014 LR Gives  XGBoost a Head Start",
+        "votes": 3,
+        "comments": 6,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 769367,
+        "title": "Why is everyone stuck at 0.838, and which gains will survive private?",
+        "votes": 2,
+        "comments": 8,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 769820,
+        "title": "How did everyone suddenly get 0.84+ scores in short while?",
+        "votes": 2,
+        "comments": 0,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 769344,
+        "title": "Is a +0.0003 public gain real? Measuring LB noise on 700k OOF rows",
+        "votes": 2,
+        "comments": 3,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 769787,
+        "title": "S6E12: I did the accounting on the public board - the CV\u2192LB offset is constant, and the top files are one prediction",
+        "votes": 1,
+        "comments": 3,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 767685,
+        "title": "How to make LGBM CV score better?",
+        "votes": 1,
+        "comments": 7,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 767597,
+        "title": "Key Feature Insights: How Morale & Burnout Ratios Jumped My CV (+0.0014) in a Pure-ML Stack",
+        "votes": 1,
+        "comments": 4,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 770507,
+        "title": "Only 1 of 13 public OOF banks improved my stack: a simple test for fake CV gains",
+        "votes": 0,
+        "comments": 1,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 770461,
+        "title": "Is 0.839 CV actually achievable?",
+        "votes": 0,
+        "comments": 0,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 768965,
+        "title": "S6E12 with Autofit: what steering changed, and what the leaderboard can't tell us",
+        "votes": 0,
+        "comments": 2,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 767399,
+        "title": "7 popular ideas measured: 6 moved AUC less than a seed change does",
+        "votes": 0,
+        "comments": 8,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 767818,
+        "title": "Kernel Restarting error in the second GPU",
+        "votes": 0,
+        "comments": 3,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 767798,
+        "title": "Which public OOFs are 10-fold? A test from the OOF file alone (36 found; list and code)",
+        "votes": 0,
+        "comments": 0,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 764528,
+        "title": "best single model score ",
+        "votes": 0,
+        "comments": 18,
+        "author": null,
+        "lastComment": null
+      },
+      {
+        "id": 770388,
+        "title": "How to Reach 0.83908 in S6E12: A Verified Public Blend",
+        "votes": -1,
+        "comments": 1,
+        "author": null,
+        "lastComment": null
+      }
+    ],
+    "keyword_messages": {
+      "764945": {
+        "title": "Typical workflow in a playground competition episode",
+        "error": "TypeError(\"KaggleApi.competition_list_topic_messages() missing 1 required positional argument: 'topic_id'\")"
+      },
+      "769367": {
+        "title": "Why is everyone stuck at 0.838, and which gains will survive private?",
+        "error": "TypeError(\"KaggleApi.competition_list_topic_messages() missing 1 required positional argument: 'topic_id'\")"
+      },
+      "769820": {
+        "title": "How did everyone suddenly get 0.84+ scores in short while?",
+        "error": "TypeError(\"KaggleApi.competition_list_topic_messages() missing 1 required positional argument: 'topic_id'\")"
+      },
+      "769787": {
+        "title": "S6E12: I did the accounting on the public board - the CV\u2192LB offset is constant, and the top files are one prediction",
+        "error": "TypeError(\"KaggleApi.competition_list_topic_messages() missing 1 required positional argument: 'topic_id'\")"
+      },
+      "768965": {
+        "title": "S6E12 with Autofit: what steering changed, and what the leaderboard can't tell us",
+        "error": "TypeError(\"KaggleApi.competition_list_topic_messages() missing 1 required positional argument: 'topic_id'\")"
+      }
+    }
+  },
+  "our_kernels": [
+    {
+      "ref": "akhilchintu987/s6e12-gemma3-270m-lora-5f",
+      "status": "KernelWorkerStatus.CANCEL_ACKNOWLEDGED",
+      "failureMessage": ""
+    },
+    {
+      "ref": "akhilchintu987/s6e12-google-ydf-oblique-5f",
+      "status": "KernelWorkerStatus.COMPLETE",
+      "failureMessage": ""
+    },
+    {
+      "ref": "akhilchintu987/s6e12-part4-gentf-bag-083925",
+      "status": "KernelWorkerStatus.COMPLETE",
+      "failureMessage": ""
+    },
+    {
+      "ref": "akhilchintu987/s6e12-gentf-fieldllr",
+      "status_error": "ValueError(\"Cannot access kernel 'akhilchintu987/s6e12-gentf-fieldllr' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.\")"
+    },
+    {
+      "ref": "akhilchintu987/s6e12-oof-bank-audit",
+      "status_error": "ValueError(\"Cannot access kernel 'akhilchintu987/s6e12-oof-bank-audit' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.\")"
+    },
+    {
+      "ref": "akhilchintu987/s6e12-eda-forensic-hunt",
+      "status_error": "ValueError(\"Cannot access kernel 'akhilchintu987/s6e12-eda-forensic-hunt' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug \u2014 use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.\")"
+    },
+    {
+      "ref": "akhilchintu987/s6e12-all-approaches-playbook",
+      "status": "KernelWorkerStatus.COMPLETE",
+      "failureMessage": ""
+    }
+  ]
+}

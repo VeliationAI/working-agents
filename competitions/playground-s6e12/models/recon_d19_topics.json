@@ -1,0 +1,222 @@
+[
+  {
+    "author_name": "omralinovtllama",
+    "comment_count": 1,
+    "id": 767411,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-13 00:42:42.550000",
+    "post_date": "2026-12-12 18:55:06.975000",
+    "title": "Please Give Credit to the Original Authors of Custom Architectures",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/767411",
+    "votes": 6
+  },
+  {
+    "author_name": "noir1112",
+    "comment_count": 6,
+    "id": 765216,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-13 03:45:00.823000",
+    "post_date": "2026-12-05 13:02:01.681000",
+    "title": "LightGBM + CatBoost OOF/test predictions for blending (shared folds)",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/765216",
+    "votes": 5
+  },
+  {
+    "author_name": "itsmarlo",
+    "comment_count": 2,
+    "id": 764737,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-11 00:05:20.073000",
+    "post_date": "2026-12-03 20:30:08.346000",
+    "title": "Autofit + TabPFN-4 on S6E12: 20 experiments and a validation lesson",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/764737",
+    "votes": 4
+  },
+  {
+    "author_name": "superduperspacezebra",
+    "comment_count": 11,
+    "id": 769179,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-18 13:48:43.363000",
+    "post_date": "2026-12-17 09:49:26.616000",
+    "title": "GIRAFFE v4: Open 1M-Row Unlabeled Pretrained Tabular Model (0.83709 solo / 0.83737 from scratch)",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/769179",
+    "votes": 3
+  },
+  {
+    "author_name": "youssefsalemishere",
+    "comment_count": 6,
+    "id": 766936,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-16 05:51:02.380000",
+    "post_date": "2026-12-11 08:53:41.583000",
+    "title": "[0.83853 LB] Meet Margin Mates \ud83e\udd1d \u2014 LR Gives  XGBoost a Head Start",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/766936",
+    "votes": 3
+  },
+  {
+    "author_name": "ik786786",
+    "comment_count": 3,
+    "id": 769344,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-18 10:23:44.730000",
+    "post_date": "2026-12-17 18:35:49.026000",
+    "title": "Is a +0.0003 public gain real? Measuring LB noise on 700k OOF rows",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/769344",
+    "votes": 2
+  },
+  {
+    "author_name": "asteriospanoras",
+    "comment_count": 6,
+    "id": 769367,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-18 18:34:23.730000",
+    "post_date": "2026-12-17 19:42:26.311000",
+    "title": "Why is everyone stuck at 0.838, and which gains will survive private?",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/769367",
+    "votes": 1
+  },
+  {
+    "author_name": "mikhail84",
+    "comment_count": 0,
+    "id": 769787,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-18 18:09:04.540000",
+    "post_date": "2026-12-18 18:09:04.541000",
+    "title": "S6E12: I did the accounting on the public board - the CV\u2192LB offset is constant, and the top files are one prediction",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/769787",
+    "votes": 1
+  },
+  {
+    "author_name": "muhammadhassanazad",
+    "comment_count": 4,
+    "id": 767597,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-15 21:00:56.066000",
+    "post_date": "2026-12-13 11:49:52.921000",
+    "title": "Key Feature Insights: How Morale & Burnout Ratios Jumped My CV (+0.0014) in a Pure-ML Stack",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/767597",
+    "votes": 1
+  },
+  {
+    "author_name": "blendiajdari",
+    "comment_count": 6,
+    "id": 767685,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-15 17:04:30.546000",
+    "post_date": "2026-12-13 18:57:31.621000",
+    "title": "How to make LGBM CV score better?",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/767685",
+    "votes": 1
+  },
+  {
+    "author_name": "sametsssx",
+    "comment_count": 4,
+    "id": 765314,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-13 16:10:26.286000",
+    "post_date": "2026-12-05 20:13:57.793000",
+    "title": "Two quiet stacking pitfalls: rank-scaled test files, and the 10-fold split that nests in the 5-fold one",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/765314",
+    "votes": 1
+  },
+  {
+    "author_name": "noir1112",
+    "comment_count": 11,
+    "id": 765919,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-13 16:09:14.680000",
+    "post_date": "2026-12-08 03:05:40.032000",
+    "title": "S6E12: a GLM start adds a little on top of shallow trees + target encoding",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/765919",
+    "votes": 1
+  },
+  {
+    "author_name": "utkarshkviim",
+    "comment_count": 18,
+    "id": 765716,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-12 07:57:13.376000",
+    "post_date": "2026-12-07 14:32:10.921000",
+    "title": "How noisy is a one-tick public gain? 20/80 split simulated on OOF",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/765716",
+    "votes": 1
+  },
+  {
+    "author_name": "anshumansingh001",
+    "comment_count": 0,
+    "id": 769820,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-18 19:20:43.326000",
+    "post_date": "2026-12-18 19:20:43.325000",
+    "title": "How did everyone suddenly get 0.84+ scores in short while?",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/769820",
+    "votes": 0
+  },
+  {
+    "author_name": "dikshabarnwal123",
+    "comment_count": 8,
+    "id": 767399,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-18 10:23:43.613000",
+    "post_date": "2026-12-12 18:11:32.298000",
+    "title": "7 popular ideas measured: 6 moved AUC less than a seed change does",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/767399",
+    "votes": 0
+  },
+  {
+    "author_name": "yesnonet",
+    "comment_count": 18,
+    "id": 764528,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-17 22:29:32.433000",
+    "post_date": "2026-12-03 08:16:24.012000",
+    "title": "best single model score ",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/764528",
+    "votes": 0
+  },
+  {
+    "author_name": "mariokoddenbrock",
+    "comment_count": 2,
+    "id": 768965,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-17 01:20:01.916000",
+    "post_date": "2026-12-16 21:49:41.306000",
+    "title": "S6E12 with Autofit: what steering changed, and what the leaderboard can't tell us",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/768965",
+    "votes": 0
+  },
+  {
+    "author_name": "alibay",
+    "comment_count": 3,
+    "id": 767818,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-15 18:35:59.676000",
+    "post_date": "2026-12-14 07:57:13.548000",
+    "title": "Kernel Restarting error in the second GPU",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/767818",
+    "votes": 0
+  },
+  {
+    "author_name": "vedant26s",
+    "comment_count": 0,
+    "id": 767798,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-14 06:29:59.773000",
+    "post_date": "2026-12-14 06:29:59.771000",
+    "title": "Which public OOFs are 10-fold? A test from the OOF file alone (36 found; list and code)",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/767798",
+    "votes": 0
+  },
+  {
+    "author_name": "sametsssx",
+    "comment_count": 2,
+    "id": 767071,
+    "is_sticky": false,
+    "last_comment_post_date": "2026-12-12 07:25:10.620000",
+    "post_date": "2026-12-11 16:52:26.978000",
+    "title": "Per-field LLRs from a fixed-order generative transformer: 0.83721 single model, files public",
+    "topic_url": "/competitions/playground-series-s6e12/discussion/767071",
+    "votes": 0
+  }
+]

@@ -1,0 +1,561 @@
+{
+  "goodpjw2008/s6e12-part-4-265-oof-gentf-bag-lb-0-83925": [
+    {
+      "name": "submission.csv",
+      "size": 876
+    },
+    {
+      "name": "submission_part1.csv",
+      "size": 894
+    },
+    {
+      "name": "submission_stack.csv",
+      "size": 894
+    },
+    {
+      "name": "submission_stack_p4.csv",
+      "size": 903
+    }
+  ],
+  "katsudonchan/road-to-19th-0-83925-s6e12-public-lab": [
+    {
+      "name": "submission.csv",
+      "size": 876
+    },
+    {
+      "name": "submission_part1.csv",
+      "size": 894
+    },
+    {
+      "name": "submission_stack.csv",
+      "size": 894
+    },
+    {
+      "name": "submission_stack_p4.csv",
+      "size": 903
+    }
+  ],
+  "denpugovkin/attrition-when-does-a-negative-weight-help": [
+    {
+      "name": "level_forest.cpython-313.pyc",
+      "size": 940
+    },
+    {
+      "name": "level_mix.cpython-313.pyc",
+      "size": 931
+    },
+    {
+      "name": "level_tables.cpython-313.pyc",
+      "size": 940
+    },
+    {
+      "name": "order_effect.cpython-313.pyc",
+      "size": 940
+    },
+    {
+      "name": "orthogonal_pair.cpython-313.pyc",
+      "size": 949
+    },
+    {
+      "name": "paired_sources.cpython-313.pyc",
+      "size": 946
+    },
+    {
+      "name": "rank_audit.cpython-313.pyc",
+      "size": 934
+    },
+    {
+      "name": "runtime.cpython-313.pyc",
+      "size": 925
+    },
+    {
+      "name": "controls.csv",
+      "size": 868
+    },
+    {
+      "name": "experimental_transfer.csv",
+      "size": 909
+    },
+    {
+      "name": "folds.csv",
+      "size": 861
+    },
+    {
+      "name": "gains.png",
+      "size": 860
+    },
+    {
+      "name": "level_forest.py",
+      "size": 876
+    },
+    {
+      "name": "level_mix.py",
+      "size": 867
+    },
+    {
+      "name": "level_tables.py",
+      "size": 876
+    },
+    {
+      "name": "metrics.json",
+      "size": 869
+    },
+    {
+      "name": "scale_0.joblib",
+      "size": 892
+    },
+    {
+      "name": "scale_1.joblib",
+      "size": 892
+    },
+    {
+      "name": "scale_2.joblib",
+      "size": 892
+    },
+    {
+      "name": "scale_3.joblib",
+      "size": 892
+    }
+  ],
+  "superduperspacezebra/s6e12-two-world-curvature-fusion-lb-0-83921": [
+    {
+      "name": "submission.csv",
+      "size": 897
+    }
+  ],
+  "mzishran/employee-attrition-adaptive-gentf-rank-blend": [
+    {
+      "name": "submission.csv",
+      "size": 876
+    }
+  ],
+  "dennis6886/s6e12-attrition-oof-ensemble-lab": [
+    {
+      "name": "000-campaign-proof.json",
+      "size": 902
+    },
+    {
+      "name": "submission.csv",
+      "size": 876
+    }
+  ],
+  "foodwood/s6e12-verified-reproduction-ledger-0-83908": [],
+  "daoviet/s6e12-journey-to-top-20": [
+    {
+      "name": "submission.csv",
+      "size": 854
+    }
+  ],
+  "mathsonchain/s6e12-attrition-what-worked-what-didn-t": [],
+  "baseershah/s6e12-lgbm-3leaf-dgp-cv-0-83704": [
+    {
+      "name": "oof_lgb_3leaf_dgp_ms.npy",
+      "size": 906
+    },
+    {
+      "name": "submission.csv",
+      "size": 876
+    },
+    {
+      "name": "test_lgb_3leaf_dgp_ms.npy",
+      "size": 908
+    }
+  ],
+  "amanatar/s6e12-5fold-canonical-oof-bank": {
+    "n": 20,
+    "files": [
+      {
+        "name": "README.md",
+        "size": 2746
+      },
+      {
+        "name": "folds_5f_seed42.npy",
+        "size": 699817
+      },
+      {
+        "name": "members.csv",
+        "size": 6731
+      },
+      {
+        "name": "oof_cat_v3.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_cat_v5.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_ebm_v5.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_gentf_2ord_fieldllr.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_gentf_drv_sum.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_gentf_rev_sum.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_glm1d_v8.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_glm_ga2m_v8.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_glm_v4.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_glm_v7.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_gpu_plr_pairauc.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_lgb_3leaf_v8.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_lgb_v1.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_lgb_v2.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_lgb_v3.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_lgb_v4.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof_lgb_v6.npy",
+        "size": 2798884
+      }
+    ]
+  },
+  "goodpjw2008/s6e12-attrition-series-artifacts": {
+    "n": 20,
+    "files": [
+      {
+        "name": "cat_te_d6_full.npy",
+        "size": 1199596
+      },
+      {
+        "name": "cat_te_d6_oof.npy",
+        "size": 2798884
+      },
+      {
+        "name": "cat_te_d6_test.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gamb_l3_r_full.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gamb_l3_r_oof.npy",
+        "size": 2798884
+      },
+      {
+        "name": "gamb_l3_r_test.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gamb_l4_oof.npy",
+        "size": 2798884
+      },
+      {
+        "name": "gamb_l4_r_full.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gamb_l4_r_oof.npy",
+        "size": 2798884
+      },
+      {
+        "name": "gamb_l4_r_test.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gamb_l4_test.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gentf_member.py",
+        "size": 8428
+      },
+      {
+        "name": "glm_nb256_oof.npy",
+        "size": 2798884
+      },
+      {
+        "name": "glm_nb256_test.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gtf_big_s21_oof.npy",
+        "size": 2798884
+      },
+      {
+        "name": "gtf_big_s21_test.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gtf_big_s22_oof.npy",
+        "size": 2798884
+      },
+      {
+        "name": "gtf_big_s22_test.npy",
+        "size": 1199596
+      },
+      {
+        "name": "gtf_e20_s11_oof.npy",
+        "size": 2798884
+      },
+      {
+        "name": "gtf_e20_s11_test.npy",
+        "size": 1199596
+      }
+    ]
+  },
+  "noir1112/s6e12-attrition-oof-and-test-prediction-bank": {
+    "n": 20,
+    "files": [
+      {
+        "name": "README.md",
+        "size": 13258
+      },
+      {
+        "name": "folds.csv",
+        "size": 6186099
+      },
+      {
+        "name": "metadata.json",
+        "size": 1127
+      },
+      {
+        "name": "metadata_catboost.json",
+        "size": 1278
+      },
+      {
+        "name": "oof_catboost.csv",
+        "size": 21530937
+      },
+      {
+        "name": "oof_glm_stair.csv",
+        "size": 21509401
+      },
+      {
+        "name": "oof_glm_te.csv",
+        "size": 21524359
+      },
+      {
+        "name": "oof_lgb4_raw.csv",
+        "size": 21528780
+      },
+      {
+        "name": "oof_lgb4_te.csv",
+        "size": 21530084
+      },
+      {
+        "name": "oof_lgb4_te_glm.csv",
+        "size": 21533444
+      },
+      {
+        "name": "oof_lgbm.csv",
+        "size": 21527265
+      },
+      {
+        "name": "oof_logreg_stack.csv",
+        "size": 21531318
+      },
+      {
+        "name": "oof_xgb3_te_glm.csv",
+        "size": 21526823
+      },
+      {
+        "name": "provenance.txt",
+        "size": 881
+      },
+      {
+        "name": "test_catboost.csv",
+        "size": 8075339
+      },
+      {
+        "name": "test_glm_stair.csv",
+        "size": 8065340
+      },
+      {
+        "name": "test_glm_te.csv",
+        "size": 8072728
+      },
+      {
+        "name": "test_lgb4_raw.csv",
+        "size": 8074263
+      },
+      {
+        "name": "test_lgb4_te.csv",
+        "size": 8074252
+      },
+      {
+        "name": "test_lgb4_te_glm.csv",
+        "size": 8076410
+      }
+    ]
+  },
+  "dariushafshar/s6e12-oof-super-bank": {
+    "n": 20,
+    "files": [
+      {
+        "name": "CHANGELOG.md",
+        "size": 9196
+      },
+      {
+        "name": "README.md",
+        "size": 22154
+      },
+      {
+        "name": "banks.csv",
+        "size": 7600
+      },
+      {
+        "name": "folds_skf5_seed42.npy",
+        "size": 699817
+      },
+      {
+        "name": "load_bank.py",
+        "size": 10612
+      },
+      {
+        "name": "members.csv",
+        "size": 255006
+      },
+      {
+        "name": "oof/abulrob_abl_fe_orig.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_abl_nofe.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_abl_nofe_orig.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_cat_a.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_cat_fe.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_cat_nofe.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_cat_seed2.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_cat_seed3.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_cat_tuned0.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_cat_tuned1.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_lgbm_a.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_lgbm_b.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_lgbm_tuned0.npy",
+        "size": 2798884
+      },
+      {
+        "name": "oof/abulrob_lgbm_tuned1.npy",
+        "size": 2798884
+      }
+    ]
+  },
+  "topic_764069": [
+    {
+      "author_name": "",
+      "content": "<p>This is very useful work, especially the rounded burnout detail. I am at 0.83636 here, so I am still far from using the generator properly. Does the work life balance residual work as a feature on its own, or does it only help once the other equations are in the model?</p>",
+      "id": 3566869,
+      "is_deleted": false,
+      "is_pinned": false,
+      "post_date": "2026-12-10 05:50:57.337000",
+      "raw_markdown": "This is very useful work, especially the rounded burnout detail. I am at 0.83636 here, so I am still far from using the generator properly. Does the work life balance residual work as a feature on its own, or does it only help once the other equations are in the model?",
+      "replies": "[{\"id\": 3567130, \"postDate\": \"2026-12-10T17:28:13.690Z\", \"content\": \"<p>Hi Haseem, it works on its own even before adding the rest of the generator equations. When I added <code>wlb_struct_resid</code> by itself into my 5-fold pipelines (both in shallow trees/GLMBoost and in RealMLP and CatBoost), it gave a consistent local CV lift right away because it strips out the deterministic part of work-life balance and exposes the unexplained noise directly to the model.</p>\\n<p>You get a bit more mileage once you combine it with per-value/per-digit encodings and key feature pairs, since trees don't have to burn splits reconstructing that linear relationship. Worth testing as a standalone feature on your 0.83636 baseline first to see if it moves all 5 folds in the right direction.</p>\", \"rawMarkdown\": \"Hi Haseem, it works on its own even before adding the rest of the generator equations. When I added `wlb_struct_resid` by itself into my 5-fold pipelines (both in shallow trees/GLMBoost and in RealMLP and CatBoost), it gave a consistent local CV lift right away because it strips out the deterministic part of work-life balance and exposes the unexplained noise directly to the model.\\n\\nYou get a bit more mileage once you combine it with per-value/per-digit encodings and key feature pairs, since trees don't have to burn splits reconstructing that linear relationship. Worth testing as a standalone feature on your 0.83636 baseline first to see if it moves all 5 folds in the right direction.\", \"authorName\": null, \"votes\": 0, \"isDeleted\": false, \"isPinned\": false, \"replies\": []}]",
+      "votes": 1
+    },
+    {
+      "author_name": "",
+      "content": "<p>Reconstructing the exact 5,000-row stream across all 28 input columns is wild work. The rounding order you found (Burnout rounded before feeding into Work-life balance, then clipped 1-10 at one decimal) actually explains a lot about why per-value and first-decimal target encoding are working so well on the synthetic split.</p>\n<p>Quick question: have you tested computing the residual between each synthetic row's observed Work-life balance and the value predicted by your reconstructed equation as an explicit feature on the 700k competition set, or does the synthetic generator blur that relationship too much for trees to use?</p>",
+      "id": 3566662,
+      "is_deleted": false,
+      "is_pinned": false,
+      "post_date": "2026-12-09 20:24:43.650000",
+      "raw_markdown": "Reconstructing the exact 5,000-row stream across all 28 input columns is wild work. The rounding order you found (Burnout rounded before feeding into Work-life balance, then clipped 1-10 at one decimal) actually explains a lot about why per-value and first-decimal target encoding are working so well on the synthetic split.\n\nQuick question: have you tested computing the residual between each synthetic row's observed Work-life balance and the value predicted by your reconstructed equation as an explicit feature on the 700k competition set, or does the synthetic generator blur that relationship too much for trees to use?",
+      "replies": "[]",
+      "votes": 1
+    },
+    {
+      "author_name": "",
+      "content": "<p>Hi everyone!</p>\n<p>I borrowed the clue-by-clue format from Chris Deotte\u2019s original-data investigation. <a href=\"https://www.kaggle.com/competitions/playground-series-s6e9/discussion/739303\" target=\"_blank\">Chris\u2019s S6E9 EDA</a></p>\n<p>I tried to recreate the original employee attrition dataset. A single random stream reproduced <strong>all 5,000 rows across all 28 non-target columns</strong>, including employee IDs. One clue was that a score could be rounded and then used to generate another score.</p>\n<h2>Clue 1. One stream explains the input data</h2>\n<p>Once I fixed the generation steps, the input recipe took only a seed and a row count. I compared the output with the original CSV cell by cell. All <strong>140,000 input cells</strong> matched.</p>\n<h2>Clue 2. Burnout gets rounded before it gets reused</h2>\n<p>More overtime raises burnout and lowers work\u2013life balance. The work\u2013life balance equation also uses the <strong>already rounded burnout score</strong>. That rounding step matters when you try to match individual rows.</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F11017380%2F47342601ef5cd2631235ee8eae85e733%2FS6E12_ORIG_DEPENDENCY.png?generation=1796191768796735&amp;alt=media\" alt=\"Weekly overtime enters burnout and work\u2013life balance. The rounded burnout score also enters work\u2013life balance.\"></p>\n<p>These two equations give the scores before clipping and rounding.</p>\n<blockquote>\n  <p>Burnout = 3.4 + 0.20 \u00d7 overtime \u2212 0.28 \u00d7 manager support + 0.015 \u00d7 commute minutes + 0.10 \u00d7 perceived AI job risk + 0.40 \u00d7 onsite + 1.1 \u00d7 z\u2081</p>\n  <p>Work\u2013life balance = 8.4 \u2212 0.14 \u00d7 overtime \u2212 0.22 \u00d7 rounded burnout \u2212 0.014 \u00d7 commute minutes + 0.9 \u00d7 z\u2082</p>\n</blockquote>\n<p>Onsite is 1 for on-site work and 0 otherwise. z\u2081 and z\u2082 are separate standard normal draws from the same stream. Each score is clipped to 1\u201310 and rounded to one decimal place.</p>\n<h2>Clue 3. A noisy risk score can explain the attrition labels</h2>\n<p>One candidate rule adds Gaussian noise to an employee\u2019s risk score and uses the resulting probability to decide whether the employee leaves.</p>\n<blockquote>\n  <p>Risk score = intercept + weighted employee features + noise scale \u00d7 z</p>\n  <p>Attrition occurs when u &lt; sigmoid(risk score)</p>\n</blockquote>\n<p>Here z is a standard normal draw and u is a uniform draw between 0 and 1. These checks use the matching draws recovered for each original row. The AUC ranks rows by the risk score minus the log-odds of u, which is how far each row sits from its cutoff.</p>\n<table>\n<thead>\n<tr>\n<th>How I chose the coefficients</th>\n<th>Rows scored</th>\n<th>Exact labels</th>\n<th>AUC</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Fit on 2,465 original rows</td>\n<td>2,511 rows held out from coefficient fitting</td>\n<td><strong>2,485 / 2,511</strong></td>\n<td><strong>0.99942</strong></td>\n</tr>\n<tr>\n<td>Solve using all 5,000 original labels</td>\n<td>Same 5,000 rows</td>\n<td><strong>5,000 / 5,000</strong></td>\n<td><strong>1.00000</strong></td>\n</tr>\n</tbody>\n</table>\n<p>I excluded 24 previously examined rows from the coefficient-fit and holdout groups. Several coefficient settings produce the same full-data labels. The holdout still has 26 mismatches, so the exact original attrition coefficients remain open. All the results above are for the source CSV.</p>\n<p>Which of these relationships still hold in the competition data? I\u2019d love to hear what others find.</p>\n<p>Thanks to Udit Jain for sharing the original data. <a href=\"https://www.kaggle.com/datasets/uditjain13/employee-attrition-and-hr-analytics-2026\" target=\"_blank\">Original dataset</a></p>",
+      "id": 3562807,
+      "is_deleted": false,
+      "is_pinned": false,
+      "post_date": "2026-12-02 06:10:21.050000",
+      "raw_markdown": "Hi everyone!\n\nI borrowed the clue-by-clue format from Chris Deotte\u2019s original-data investigation. [Chris\u2019s S6E9 EDA](https://www.kaggle.com/competitions/playground-series-s6e9/discussion/739303)\n\nI tried to recreate the original employee attrition dataset. A single random stream reproduced **all 5,000 rows across all 28 non-target columns**, including employee IDs. One clue was that a score could be rounded and then used to generate another score.\n\n## Clue 1. One stream explains the input data\n\nOnce I fixed the generation steps, the input recipe took only a seed and a row count. I compared the output with the original CSV cell by cell. All **140,000 input cells** matched.\n\n## Clue 2. Burnout gets rounded before it gets reused\n\nMore overtime raises burnout and lowers work\u2013life balance. The work\u2013life balance equation also uses the **already rounded burnout score**. That rounding step matters when you try to match individual rows.\n\n![Weekly overtime enters burnout and work\u2013life balance. The rounded burnout score also enters work\u2013life balance.](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F11017380%2F47342601ef5cd2631235ee8eae85e733%2FS6E12_ORIG_DEPENDENCY.png?generation=1796191768796735&alt=media)\n\nThese two equations give the scores before clipping and rounding.\n\n> Burnout = 3.4 + 0.20 \u00d7 overtime \u2212 0.28 \u00d7 manager support + 0.015 \u00d7 commute minutes + 0.10 \u00d7 perceived AI job risk + 0.40 \u00d7 onsite + 1.1 \u00d7 z\u2081\n>\n> Work\u2013life balance = 8.4 \u2212 0.14 \u00d7 overtime \u2212 0.22 \u00d7 rounded burnout \u2212 0.014 \u00d7 commute minutes + 0.9 \u00d7 z\u2082\n\nOnsite is 1 for on-site work and 0 otherwise. z\u2081 and z\u2082 are separate standard normal draws from the same stream. Each score is clipped to 1\u201310 and rounded to one decimal place.\n\n## Clue 3. A noisy risk score can explain the attrition labels\n\nOne candidate rule adds Gaussian noise to an employee\u2019s risk score and uses the resulting probability to decide whether the employee leaves.\n\n> Risk score = intercept + weighted employee features + noise scale \u00d7 z\n>\n> Attrition occurs when u < sigmoid(risk score)\n\nHere z is a standard normal draw and u is a uniform draw between 0 and 1. These checks use the matching draws recovered for each original row. The AUC ranks rows by the risk score minus the log-odds of u, which is how far each row sits from its cutoff.\n\n| How I chose the coefficients | Rows scored | Exact labels | AUC |\n| --- | ---: | ---: | ---: |\n| Fit on 2,465 original rows | 2,511 rows held out from coefficient fitting | **2,485 / 2,511** | **0.99942** |\n| Solve using all 5,000 original labels | Same 5,000 rows | **5,000 / 5,000** | **1.00000** |\n\nI excluded 24 previously examined rows from the coefficient-fit and holdout groups. Several coefficient settings produce the same full-data labels. The holdout still has 26 mismatches, so the exact original attrition coefficients remain open. All the results above are for the source CSV.\n\nWhich of these relationships still hold in the competition data? I\u2019d love to hear what others find.\n\nThanks to Udit Jain for sharing the original data. [Original dataset](https://www.kaggle.com/datasets/uditjain13/employee-attrition-and-hr-analytics-2026)",
+      "replies": "[]",
+      "votes": 15
+    },
+    {
+      "author_name": "",
+      "content": "<p>A practical follow-up on whether the 5,000 original rows help as training data. I added them to the training side of every fold (LightGBM, the same StratifiedKFold(5) for all variants, AUC scored on competition rows only). CV stayed at 0.8357 with or without them, and adding an is_orig column made it 0.0001 lower. Since the synthetic rows already follow the same recipe, the extra 5,000 rows seem to add nothing a model can't already learn from 700k.</p>",
+      "id": 3563437,
+      "is_deleted": false,
+      "is_pinned": false,
+      "post_date": "2026-12-03 06:28:11.710000",
+      "raw_markdown": "A practical follow-up on whether the 5,000 original rows help as training data. I added them to the training side of every fold (LightGBM, the same StratifiedKFold(5) for all variants, AUC scored on competition rows only). CV stayed at 0.8357 with or without them, and adding an is_orig column made it 0.0001 lower. Since the synthetic rows already follow the same recipe, the extra 5,000 rows seem to add nothing a model can't already learn from 700k.",
+      "replies": "[]",
+      "votes": 1
+    },
+    {
+      "author_name": "",
+      "content": "<p>I checked the two score equations against the competition data by fitting them with plain least squares on the 5,000 original rows and on the 699,689 training rows. With 5,000 rows, clipping and rounding, the fit on the original does not return your coefficients exactly (the onsite step has a standard error of about 0.03). Each line reads recipe \u2192 original fit \u2192 train fit.</p>\n<p>Burnout:</p>\n<ul>\n<li>overtime: 0.20 \u2192 0.193 \u2192 0.190</li>\n<li>manager support: -0.28 \u2192 -0.267 \u2192 -0.254</li>\n<li>commute minutes: 0.015 \u2192 0.0143 \u2192 0.0138</li>\n<li>perceived AI job risk: 0.10 \u2192 0.113 \u2192 0.078</li>\n<li>onsite: 0.40 \u2192 0.432 \u2192 0.221</li>\n<li>noise SD in the recipe, residual SD in the fits: 1.1 \u2192 1.10 \u2192 1.00</li>\n</ul>\n<p>Work-life balance:</p>\n<ul>\n<li>overtime: -0.14 \u2192 -0.137 \u2192 -0.129</li>\n<li>burnout: -0.22 \u2192 -0.230 \u2192 -0.230</li>\n<li>commute minutes: -0.014 \u2192 -0.0143 \u2192 -0.0106</li>\n<li>noise SD, residual SD: 0.9 \u2192 0.90 \u2192 0.73</li>\n</ul>\n<p>The slopes on overtime, manager support and burnout came through the synthesizer almost unchanged. AI job risk in burnout and commute in work-life balance shrink by about a quarter to a third, and the residual is smaller in both equations.</p>\n<p>The onsite step in burnout is about half as large in train. With separate Onsite and Remote indicators it is 0.42 on the original and 0.21 in train, and train gains a Remote step of -0.15 that the original barely has (-0.05).</p>\n<p>Does your risk score for attrition use <code>work_mode</code> directly, or does on-site work reach attrition only through burnout?</p>",
+      "id": 3563422,
+      "is_deleted": false,
+      "is_pinned": false,
+      "post_date": "2026-12-03 05:45:43.650000",
+      "raw_markdown": "I checked the two score equations against the competition data by fitting them with plain least squares on the 5,000 original rows and on the 699,689 training rows. With 5,000 rows, clipping and rounding, the fit on the original does not return your coefficients exactly (the onsite step has a standard error of about 0.03). Each line reads recipe \u2192 original fit \u2192 train fit.\n\nBurnout:\n\n- overtime: 0.20 \u2192 0.193 \u2192 0.190\n- manager support: -0.28 \u2192 -0.267 \u2192 -0.254\n- commute minutes: 0.015 \u2192 0.0143 \u2192 0.0138\n- perceived AI job risk: 0.10 \u2192 0.113 \u2192 0.078\n- onsite: 0.40 \u2192 0.432 \u2192 0.221\n- noise SD in the recipe, residual SD in the fits: 1.1 \u2192 1.10 \u2192 1.00\n\nWork-life balance:\n\n- overtime: -0.14 \u2192 -0.137 \u2192 -0.129\n- burnout: -0.22 \u2192 -0.230 \u2192 -0.230\n- commute minutes: -0.014 \u2192 -0.0143 \u2192 -0.0106\n- noise SD, residual SD: 0.9 \u2192 0.90 \u2192 0.73\n\nThe slopes on overtime, manager support and burnout came through the synthesizer almost unchanged. AI job risk in burnout and commute in work-life balance shrink by about a quarter to a third, and the residual is smaller in both equations.\n\nThe onsite step in burnout is about half as large in train. With separate Onsite and Remote indicators it is 0.42 on the original and 0.21 in train, and train gains a Remote step of -0.15 that the original barely has (-0.05).\n\nDoes your risk score for attrition use `work_mode` directly, or does on-site work reach attrition only through burnout?",
+      "replies": "[{\"id\": 3563460, \"postDate\": \"2026-12-03T07:17:20.840Z\", \"content\": \"<p>Thanks for running these fits! The smaller Onsite step and the separate Remote coefficient in the competition data are especially interesting.</p>\\n<p>Yes, the candidate attrition score in the write-up includes work_mode directly. In the fit used for the held-out check, Onsite adds about +0.13 to the logit relative to Hybrid, and the Remote coefficient is zero. There are indirect paths too: Onsite raises burnout, and work mode affects commute time, which feeds into both burnout and work\\u2013life balance.</p>\\n<p>The +0.13 comes from my fitted reconstruction. The original attrition equation is still open.</p>\", \"rawMarkdown\": \"Thanks for running these fits! The smaller Onsite step and the separate Remote coefficient in the competition data are especially interesting.\\n\\nYes, the candidate attrition score in the write-up includes work_mode directly. In the fit used for the held-out check, Onsite adds about +0.13 to the logit relative to Hybrid, and the Remote coefficient is zero. There are indirect paths too: Onsite raises burnout, and work mode affects commute time, which feeds into both burnout and work\\u2013life balance.\\n\\nThe +0.13 comes from my fitted reconstruction. The original attrition equation is still open.\", \"authorName\": null, \"votes\": 0, \"isDeleted\": false, \"isPinned\": false, \"replies\": []}]",
+      "votes": 1
+    }
+  ]
+}
